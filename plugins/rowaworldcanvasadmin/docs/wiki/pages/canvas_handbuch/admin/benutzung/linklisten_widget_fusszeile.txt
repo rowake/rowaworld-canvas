@@ -1,0 +1,45 @@
+====== Linklisten-Widget anlegen und der Fußzeile zuordnen ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Mit einem Linklisten-Widget kannst du in der Fußzeile eine kurze Liste nützlicher Ziele anbieten. Im Beispiel führt **Schnellzugriff** zu den RoWa-Canvas-Handbüchern und zu einer externen Hilfeseite.
+
+===== 1. Linkliste anlegen =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Inhaltselemente → Widget-Bibliothek**.
+  - Klappe **Neues Widget** auf. Gib den Namen **Schnellzugriff** ein und wähle den Widget-Typ **Linkliste**.
+  - Gib als **Beschriftung** für den ersten Link **RoWa-Canvas-Handbücher** ein. Wähle als **Zieltyp** den Eintrag **Wiki-Seite** und trage in **Wiki-Seiten-ID** den Wert ''canvas_handbuch:start'' ein.
+  - Klicke auf **Link hinzufügen**, um eine weitere Zeile zu öffnen. Gib als Beschriftung **Externe Hilfe** ein, wähle **Webadresse** und trage eine vollständige HTTP- oder HTTPS-Adresse ein.
+  - Klicke am Ende des Formulars auf **Widget anlegen** und prüfe in der Liste die Checkbox **Aktiv**.
+
+{{canvas_handbuch:admin:benutzung:linklisten_widget_anlegen.png?900|Linklisten-Editor mit einer Wiki-Seiten-ID und einer externen HTTPS-Adresse}}
+
+==== Beispiele zum Kopieren ====
+
+In das Feld **Wiki-Seiten-ID** gehört die Seiten-ID:
+
+<code text>
+canvas_handbuch:start
+</code>
+
+In das Feld **HTTP- oder HTTPS-Adresse** gehört die vollständige Adresse. Ersetze die Platzhalteradresse durch die Adresse deiner Hilfeseite.
+
+<code text>
+https://example.org/hilfe
+</code>
+
+===== 2. Linkliste in die Fußzeile setzen =====
+
+  - Öffne **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf. Für eine neue Spalte folge der Anleitung [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]].
+  - Wähle unter **Inhaltselement hinzufügen** das Widget **Schnellzugriff** und klicke auf **Hinzufügen**. In der Tabelle erkennst du es am Typ **Widget · Linkliste**.
+  - Prüfe die Häkchen für **Desktop**, **Tablet** und **Smartphone**. Speichere Änderungen mit **Sichtbarkeit speichern**.
+
+{{canvas_handbuch:admin:benutzung:linklisten_widget_zuordnung.png?800|Fußzeilenspalte mit dem zugeordneten Linklisten-Widget Schnellzugriff}}
+
+===== 3. Links prüfen =====
+
+Öffne eine normale Wiki-Seite, scrolle zur Fußzeile und klicke die Links an. Fehlt die ganze Liste, prüfe, ob das Widget aktiv ist und ob **Fußbereich**, **Spalte** und **Widget** auf dem gewählten Gerät sichtbar sind. Fehlt nur ein interner Link, prüfe, ob die Zielseite existiert und für die betroffenen Leser freigegeben ist.
+
+Für spätere Änderungen öffnest du das Widget über **Verwalten → Widget bearbeiten**. Klicke anschließend auf **Änderungen veröffentlichen**. Wenn du stattdessen ein gemeinsames Menü für mehrere Layoutbereiche pflegen möchtest, lies [[canvas_handbuch:admin:benutzung:navigationsmenue_fusszeile|Navigationsmenü anlegen und der Fußzeile zuordnen]].
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

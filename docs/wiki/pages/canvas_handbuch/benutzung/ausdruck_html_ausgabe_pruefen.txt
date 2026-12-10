@@ -1,0 +1,63 @@
+====== Ausdruck und HTML-Ausgabe prüfen ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Vergleiche eine kurze Prüfanleitung in drei Ansichten. Im Wiki liest und bearbeitest du sie. Die Druckvorschau zeigt die Druckfassung. Der HTML-Export liefert den gerenderten Inhalt zur Weiterverwendung.
+
+===== 1. Eine Testseite vorbereiten =====
+
+Lege eine Seite wie ''pruefanleitung'' an. Lade eine passende Skizze in den Medien-Namensraum ''beispiele'' oder ersetze die Medien-ID durch ein vorhandenes Bild. Der Quelltext verwendet die normale DokuWiki-Syntax.
+
+<code text>
+====== Prüfanleitung für Leihgeräte ======
+
+===== Ablauf =====
+
+  - Inventarnummer auf dem Prüfbeleg notieren.
+  - Zubehör mit der Checkliste abgleichen.
+
+{{:beispiele:pruefplatz.png?360&nolink|Skizze mit Prüfliste links und Leihgerät rechts}}
+
+===== Prüfpunkte =====
+
+^ Prüfpunkt ^ Ergebnis ^
+| Gerät | Vorhanden |
+| Ladegerät | Vorhanden |
+</code>
+
+Speichere die Seite und prüfe in der Leseansicht, ob beide Schritte, das Bild und beide Tabellenzeilen sichtbar sind.
+
+{{canvas_handbuch:benutzung:ausdruck_html_browser.png?1000|Canvas-Browseransicht der Prüfanleitung mit Seitenleiste, nummerierter Liste, Bild und Tabelle}}
+
+===== 2. Druckfassung kontrollieren =====
+
+Öffne **Seite drucken** in den Seiten-Werkzeugen oder die Druckvorschau des Browsers. Kontrolliere die Lesbarkeit des Bildes, die Tabellenbreite und den Seitenumbruch. Bei mehreren Seiten prüfe auch Übergänge zwischen Überschrift und Inhalt. Wähle anschließend den Drucker oder **Als PDF speichern**, falls dein Browser das anbietet.
+
+RoWa Canvas verwendet eine helle Druckdarstellung im A4-Format mit eigenen Seitenrändern. Navigation und Bedienelemente wie die Seitenleiste und die Bearbeitungsschaltflächen werden im Druck ausgeblendet. Je nach Wiki-Einrichtung erscheinen das Logo, das Änderungsdatum, die Quell-URL oder der Copyright-Hinweis im Druckkopf oder unter dem Artikel. Browser-eigene Kopf- und Fußzeilen stellst du separat im Druckdialog ein.
+
+{{canvas_handbuch:benutzung:ausdruck_html_pdf.png?800|Ausschnitt aus der A4-Druckausgabe mit Druckkopf, Bild, nummerierter Liste und Prüftabelle}}
+
+===== 3. HTML-Export öffnen =====
+
+Wenn der HTML-Export im Wiki zugelassen ist, öffne die Seiten-URL mit dem Parameter ''do=export_xhtml''. In der Beispiel-URL steht ''pruefanleitung'' für die Seiten-ID. Ersetze die Adresse und die ID durch die Werte deines Wikis.
+
+<code text>
+http://rowaworld.local/doku.php?id=pruefanleitung&do=export_xhtml
+</code>
+
+DokuWiki liefert damit ein vollständiges HTML-Dokument. Wenn du nur den gerenderten Seiteninhalt als HTML-Ausschnitt brauchst, verwende ''do=export_xhtmlbody''.
+
+<code text>
+http://rowaworld.local/doku.php?id=pruefanleitung&do=export_xhtmlbody
+</code>
+
+Der Export übernimmt den DokuWiki-Inhalt, etwa Überschriften, Listen, Bilder und Tabellen. Das Canvas-Seitenlayout und seine Bedienfunktionen wie Tabellenfilter, Bilddialog und Farbumschalter gehören zur normalen Browseransicht. Ein normales DokuWiki-Inhaltsverzeichnis kann im vollständigen Export sichtbar sein. Der Canvas-Druckkopf fehlt in dieser Ausgabe. Ein Bild im exportierten HTML kann weiterhin auf eine Datei im ursprünglichen Wiki verweisen. Prüfe deshalb, ob die Zielgruppe darauf zugreifen kann.
+
+{{canvas_handbuch:benutzung:ausdruck_html_export.png?1000|HTML-Export derselben Prüfanleitung mit Artikeltitel, nummerierter Liste, Bild und Tabelle}}
+
+^ Gewünschtes Ergebnis ^ Passende Ausgabe ^
+| Eine Wiki-Seite lesen und die Canvas-Werkzeuge verwenden | Normale Leseansicht |
+| Papierausdruck oder PDF mit dem Canvas-Drucklayout | Druckvorschau des Browsers |
+| Gerenderten Artikel als HTML-Dokument oder Ausschnitt weiterverwenden | DokuWiki-HTML-Export |
+
+Weitere Beispiele für den Druck von Tabellen findest du unter [[canvas_handbuch:benutzung:bildschirm_und_druck|Darstellung auf dem Bildschirm und im Druck]].

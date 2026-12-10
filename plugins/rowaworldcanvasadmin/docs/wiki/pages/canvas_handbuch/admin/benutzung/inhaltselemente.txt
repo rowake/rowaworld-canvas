@@ -1,0 +1,77 @@
+====== Inhaltselemente ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Inhaltselemente**. In diesem Tab bearbeitest du die Inhalte und ihre Grundeinstellungen. Wenn du ein Element einem Bereich zuordnen oder seine Gerätesichtbarkeit ändern möchtest, öffne [[canvas_handbuch:admin:benutzung:seitenlayout|Seitenlayout]]. Dort stehen die für den jeweiligen Bereich verfügbaren Elemente.
+
+{{canvas_handbuch:admin:benutzung:inhaltselemente_uebersicht.png?850|Die vier Kartengruppen im aktuellen Tab Inhaltselemente}}
+
+===== Die Karten im Überblick =====
+
+^ Gruppe ^ Karte ^ Was du dort einstellst ^
+| Identität des Wikis | Wiki-Titel | Den Namen des Wikis, der unter anderem im Browser-Tab erscheint. |
+| ::: | Logo | Ein bereits verfügbares DokuWiki-Logo oder ein Logo aus einem Designpaket auswählen. |
+| ::: | Slogan | Eine kurze Zeile zum Wiki eingeben. Ein leeres Feld entfernt den Slogan. |
+| ::: | Copyright | Text, optionalen Link und Jahresangabe festlegen. |
+| Navigation und Benutzer | Suche | Suchfeld oder Suchsymbol, Platzhalter, Live-Suchvorschläge und Standardwerte für die Volltextsuche einstellen. |
+| ::: | Seitenpfad und zuletzt besuchte Seiten | Seitenpfad und Verlauf einstellen, etwa die Anzahl der zuletzt besuchten Seiten oder die Fixierung beim Scrollen. |
+| ::: | Übersicht und Seitenbaum | Beschriftung, Sortierung, Namensraumtiefe und ausgeschlossene Seiten oder Namensräume einstellen. |
+| ::: | Navigationsmenüs | Menüs und Einträge anlegen, bearbeiten und ordnen. |
+| ::: | Webseiten-, Seiten- und Benutzerwerkzeuge | Werkzeuggruppen und einzelne Werkzeuge ein- oder ausblenden und ihre Darstellung anpassen. Welche Aktionen verfügbar sind, hängt auch von den DokuWiki-Rechten ab. |
+| ::: | Anmeldeanzeige | Einstellen, ob angemeldete Personen ihren Anmeldenamen sehen. |
+| Artikel und ergänzende Inhalte | Wiki-Artikel | Typografische Ersetzungen und die Überschriftenebene für die Abschnittsbearbeitung einstellen. Den Artikeltext bearbeitest du auf der jeweiligen Wiki-Seite. |
+| ::: | Inhaltsverzeichnis | Mindestanzahl und Ebenen der Überschriften wählen und das Verhalten des Inhaltsverzeichnisses einstellen. |
+| ::: | Eingebundene Wiki-Seite | Seitenname, Überschrift, Symbol und Aufklappverhalten der eingebundenen Wiki-Seite einstellen. |
+| ::: | Widget-Bibliothek | Wiederverwendbare Text-, Linklisten-, Bild-, HTML-und-CSS-Widgets und Widgets für Seiteninformationen anlegen und pflegen. |
+| Seiteninformationen und Meldungen | Seiteninformationen | Seitenname, letzte Bearbeitung und Bearbeiter auswählen und die Darstellung im Fußbereich einstellen. |
+| ::: | Erfolgs- und Fehlermeldungen | Signalfarben für Hell und Dunkel einstellen. Diese Farben findest du auch im Tab [[canvas_handbuch:admin:benutzung:farben|Farben]]. |
+
+===== Beispiel 1 – Einen Slogan speichern =====
+
+Öffne die Karte **Slogan**, gib eine kurze Zeile ein und klicke auf **Einstellungen speichern**. Du kannst diesen Text als Vorlage verwenden.
+
+<code text>
+Wissen sammeln und teilen
+</code>
+
+Falls du den Slogan in der Fußzeile anzeigen möchtest, folge der Anleitung [[canvas_handbuch:admin:benutzung:copyright_slogan_fusszeile|Copyright und Slogan in der Fußzeile anzeigen]]. Die Anleitung [[canvas_handbuch:admin:benutzung:logo_fusszeile|Logo in der Fußzeile anzeigen]] zeigt den gleichen Ablauf für ein Logo.
+
+===== Beispiel 2 – Das Inhaltsverzeichnis prüfen =====
+
+  - Öffne die Karte **Inhaltsverzeichnis**. Unter **Einstellungen von DokuWiki** kannst du zum Test die Mindestanzahl auf **3**, die erste Ebene auf **1** und die letzte Ebene auf **3** setzen. Diese Einstellungen gelten für das gesamte Wiki.
+  - Setze das Häkchen bei **Inhaltsverzeichnis auf Wiki-Seiten anzeigen** und klicke auf **Inhaltsverzeichnis speichern**. Prüfe unter **Seitenlayout**, ob das Inhaltsverzeichnis einem Bereich zugeordnet und für das getestete Gerät eingeblendet ist.
+  - Speichere den folgenden DokuWiki-Code auf einer Testseite. Öffne die Seite und prüfe, ob die Einträge im Inhaltsverzeichnis zu den passenden Abschnitten springen.
+
+<code text>
+====== Handbuch zum Wiki ======
+
+===== Einstieg =====
+Hier beginnt die Anleitung.
+
+===== Erste Schritte =====
+Lege deine erste Wiki-Seite an.
+
+==== Eine Seite bearbeiten ====
+Öffne die Seite und klicke auf Bearbeiten.
+
+===== Hilfe =====
+Hier findest du weitere Hinweise.
+</code>
+
+{{canvas_handbuch:admin:benutzung:inhaltselemente_inhaltsverzeichnis.png?900|Karte Inhaltsverzeichnis mit Überschriftenebenen sowie Anzeige- und Bedienoptionen}}
+
+===== Beispiel 3 – Einen Hinweis als Widget anlegen =====
+
+Öffne **Widget-Bibliothek → Neues Widget**. Gib als Namen **Redaktionshinweis** ein und wähle den Widget-Typ **HTML und CSS**. Kopiere den ersten Block in **Text** und den zweiten in **CSS für dieses Widget**.
+
+<code html>
+<p>Fehler gefunden? Schick der Redaktion den Link zu dieser Seite.</p>
+</code>
+
+<code css>
+color: #24292f;
+background-color: #fff3cd;
+padding: 12px;
+</code>
+
+Prüfe die Vorschau, klicke auf **Widget anlegen** und kontrolliere in der Bibliothek die Checkbox **Aktiv**. Die Anleitung [[canvas_handbuch:admin:benutzung:html_css_widget_fusszeile|HTML-und-CSS-Widget anlegen und der Fußzeile zuordnen]] zeigt die anschließende Zuordnung. Für ein einfaches Widget ohne Formatierung gibt es die Anleitung [[canvas_handbuch:admin:benutzung:text_widget_fusszeile|Text-Widget anlegen und der Fußzeile zuordnen]].

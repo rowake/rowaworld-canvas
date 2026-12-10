@@ -1,0 +1,72 @@
+====== Fehler eingrenzen ======
+
+[[canvas_handbuch:admin:technik:start|Zum technischen Admin-Handbuch]]
+
+Beginne mit der sichtbaren Meldung und der letzten Änderung. Halte den betroffenen Tab, die Wiki-Seiten-ID und die Versionen von Template und Plugin fest. Prüfe bei Anzeigeproblemen auch den Farbmodus, die Fensterbreite und die Benutzergruppe. So lässt sich derselbe Fall gezielt nachstellen.
+
+===== Die häufigsten Ursachen =====
+
+^ Beobachtung ^ Zuerst prüfen ^
+| **Template-Konfiguration** fehlt oder öffnet nur einen Hinweis. | Administratorrechte, Plugin-Aktivierung und aktives Template. |
+| Ein Feld ist ausgegraut oder die Einstellung wird nicht gespeichert. | Geschützte DokuWiki-Konfiguration, Rückmeldung des Formulars und gegebenenfalls Schreibrechte. |
+| **ZIP mit Ressourcen** fehlt oder ein Import scheitert. | PHP-ZIP im Webserver, vorhandene Ressourcen sowie Format- und Template-Version der Datei. |
+| Die eigene Schrift lässt sich nicht ablegen. | Dateiformat, Größe, Lizenzangabe und Dekodierprüfung im Webserver. |
+| Ein Widget, eine Galerie oder ein Bildvergleich bleibt leer. | Widget-ID, Veröffentlichung, Zuordnung, Sichtbarkeitsregeln und Leserechte der Medien. |
+
+===== 1. Admin-Eintrag fehlt oder ein Feld ist gesperrt =====
+
+Melde dich als Administrator an und prüfe unter **Admin → Erweiterungen verwalten → Installierte Plugins**, ob das Admin-Plugin aktiviert ist. Unter **Admin → Konfiguration** muss das zugehörige Template aktiv sein. Ein alter Direktlink kann das Plugin noch öffnen, auch wenn seine Konfiguration zum derzeit aktiven Template nicht passt.
+
+{{canvas_handbuch:admin:technik:fehler_template_inaktiv.png?950|Hinweis der Template-Konfiguration bei einem absichtlich abweichenden aktiven Template}}
+
+Diese PowerShell-Prüfung sucht die Metadaten unter den erwarteten Ordnernamen und gibt die Versionszeilen aus. Passe den Wiki-Pfad an.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$files = @(
+    (Join-Path $wiki 'lib/plugins/rowaworldcanvasadmin/plugin.info.txt')
+    (Join-Path $wiki 'lib/tpl/rowaworldcanvas/template.info.txt')
+)
+foreach ($file in $files) {
+    if (Test-Path -LiteralPath $file -PathType Leaf) {
+        Select-String -LiteralPath $file -Pattern '^version\s+'
+    } else {
+        Write-Warning "Datei fehlt: $file"
+    }
+}
+</code>
+
+Ist nur ein bestimmtes Feld gesperrt, prüfe, ob es in ''conf/local.protected.php'' oder einer anderen geschützten Konfigurationsdatei vorgegeben ist. Wenn mehrere Formulare gleichzeitig nicht speichern, prüfe die Rückmeldung in der Oberfläche und ob der PHP-Webprozess die aktive lokale Konfigurationsdatei und ihr Verzeichnis beschreiben kann. Die Dateipfade findest du unter [[canvas_handbuch:admin:technik:konfiguration_dateien_sicherungen|Konfiguration, Dateien und Sicherungen]].
+
+===== 2. ZIP-Angebot oder Import prüfen =====
+
+Bei einer Sicherung ohne verfügbare Logos oder Schriften bleibt **JSON herunterladen** nutzbar. Die Sicherungsliste zeigt in diesem Fall einen Hinweis zu den fehlenden ZIP-Ressourcen.
+
+{{canvas_handbuch:admin:technik:fehler_zip_ressourcen.png?950|Aktuelle Sicherungsliste mit JSON-Download und dem Hinweis, dass für den ZIP-Export keine Ressourcen vorliegen}}
+
+Wenn ZIP-Funktionen generell fehlen, prüfe, ob die ZIP-Erweiterung im **PHP des Webservers** geladen ist. Die folgende PowerShell-Abfrage ist ein erster Test der lokalen PHP-Kommandozeile. Der Webserver kann eine andere PHP-Konfiguration verwenden.
+
+<code powershell>
+php --ini
+php -m | Select-String -Pattern '^zip$'
+</code>
+
+Bei einer Meldung zur inkompatiblen Sicherung kannst du die Kopfdaten einer **JSON-Sicherung** lesen, ohne die enthaltenen Einstellungen auszugeben. Der folgende Befehl erwartet die Datei im aktuellen Verzeichnis.
+
+<code powershell>
+Get-Content -LiteralPath './farbstand-beispiel.json' -Raw |
+    ConvertFrom-Json |
+    Select-Object format_version, template, template_version
+</code>
+
+RoWa Canvas **1.0.3** akzeptiert für Sicherungen auch die Version **1.0.2** im Format **1**. Die Versionsangabe bleibt beim Import erhalten. Für [[canvas_handbuch:admin:benutzung:designprofile|Designprofile]] gelten eigene Importregeln. Ändere die Versionsangabe einer Exportdatei nicht auf Verdacht. Die Schritte für eine gültige Datei stehen im [[canvas_handbuch:admin:benutzung:sicherung|Kapitel Sicherung]].
+
+===== 3. Schriftimport und fehlende Inhalte prüfen =====
+
+Bei **Eigene Schriften prüfen und verwalten** prüfst du zuerst Dateiformat, Größe, Schriftname und Lizenzangabe. Meldet die Oberfläche, dass die Dekodierprüfung nicht verfügbar ist, kontrolliere ''ROWAWORLD_OTS_BINARY'' im PHP-Webprozess. Der Wert muss auf eine ausführbare Datei des OpenType Sanitizers zeigen. Der PHP-Prozess benötigt außerdem ''proc_open'' und Zugriff auf sein temporäres Verzeichnis.
+
+{{canvas_handbuch:admin:technik:fehler_schriftpruefung.png?950|Schriftverwaltung mit der Meldung zur nicht verfügbaren Dekodierprüfung in der Testumgebung}}
+
+Fehlt ein Widget oder Medieninhalt, prüfe zunächst die **Widget-Bibliothek** und danach **Seitenlayout**. Vergleiche die Widget-ID im Wiki-Code mit dem tatsächlichen Widget. Prüfe dessen Status, Zuordnung und Gerätesichtbarkeit sowie Seiten-, Namensraum- und Gruppenfilter. Öffne das betroffene Medium mit demselben Konto, das den Fehler sieht. So erkennst du, ob dessen Leserechte ausreichen.
+
+Wenn die Oberfläche nur eine allgemeine Fehlermeldung ausgibt, suche zum notierten Zeitpunkt im DokuWiki-Fehlerprotokoll oder im Fehlerprotokoll des PHP-Webservers. Bei Standard-Datenpfaden liegen DokuWiki-Fehlerprotokolle unter ''data/log/error/''. Für eine Rückfrage genügen die betroffene Aktion, die Versionen und die relevante Meldung. Entferne persönliche Daten, Zugangsdaten und Sicherheitstoken aus Auszügen.

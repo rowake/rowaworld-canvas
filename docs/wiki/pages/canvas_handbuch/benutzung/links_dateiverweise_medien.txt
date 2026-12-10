@@ -1,0 +1,57 @@
+====== Links, Dateiverweise und Medien ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Eine Service-Seite kann auf eine andere Wiki-Seite, eine externe Website oder eine Datei verweisen. Wenn ein Audio- oder Videoformat unterstützt wird, kannst du es auch direkt im Artikel abspielen.
+
+===== 1. Wiki-Seiten und externe Websites verlinken =====
+
+Setze das Ziel und einen sprechenden Linktext in doppelte eckige Klammern. Der senkrechte Strich trennt beide Teile. Das erste Ziel ist eine Wiki-Seiten-ID, das zweite eine Webadresse. Ersetze beide durch die Ziele, die du verwenden möchtest.
+
+<code text>
+[[service:kontakt|Serviceteam kontaktieren]]
+[[https://example.org/handbuch|Externes Handbuch öffnen]]
+</code>
+
+In RoWa Canvas sind fehlende interne Seiten gestrichelt unterstrichen. Externe HTTP- und HTTPS-Links lassen sich am Symbol erkennen. Teste beide Links nach dem Speichern. Ob ein Link in einem neuen Tab geöffnet wird, kann die Wiki-Administration einstellen.
+
+===== 2. Eine lokale Datei verlinken =====
+
+Lade das PDF im Medien-Manager hoch. Wenn es im Namensraum ''beispiele'' liegt, verweist der folgende Quelltext auf die Medien-ID ''beispiele:abholschein.pdf''. Der Doppelpunkt am Anfang macht den Pfad unabhängig vom Namensraum der Wiki-Seite. Der Text rechts vom senkrechten Strich erscheint als Link.
+
+<code text>
+{{:beispiele:abholschein.pdf|Abholschein öffnen}}
+</code>
+
+Je nach Browser öffnet sich die Datei direkt oder wird heruntergeladen. Wenn die Wiki-Administration die Canvas-Dateiinformationen aktiviert hat, kann der Link zusätzlich Dateiformat und Größe anzeigen. DokuWiki prüft die Medienrechte. Probiere einen geschützten Verweis mit dem Konto aus, das auf die Datei zugreifen soll.
+
+{{canvas_handbuch:benutzung:links_dateiverweise.png?1000|Interner Link, externer Link mit Symbol und PDF-Verweis mit Format und Dateigröße}}
+
+===== 3. Audio und Video einbetten =====
+
+Lade die Dateien in den Medien-Manager und ersetze die Medien-IDs in diesen Beispielen. In einem unterstützten Format erscheint ein Wiedergabeelement. Du kannst im Vorschaufenster prüfen, wie der Browser das Medium darstellt.
+
+<code text>
+{{:beispiele:kurzhinweis.wav|Kurzhinweis zur Abholung}}
+{{:beispiele:geraet-erstellen.mp4|Video zur Einrichtung}}
+</code>
+
+{{canvas_handbuch:benutzung:medien_lokal_audio.png?1000|Lokal eingebundener Kurzhinweis mit Audio-Steuerung im Browser}}
+
+Ergänze zu einer wichtigen Audiodatei eine Textfassung. Bei einer Videoanleitung helfen Untertitel oder eine kurze Beschreibung der Schritte, wenn jemand den Ton nicht hören kann.
+
+===== 4. Externe Medien mit Ladebestätigung anzeigen =====
+
+Mit aktivem **RoWa Canvas Admin** und dem passenden Template zeigt Canvas für unterstützte extern eingebundene Medien zunächst einen Platzhalter mit dem Anbieter. Über **Freigabe anzeigen** öffnest du die Rückfrage. Erst mit **Externes Medium laden** wird der externe Anbieter für dieses Medium kontaktiert. **Abbrechen** schließt die Rückfrage, und das Medium bleibt gesperrt.
+
+Das erste Beispiel verwendet einen direkten Bildlink, das zweite die Canvas-Syntax für ein externes Video. Ersetze die Platzhalteradresse beim Bild durch die Adresse der tatsächlichen Bilddatei. Für ''canvasvideo'' unterstützt Canvas gängige YouTube- und Vimeo-Links.
+
+<code text>
+{{https://example.org/bilder/arbeitsplatz.png?nolink|Arbeitsplatz beim externen Anbieter}}
+
+<canvasvideo>https://vimeo.com/76979871|Beispielvideo zur Bedienung</canvasvideo>
+</code>
+
+{{canvas_handbuch:benutzung:medien_extern_freigabe.png?1000|Canvas-Rückfrage mit Anbieter und den Aktionen Externes Medium laden und Abbrechen}}
+
+Wenn du eine Datei nur zum Öffnen anbieten möchtest, verwende einen Link. Für Bilder mit Alternativtext oder sichtbarer Beschreibung siehe [[canvas_handbuch:benutzung:bild_mit_beschreibung|Ein Bild mit Beschreibung einfügen]].

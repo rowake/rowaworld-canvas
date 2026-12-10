@@ -1,0 +1,34 @@
+====== RoWa Canvas Admin – Benutzerhandbuch ======
+
+[[canvas_handbuch:start|Zur Handbuchübersicht]]
+
+Hier findest du Anleitungen für die tägliche Arbeit mit der Template-Konfiguration von RoWa Canvas Admin.
+
+===== Tabs der Template-Konfiguration =====
+
+^ Tab ^ Wofür du ihn brauchst ^
+| [[canvas_handbuch:admin:benutzung:allgemein|Allgemein]] | Dateiverweise und Druckansicht einstellen. |
+| [[canvas_handbuch:admin:benutzung:inhaltselemente|Inhaltselemente]] | Grundeinstellungen für Wiki-Titel, Logo, Suche, Menüs und Widgets bearbeiten. |
+| [[canvas_handbuch:admin:benutzung:layoutbereiche|Layoutbereiche]] | Die gesamte Seite und ihre Layoutbereiche gestalten. Hier stellst du unter anderem Abstände, Breiten und die Gerätesichtbarkeit des Fußbereichs ein. |
+| [[canvas_handbuch:admin:benutzung:seitenlayout|Seitenlayout]] | Inhaltselemente einem Layoutbereich oder einer Fußzeilenspalte zuordnen. In den Zuordnungstabellen kannst du ihre Reihenfolge und Sichtbarkeit festlegen. |
+| [[canvas_handbuch:admin:benutzung:navigation|Navigation]] | Über diesen Tab gelangst du zu den Navigationsmenüs, zu den Einstellungen der Kopfnavigation und zum Seitenlayout. |
+| [[canvas_handbuch:admin:benutzung:farben|Farben]] | Den Farbmodus und die Grundpalette einstellen. Farben für Layoutbereiche, Meldungen und Elemente kannst du gesondert anpassen. |
+| [[canvas_handbuch:admin:benutzung:typografie|Typografie]] | Schriften für Wiki-Titel, Überschriften, Fließtext und einzelne Layoutbereiche einstellen. Eigene Schriftdateien verwaltest du ebenfalls hier. |
+| [[canvas_handbuch:admin:benutzung:designprofile|Designprofile]] | Gestaltungseinstellungen als Profile speichern, vergleichen und übernehmen. |
+| [[canvas_handbuch:admin:benutzung:sicherung|Sicherung]] | Die Template-Konfiguration sichern, eine Wiederherstellung prüfen und ausgewählte Einstellungen zurückholen. |
+
+<canvascaption>Anleitungen zum Fußbereich</canvascaption>
+^ Anleitung ^ Thema ^
+| [[canvas_handbuch:admin:benutzung:seiteninformationen_fusszeile|Seiteninformationen in der Fußzeile anzeigen]] | Inhaltselemente |
+| [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]] | Aufbau |
+| [[canvas_handbuch:admin:benutzung:navigationsmenue_fusszeile|Navigationsmenü anlegen und der Fußzeile zuordnen]] | Navigation |
+| [[canvas_handbuch:admin:benutzung:text_widget_fusszeile|Text-Widget anlegen und der Fußzeile zuordnen]] | Widgets |
+| [[canvas_handbuch:admin:benutzung:linklisten_widget_fusszeile|Linklisten-Widget anlegen und der Fußzeile zuordnen]] | Widgets |
+| [[canvas_handbuch:admin:benutzung:bild_widget_fusszeile|Bild-Widget anlegen und der Fußzeile zuordnen]] | Widgets |
+| [[canvas_handbuch:admin:benutzung:html_css_widget_fusszeile|HTML-und-CSS-Widget anlegen und der Fußzeile zuordnen]] | Widgets |
+| [[canvas_handbuch:admin:benutzung:copyright_slogan_fusszeile|Copyright und Slogan in der Fußzeile anzeigen]] | Inhaltselemente |
+| [[canvas_handbuch:admin:benutzung:logo_fusszeile|Logo in der Fußzeile anzeigen]] | Inhaltselemente |
+| [[canvas_handbuch:admin:benutzung:fusszeile_sichtbarkeit|Sichtbarkeit der Fußzeile für Desktop, Tablet und Smartphone einstellen]] | Sichtbarkeit |
+| [[canvas_handbuch:admin:benutzung:fusszeile_ausblendregeln|Fußzeile für bestimmte Seiten, Namensräume und Benutzergruppen ausblenden]] | Sichtbarkeit |
+
+Die ausführliche Fassung des Benutzerhandbuchs liegt im Admin-Paket unter ''docs/RoWa-Canvas-Admin-Benutzerhandbuch.md''.

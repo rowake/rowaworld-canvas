@@ -1,0 +1,59 @@
+====== Seitenlayout ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Seitenlayout**. In jeder Karte siehst du, welche Inhaltselemente dem Bereich zugeordnet sind. Texte, Menüs und Widgets pflegst du unter [[canvas_handbuch:admin:benutzung:inhaltselemente|Inhaltselemente]]. Die Sichtbarkeit ganzer Bereiche und die Anzahl der Fußzeilenspalten stellst du unter [[canvas_handbuch:admin:benutzung:layoutbereiche|Layoutbereiche]] ein.
+
+===== Die sechs Karten im Überblick =====
+
+^ Bereich ^ Typische Aufgabe ^
+| Kopfbereich | Wiki-Titel, Logo, Suche oder ein Widget anordnen. |
+| Kopfnavigation | Ein Navigationsmenü hinzufügen und seine Sichtbarkeit je Gerät einstellen. |
+| Infobereich | Die Gerätesichtbarkeit von Seitenpfad und zuletzt besuchten Seiten einstellen. Ein zugeordnetes Inhaltsverzeichnis erscheint als Overlay unterhalb des Infobereichs. Meldungen erscheinen bei Bedarf oberhalb des Inhalts. |
+| Inhaltsbereich | Ergänzende Elemente unter dem Wiki-Artikel anordnen. Ein hier zugeordnetes Inhaltsverzeichnis erscheint oberhalb des Inhalts. Der Wiki-Artikel hat einen festen Platz. |
+| Seitenleiste | Module wie Übersicht, Werkzeuge, Menüs und Inhaltsverzeichnis anordnen. Suche, Logo, Slogan und Copyright erscheinen bei Zuordnung oben. |
+| Fußbereich | Inhaltselemente einer bestimmten Spalte zuordnen und innerhalb der Spalte anordnen. |
+
+===== Beispiel 1 – Einen Hinweis im Kopfbereich hinzufügen =====
+
+Lege in **Inhaltselemente → Widget-Bibliothek** ein aktives Text-Widget namens **Redaktionshinweis** an. Diesen Text kannst du in das Widget kopieren.
+
+<code text>
+Fragen zu einer Wiki-Seite? Schick der Redaktion den Link.
+</code>
+
+  - Öffne **Seitenlayout → Kopfbereich**. Wähle unter **Inhaltselement hinzufügen** den Redaktionshinweis und klicke auf **Hinzufügen**.
+  - Wähle bei **Anordnung im Kopfbereich** die Option **Vertikal**, damit die Elemente untereinander stehen, und klicke auf **Anordnung speichern**. Bei **Horizontal** stehen die Elemente nebeneinander, soweit Platz verfügbar ist.
+  - Verschiebe den Redaktionshinweis mit den Pfeilen an die gewünschte Stelle. Die Reihenfolge gilt für alle Geräte und wird mit dem Klick auf den Pfeil gespeichert.
+  - Wenn der Hinweis nur auf dem Desktop erscheinen soll, lass in seiner Zeile nur **Desktop** angehakt und klicke auf **Sichtbarkeit speichern**.
+
+{{canvas_handbuch:admin:benutzung:seitenlayout_kopfbereich.png?1000|Zuordnungstabelle im Kopfbereich mit vertikaler Anordnung und einem Widget nur für Desktop}}
+
+Mit **Entfernen** löst du die Zuordnung zum Bereich. Das Widget bleibt in der Bibliothek erhalten. Falls ein Widget im Auswahlfeld fehlt, prüfe, ob es aktiv und veröffentlicht ist.
+
+===== Beispiel 2 – Das Inhaltsverzeichnis unter dem Infobereich öffnen =====
+
+Aktiviere zuerst die Anzeige des Inhaltsverzeichnisses unter **Inhaltselemente → Inhaltsverzeichnis**. Öffne dann **Seitenlayout → Infobereich** und wähle unter **Inhaltselement hinzufügen** das **Inhaltsverzeichnis**. Falls es dort bereits in der Tabelle steht, kannst du direkt die Gerätesichtbarkeit bearbeiten.
+
+{{canvas_handbuch:admin:benutzung:seitenlayout_infobereich.png?1000|Infobereich mit fest platzierten Meldungen und zugeordnetem Inhaltsverzeichnis als Overlay}}
+
+Prüfe die Zuordnung auf einer Seite mit mehreren Überschriften. Das zweite Beispiel auf der Seite [[canvas_handbuch:admin:benutzung:inhaltselemente|Inhaltselemente]] enthält eine Testseite zum Kopieren. Wenn du das Inhaltsverzeichnis stattdessen dem **Inhaltsbereich** zuweist, steht es oberhalb des Artikels. In der **Seitenleiste** lässt es sich zwischen den beweglichen Modulen anordnen. Prüfe beim Wechsel des Bereichs die Zuordnung für jede gewünschte Geräteklasse.
+
+===== Beispiel 3 – Inhalt einer Fußzeilenspalte zuordnen =====
+
+Richte unter **Layoutbereiche → Fußbereich** zuerst mindestens eine Spalte ein. Öffne danach **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf. Wähle zum Beispiel **Copyright** unter **Inhaltselement hinzufügen** und klicke auf **Hinzufügen**. Wenn mehrere Spalten vorhanden sind, kannst du für einen bestehenden Eintrag eine Zielspalte wählen und auf **Verschieben** klicken.
+
+{{canvas_handbuch:admin:benutzung:seitenlayout_fussbereich.png?1000|Geöffnete Fußzeilenspalte mit Copyright, Gerätesichtbarkeit und Auswahl der Zielspalte}}
+
+Der folgende JSON-Ausschnitt veranschaulicht, wie eine Zuordnung von Copyright zur zweiten Spalte für Desktop und Tablet aussehen kann. Die Werte stellst du über die Oberfläche ein.
+
+<code json>
+{
+  "count": 2,
+  "managed": true,
+  "assignments": { "copyright": 2 },
+  "visibility": { "copyright": ["desktop", "tablet"] }
+}
+</code>
+
+Damit das Copyright erscheint, müssen auch der Fußbereich und seine Spalte auf dem jeweiligen Gerät sichtbar sein. Weitere Beispiele findest du unter [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]] und [[canvas_handbuch:admin:benutzung:fusszeile_sichtbarkeit|Sichtbarkeit der Fußzeile nach Gerät einstellen]].

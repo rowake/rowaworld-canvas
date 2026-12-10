@@ -1,0 +1,472 @@
+/* Gestaltet die DokuWiki-Administration und die Canvas-Konfiguration. Die Farbvariablen folgen dem aktiven Bootstrap-Farbmodus. */
+
+[data-canvas-admin] {
+    --canvas-admin-surface: var(--bs-tertiary-bg);
+    --canvas-admin-border: var(--bs-border-color);
+    --canvas-admin-link: var(--bs-link-color);
+}
+
+[data-canvas-admin] :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+[data-canvas-admin] :is(input, select, textarea, fieldset) {
+    max-inline-size: 100%;
+}
+
+/* DokuWiki extension tabs and the introduction panel below them. */
+[data-canvas-admin] #extension__manager > .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+[data-canvas-admin] #extension__manager > .tabs > li > a {
+    display: block;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--canvas-admin-border);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-body-bg);
+    color: var(--canvas-admin-link);
+    text-decoration: none;
+}
+
+[data-canvas-admin] #extension__manager > .tabs > li > a:hover {
+    background: var(--canvas-admin-surface);
+    color: var(--bs-link-hover-color);
+    text-decoration: underline;
+}
+
+[data-canvas-admin] #extension__manager > .tabs > .active > a {
+    border-color: var(--bs-primary-border-subtle);
+    background: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary-text-emphasis);
+    font-weight: 600;
+}
+
+[data-canvas-admin] #extension__manager > .panelHeader {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--canvas-admin-border);
+    border-radius: var(--bs-border-radius);
+    background: var(--canvas-admin-surface);
+    color: var(--bs-body-color);
+}
+
+[data-canvas-admin] #extension__manager > .panelHeader > :last-child {
+    margin-block-end: 0;
+}
+
+[data-canvas-admin] .ui-admin {
+    max-inline-size: 75rem;
+}
+
+[data-canvas-admin] .ui-admin h1 {
+    margin-block-end: 0.75rem;
+}
+
+[data-canvas-admin] .ui-admin h2 {
+    margin-block: 1.75rem 0.75rem;
+}
+
+[data-canvas-admin] .ui-admin > :is(.admin_tasks, .admin_plugins) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.625rem;
+    padding: 0;
+    margin-block: 0 1rem;
+    list-style: none;
+}
+
+[data-canvas-admin] .ui-admin > :is(.admin_tasks, .admin_plugins) > li {
+    min-inline-size: 0;
+    margin: 0;
+}
+
+[data-canvas-admin] .ui-admin > :is(.admin_tasks, .admin_plugins) .li {
+    block-size: 100%;
+}
+
+[data-canvas-admin] .ui-admin > :is(.admin_tasks, .admin_plugins) a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    min-block-size: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--canvas-admin-border);
+    border-radius: var(--bs-border-radius);
+    background: var(--canvas-admin-surface);
+    color: var(--canvas-admin-link);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+[data-canvas-admin] .ui-admin > :is(.admin_tasks, .admin_plugins) a:is(:hover, :focus-visible) {
+    border-color: currentColor;
+    text-decoration: underline;
+}
+
+[data-canvas-admin] .ui-admin > :is(.admin_tasks, .admin_plugins) .icon {
+    display: inline-flex;
+    flex: 0 0 1.25rem;
+    align-items: center;
+    min-block-size: 1.5em;
+}
+
+[data-canvas-admin] .ui-admin > :is(.admin_tasks, .admin_plugins) .icon svg {
+    display: block;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    fill: currentColor;
+    stroke: none;
+}
+
+[data-canvas-admin] .ui-admin #admin__version {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-block-start: 1.25rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--canvas-admin-border);
+    border-radius: var(--bs-border-radius);
+    background: var(--canvas-admin-surface);
+    color: var(--bs-secondary-color);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+/* Native DokuWiki configuration manager */
+[data-canvas-admin]:has(#config__manager) #dw__toc {
+    margin-block: 0.75rem 1.25rem;
+    background: var(--canvas-admin-surface);
+    border-color: var(--canvas-admin-border);
+}
+
+[data-canvas-admin]:has(#config__manager) #dw__toc > div {
+    max-block-size: 13rem;
+    overflow: auto;
+    padding-block-end: 0.5rem;
+}
+
+[data-canvas-admin]:has(#config__manager) #dw__toc > div > ul {
+    columns: 15rem 3;
+    column-gap: 1.75rem;
+}
+
+[data-canvas-admin]:has(#config__manager) #dw__toc > div > ul > li {
+    break-inside: avoid;
+}
+
+[data-canvas-admin] #config__manager fieldset {
+    min-inline-size: 0;
+    margin: 0 0 1.25rem;
+    padding: 0 0.75rem 0.75rem;
+    border: 1px solid var(--canvas-admin-border);
+    border-radius: var(--bs-border-radius);
+    background: var(--canvas-admin-surface);
+    color: var(--bs-body-color);
+    scroll-margin-block-start: 5rem;
+}
+
+[data-canvas-admin] #config__manager legend {
+    float: none;
+    inline-size: auto;
+    padding-inline: 0.375rem;
+    margin-inline: 0.125rem;
+    font-weight: 600;
+    color: var(--bs-emphasis-color);
+    overflow-wrap: anywhere;
+}
+
+[data-canvas-admin] #config__manager table.inline {
+    table-layout: fixed;
+    margin: 0;
+}
+
+[data-canvas-admin] #config__manager fieldset td {
+    padding: 0.6rem;
+    text-align: start;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+    background: var(--bs-body-bg);
+    border-color: var(--canvas-admin-border);
+}
+
+[data-canvas-admin] #config__manager fieldset td.value {
+    width: 46%;
+    inline-size: 46%;
+}
+
+[data-canvas-admin] #config__manager td.label span.outkey {
+    float: none;
+    margin: 0 0 0.2rem;
+    padding: 0;
+    background: transparent;
+    color: var(--bs-secondary-color);
+}
+
+[data-canvas-admin] #config__manager td.label img {
+    float: inline-end;
+    padding-inline: 0.25rem;
+}
+
+[data-canvas-admin] #config__manager tr {
+    --canvas-config-input-bg: var(--bs-body-bg);
+    --canvas-config-input-border: var(--bs-secondary-border-subtle);
+}
+
+[data-canvas-admin] #config__manager tr.default {
+    --canvas-config-input-bg: var(--bs-primary-bg-subtle);
+    --canvas-config-input-border: var(--bs-primary-border-subtle);
+}
+
+[data-canvas-admin] #config__manager tr.protected {
+    --canvas-config-input-bg: var(--bs-danger-bg-subtle);
+    --canvas-config-input-border: var(--bs-danger-border-subtle);
+}
+
+[data-canvas-admin] #config__manager tr :is(.input, input, textarea, select, .selection) {
+    background-color: var(--canvas-config-input-bg);
+    color: var(--bs-body-color);
+    border-color: var(--canvas-config-input-border);
+}
+
+/* The native config plugin gives protected fields important color rules. */
+[data-canvas-admin] #config__manager tr.protected :is(.input, input, textarea, select, .selection) {
+    background-color: var(--canvas-config-input-bg) !important;
+    color: var(--bs-body-color) !important;
+}
+
+[data-canvas-admin] #config__manager tr td.value.error {
+    background: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger-text-emphasis);
+}
+
+[data-canvas-admin] #config__manager td.value :is(input.edit, select.edit, textarea.edit, .input) {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0.25rem 0.375rem;
+    border: 1px solid var(--canvas-config-input-border);
+    border-radius: var(--bs-border-radius-sm);
+}
+
+[data-canvas-admin] #config__manager input[type="checkbox"] {
+    accent-color: var(--bs-primary);
+}
+
+[data-canvas-admin] #config__manager .selection {
+    float: none;
+    inline-size: auto;
+    max-inline-size: 100%;
+    margin: 0.125rem 0;
+    padding: 0.125rem;
+}
+
+[data-canvas-admin] #config__manager .selection label {
+    float: none;
+    inline-size: auto;
+}
+
+[data-canvas-widget-footer-devices] legend {
+    float: none;
+    inline-size: auto;
+}
+
+[data-canvas-widget-footer-devices] .form-check {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-inline-start: 0;
+}
+
+[data-canvas-widget-footer-devices] .form-check-input {
+    float: none;
+    flex: none;
+    margin-inline-start: 0;
+}
+
+[data-canvas-backup-table] thead th {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+[data-canvas-backup-table] tbody th[scope="row"] {
+    min-inline-size: 13rem;
+}
+
+[data-canvas-backup-table] .canvas-backup-actions {
+    inline-size: 1%;
+    min-inline-size: 19rem;
+}
+
+[data-canvas-backup-table] .canvas-backup-actions > form .btn {
+    white-space: nowrap;
+}
+
+[data-canvas-backup-table] .canvas-backup-secondary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+}
+
+[data-canvas-backup-table] .canvas-backup-secondary-actions > details[open] {
+    flex-basis: 100%;
+}
+
+[data-canvas-admin-review] .table code {
+    color: inherit;
+}
+
+[data-canvas-admin-content] .canvas-settings-section {
+    margin-block: 0 1rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--canvas-admin-surface);
+    scroll-margin-block-start: 5rem;
+    min-inline-size: 0;
+}
+
+[data-canvas-admin-content] .canvas-settings-section > summary {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+[data-canvas-admin-content] .canvas-settings-section > summary:hover {
+    text-decoration: underline;
+}
+
+[data-canvas-admin-content] .canvas-settings-section[open] > summary {
+    border-block-end: 1px solid var(--bs-border-color);
+}
+
+[data-canvas-admin-content] .canvas-settings-body {
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+[data-canvas-admin-content] .canvas-footer-device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+[data-canvas-admin-content] .canvas-footer-device-grid > fieldset {
+    min-inline-size: 0;
+}
+
+[data-canvas-admin-content] .canvas-footer-device-grid .form-label {
+    display: block;
+}
+
+[data-canvas-admin-content] .canvas-palette-modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    align-items: start;
+    gap: 1.25rem;
+}
+
+[data-canvas-admin-content] .canvas-palette-modes > fieldset {
+    min-inline-size: 0;
+}
+
+[data-canvas-admin-content] .canvas-settings-table {
+    table-layout: fixed;
+    --bs-table-bg: transparent;
+}
+
+[data-canvas-admin-content] .canvas-settings-table th {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+[data-canvas-admin-content] .canvas-settings-table td {
+    inline-size: 45%;
+}
+
+[data-canvas-admin-content] .canvas-settings-table :is(select, input) {
+    max-inline-size: 16rem;
+}
+
+[data-canvas-admin-content] .canvas-widget-list {
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+[data-canvas-admin-content] .canvas-widget-list:not(.canvas-widget-list-cards) {
+    border: 1px solid var(--canvas-admin-border);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-body-bg);
+}
+
+/* The list heading and widget summaries share the same column widths. */
+[data-canvas-admin-content] .canvas-widget-list-heading,
+[data-canvas-admin-content] .canvas-widget-row {
+    --canvas-widget-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: var(--canvas-widget-columns);
+    gap: .5rem;
+    padding: .5rem;
+    border-bottom: 1px solid var(--bs-border-color);
+    overflow-wrap: anywhere;
+}
+
+[data-canvas-admin-content] .canvas-widget-list-heading {
+    background: var(--canvas-admin-surface);
+    border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
+    font-weight: 600;
+}
+
+[data-canvas-admin-content] .canvas-widget-row {
+    cursor: pointer;
+}
+
+[data-canvas-admin-content] .canvas-widget-row:hover,
+[data-canvas-admin-content] .canvas-widget-row:focus-within {
+    background: var(--canvas-admin-surface);
+}
+
+[data-canvas-admin-content] .canvas-widget-activity {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+[data-canvas-admin-content] .canvas-widget-list-cards > .canvas-widget-list-heading {
+    display: none;
+}
+
+[data-canvas-admin-content] .canvas-widget-row > :last-child::before {
+    content: "▸ ";
+}
+
+[data-canvas-admin-content] details[open] > .canvas-widget-row > :last-child::before {
+    content: "▾ ";
+}
+
+[data-canvas-admin-content] [data-widget-form] .canvas-widget-short-field {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: .5rem;
+}
+
+[data-canvas-admin-content] .canvas-widget-short-field :is(input, select) {
+    max-width: 24rem;
+}
+
+@media (max-width: 575px) {
+    [data-canvas-admin-content] .canvas-widget-list-heading {
+        display: none;
+    }
+
+    [data-canvas-admin-content] .canvas-widget-row {
+        --canvas-widget-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-canvas-admin-content] [data-widget-form] .canvas-widget-short-field {
+        grid-template-columns: 1fr;
+    }
+}

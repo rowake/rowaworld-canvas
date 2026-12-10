@@ -1,0 +1,47 @@
+====== Fußzeile für bestimmte Seiten, Namensräume und Benutzergruppen ausblenden ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Mit Ausblendregeln kannst du den gesamten Fußbereich in der normalen Seitenansicht ausblenden. Die Geräteauswahl und die Zuordnung der Inhalte bleiben dabei erhalten. Schon eine passende Regel reicht aus.
+
+===== 1. Einstellungen öffnen =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Layoutbereiche → Fußbereich**.
+  - Klappe **Verhalten und Sichtbarkeit** auf. Lass den Fußbereich eingeblendet und die gewünschten Geräte angehakt. Wie das geht, zeigt [[canvas_handbuch:admin:benutzung:fusszeile_sichtbarkeit|Sichtbarkeit der Fußzeile für Desktop, Tablet und Smartphone einstellen]].
+  - Trage die gewünschten Ausnahmen in die drei Felder unterhalb der Geräteauswahl ein. Trenne mehrere Einträge im selben Feld mit Kommas. Ein leeres Feld setzt für diese Art keine Ausnahme.
+
+{{canvas_handbuch:admin:benutzung:fusszeile_ausblendregeln_einstellungen.png?900|Aktuelle Karte Verhalten und Sichtbarkeit mit drei ausgefüllten Ausblendregeln}}
+
+===== 2. Die passenden Regeln eintragen =====
+
+**Einzelne Seiten.** Trage die vollständigen Seiten-IDs ein, einschließlich des Namensraums. Das Beispiel blendet die Fußzeile auf genau den beiden angegebenen Seiten aus.
+
+<code text>
+canvas_handbuch:admin:benutzung:fusszeile_spalten, handbuch:druckansicht
+</code>
+
+**Ganze Namensräume.** Trage den Namensraum ohne abschließenden Doppelpunkt ein. Die Regel für ''entwuerfe'' gilt beispielsweise auch für ''entwuerfe:2026:notiz''. Mit ''intern:archiv'' erfasst du nur diesen Teil des Namensraums ''intern'' samt seinen Unterordnern.
+
+<code text>
+entwuerfe, intern:archiv
+</code>
+
+**Benutzergruppen.** Trage DokuWiki-Gruppennamen ein. Bei Mitgliedschaft in mindestens einer der angegebenen Gruppen wird die Fußzeile ausgeblendet. Ersetze die Beispielnamen durch die tatsächlichen Gruppen deines Wikis.
+
+<code text>
+gastredaktion, praktikanten
+</code>
+
+Die drei Regeln gelten unabhängig voneinander. Eine Seite im Namensraum ''entwuerfe'' blendet die Fußzeile auch für Personen außerhalb der beiden Beispielgruppen aus. Ein Mitglied von ''gastredaktion'' sieht sie auch auf gewöhnlichen Artikeln außerhalb der angegebenen Namensräume nicht.
+
+===== 3. Speichern und prüfen =====
+
+Klicke in **Verhalten und Sichtbarkeit** auf **Darstellung speichern**. Öffne anschließend eine betroffene Wiki-Seite und eine Vergleichsseite außerhalb der Regeln. Teste eine Gruppenregel mit einem Konto, das zur Gruppe gehört, und mit einem Konto außerhalb der aufgeführten Gruppen.
+
+Im Screenshot-Vergleich bleibt die Fußzeile auf der Handbuchübersicht sichtbar. Auf der in der Seitenregel eingetragenen Seite **Fußzeile mit mehreren Spalten einrichten** fehlt sie.
+
+{{canvas_handbuch:admin:benutzung:fusszeile_ausblendregeln_vergleich.png?900|Vergleich zweier Wiki-Seiten mit sichtbarer und ausgeblendeter Fußzeile}}
+
+Wenn du eine Ausnahme zurücknehmen möchtest, entferne den jeweiligen Eintrag und speichere erneut. Prüfe bei Bedarf auch die anderen beiden Felder, da mehrere Regeln gleichzeitig passen können. Die Regeln ändern lediglich die Darstellung der Fußzeile. Für Zugriffsrechte auf Wiki-Seiten ist die DokuWiki-Zugriffskontrolle zuständig.
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

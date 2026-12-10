@@ -1,0 +1,78 @@
+====== Admin-Plugin installieren und aktualisieren ======
+
+[[canvas_handbuch:admin:technik:start|Zum technischen Admin-Handbuch]]
+
+**RoWa Canvas Admin** ist das Administrations-Plugin für das Template **RoWa Canvas**. Installiere das Template und das Admin-Plugin aus zusammengehörigen Paketen. Das öffentliche Template liegt unter ''lib/tpl/rowaworldcanvas/''. Das Admin-Plugin liegt unter ''lib/plugins/rowaworldcanvasadmin/''.
+
+===== Abhängigkeiten =====
+
+^ Komponente ^ Wann brauchst du sie? ^
+| **RoWa Canvas** (''rowaworldcanvas'') | Für die Canvas-Administration muss das passende Template installiert und in DokuWiki aktiv sein. Das Plugin lädt PHP-Dateien aus dem Template. Installiere beide Komponenten aus demselben Paketstand. |
+| **DokuWiki-Konfigurationsmanager** (''config'') | Die Canvas-Administration verwendet dessen PHP-Klassen, um Einstellungen zu lesen und zu speichern. Das Plugin gehört zur DokuWiki-Standardinstallation. |
+| **DokuWiki-Erweiterungsmanager** (''extension'') | Er wird für die Installation über **Erweiterungen verwalten** gebraucht. Falls dieser Weg fehlt, kannst du das Paket wie in Schritt 3 auf dem Server entpacken. |
+
+Für den normalen Betrieb sind keine zusätzlichen Drittanbieter-Plugins und kein weiteres Template erforderlich. Bootstrap ist bereits im Template-Paket enthalten. Wenn deine Wiki-Seiten die Syntax eines zusätzlichen Plugins verwenden, etwa für Markdown oder eingebettete Wiki-Seiten, brauchen diese Seiten weiterhin das jeweilige Plugin.
+
+Auch in der anderen Richtung gibt es eine Abhängigkeit für einzelne Funktionen. Das Template liefert das Seitenlayout. Das mitgelieferte **RoWa Canvas Admin** ergänzt die Konfigurationsoberfläche, die Canvas-Wiki-Syntax und Funktionen wie die Auslieferung hochgeladener Schriften. Lass das Plugin aktiviert, wenn du diese Funktionen verwendest.
+
+PHP-ZIP für Ressourcenpakete und der OpenType Sanitizer für die Prüfung von Schriftdateien sind Servervoraussetzungen für einzelne Funktionen. Die passenden Prüfschritte findest du unter [[canvas_handbuch:admin:technik:fehler_eingrenzen|Fehler eingrenzen]].
+
+===== 1. Installation vorbereiten =====
+
+  - Halte die ZIP-Dateien ''rowaworldcanvas.zip'' und ''rowaworldcanvasadmin.zip'' bereit. Für die Einrichtung brauchst du ein DokuWiki-Administratorkonto und das standardmäßig mitgelieferte Konfigurations-Plugin.
+  - Sichere vor einer Aktualisierung die Wiki-Konfiguration, den Datenbestand und die bisherigen Template- und Plugin-Ordner. Wenn das Admin-Plugin bereits läuft, kannst du zusätzlich im Tab [[canvas_handbuch:admin:benutzung:sicherung|Sicherung]] eine vollständige Template-Konfigurationssicherung anlegen.
+  - Bei einem Update installiere zusammengehörige Template- und Plugin-Versionen im selben Wartungsfenster. Profil-, Sicherungs- und Ressourcendateien liegen im Wiki-Datenbestand. Bewahre ihn beim Austausch der Programmdateien auf.
+
+===== 2. ZIP im Erweiterungsmanager installieren =====
+
+  - Öffne in DokuWiki **Admin → Erweiterungen verwalten → Manuell installieren**.
+  - Wähle im Feld **Erweiterung hochladen** die Datei ''rowaworldcanvasadmin.zip'' aus. Bei einem Update derselben Erweiterung aktiviere nach der Sicherung **Existierende Dateien überschreiben**. Klicke auf **Installieren**.
+  - Prüfe anschließend unter **Installierte Plugins**, ob das Plugin vorhanden und aktiviert ist. Falls das passende Template noch fehlt, installiere auch ''rowaworldcanvas.zip''. Aktiviere **RoWa Canvas** unter **Admin → Konfiguration** in den Template-Einstellungen von DokuWiki.
+
+{{canvas_handbuch:admin:technik:plugin_installation_upload.png?950|DokuWiki-Erweiterungsmanager mit ZIP-Upload, Überschreiboption und Installieren-Schaltfläche}}
+
+===== 3. Alternative – ZIP auf dem Server entpacken =====
+
+Wenn der Webserver keine Erweiterungen installieren darf, entpacke das ZIP in einen separaten Arbeitsordner. Das folgende Beispiel nutzt PowerShell. Wechsle zuerst in das Verzeichnis mit der heruntergeladenen ZIP-Datei und passe bei Bedarf den Wiki-Pfad an.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$archive = (Resolve-Path -LiteralPath '.\rowaworldcanvasadmin.zip').Path
+$staging = Join-Path ([IO.Path]::GetTempPath()) ('canvas-admin-' + [guid]::NewGuid())
+Expand-Archive -LiteralPath $archive -DestinationPath $staging
+
+$source = Join-Path $staging 'rowaworldcanvasadmin'
+$pluginDirectory = Join-Path $wiki 'lib/plugins'
+$target = Join-Path $pluginDirectory 'rowaworldcanvasadmin'
+if (!(Test-Path -LiteralPath (Join-Path $source 'plugin.info.txt') -PathType Leaf)) {
+    throw 'Die ZIP enthält keinen vollständigen Admin-Plugin-Ordner.'
+}
+if (!(Test-Path -LiteralPath $pluginDirectory -PathType Container)) {
+    throw 'Das Plugin-Verzeichnis des angegebenen Wikis fehlt.'
+}
+if (Test-Path -LiteralPath $target) {
+    throw 'Vor einem Update den alten Plugin-Ordner außerhalb des Wikis sichern.'
+}
+Copy-Item -LiteralPath $source -Destination $target -Recurse -ErrorAction Stop
+</code>
+
+Verschiebe bei einem manuellen Update den bisherigen Plugin-Ordner nach der Sicherung aus ''lib/plugins/'' in das Sicherungsverzeichnis. Führe erst dann den Kopiervorgang aus. Der Zielpfad der Metadaten lautet ''lib/plugins/rowaworldcanvasadmin/plugin.info.txt''. Wenn dazwischen ein zweiter Ordner namens ''rowaworldcanvasadmin'' steht, ist das Plugin zu tief verschachtelt.
+
+===== 4. Version und Administrationsoberfläche prüfen =====
+
+Prüfe bei einer Serverinstallation die Versionszeilen beider Komponenten. Für die öffentliche Version stehen die Dateien an diesen Stellen.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$pluginInfo = Join-Path $wiki 'lib/plugins/rowaworldcanvasadmin/plugin.info.txt'
+$templateInfo = Join-Path $wiki 'lib/tpl/rowaworldcanvas/template.info.txt'
+Select-String -LiteralPath $pluginInfo, $templateInfo -Pattern '^version\s+'
+</code>
+
+Öffne danach **Admin → Template-Konfiguration (rowaworldcanvas)**. Prüfe, ob die neun Tabs angezeigt werden und sich zum Beispiel **Allgemein** und **Sicherung** öffnen lassen. Wenn der Eintrag fehlt, kontrolliere die Plugin-Aktivierung, das aktive Template und die Administratorrechte. Bei einem fehlgeschlagenen manuellen Update kannst du den gesicherten Plugin-Ordner wieder an seinen ursprünglichen Platz zurücklegen. Falls das Template im selben Schritt aktualisiert wurde, stelle den dazu passenden Stand wieder her.
+
+{{canvas_handbuch:admin:technik:plugin_installation_admin.png?1000|Template-Konfiguration nach erfolgreicher Installation mit den neun Admin-Tabs}}
+
+===== 5. Wiki-Handbücher übernehmen =====
+
+Die ZIP-Dateien enthalten die Wiki-Handbücher unter ''docs/wiki''. Die Plugin-Installation allein importiert keine Wiki-Seiten. Beachte für die Übernahme die Datei ''docs/wiki/INSTALLATION.txt'' im Template-Paket. Das dort beschriebene Importscript legt fehlende Wiki-Seiten und Bilder an. Es meldet abweichende vorhandene Seiten, damit du lokale Änderungen beim Aktualisieren abgleichen kannst.

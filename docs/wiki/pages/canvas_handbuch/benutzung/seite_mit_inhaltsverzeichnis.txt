@@ -1,0 +1,60 @@
+====== Eine Seite mit Inhaltsverzeichnis vorbereiten ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Ein Inhaltsverzeichnis hilft dir, auf einer längeren Seite sofort zum passenden Abschnitt zu springen. DokuWiki baut es aus den Überschriften auf. RoWa Canvas gestaltet und platziert das Verzeichnis je nach Wiki-Einrichtung.
+
+===== 1. Überschriften für die Seite schreiben =====
+
+Öffne eine Testseite zum Bearbeiten und füge diesen DokuWiki-Quelltext ein. Sechs Gleichheitszeichen auf jeder Seite ergeben den Seitentitel. Verwende fünf für Hauptabschnitte und vier für Unterabschnitte. Im Beispiel steht **Zubehör** eine Ebene unter **Vorbereitung**.
+
+<code text>
+====== Geräteübergabe ======
+
+Diese Anleitung hilft dir, ein Leihgerät auszugeben und zurückzunehmen.
+
+===== Vorbereitung =====
+
+Prüfe, welches Gerät für die Ausgabe vorgesehen ist.
+
+==== Zubehör ====
+
+Lege Ladegerät und Tasche bereit.
+
+===== Übergabe =====
+
+Dokumentiere, wer das Gerät entgegengenommen hat.
+
+===== Rückgabe =====
+
+Vergleiche das zurückgegebene Zubehör mit dem Übergabebeleg.
+</code>
+
+Verwende kurze, eindeutige Überschriften. Beginne einen Unterabschnitt erst unter dem dazugehörigen Hauptabschnitt. Fette Absatzanfänge allein erzeugen keine Einträge im Inhaltsverzeichnis.
+
+===== 2. Verzeichnis prüfen und einen Eintrag ausprobieren =====
+
+Prüfe die Gliederung in der **Vorschau**. Speichere dann die Seite und öffne sie in der normalen Leseansicht. Suche nach **Inhaltsverzeichnis** und wähle **Zubehör**. Der Link sollte zur gleichnamigen Überschrift springen. Wenn du einer anderen Person direkt diesen Abschnitt zeigen möchtest, kopiere den Link aus dem Inhaltsverzeichnis.
+
+{{canvas_handbuch:benutzung:inhaltsverzeichnis_seitenleiste.png?1050|Geräteübergabe am Desktop mit Inhaltsverzeichnis in der Seitenleiste und eingerücktem Unterabschnitt Zubehör}}
+
+===== 3. Canvas-Ansicht auf einem schmalen Bildschirm prüfen =====
+
+RoWa Canvas kann das Verzeichnis **in der Seitenleiste**, **oberhalb des Artikels** oder **als aufklappbares Overlay unter dem Infobereich** anzeigen. Die Platzierung und Sichtbarkeit können sich zwischen Desktop, Tablet und Smartphone unterscheiden.
+
+Wenn du eine Schaltfläche **Inhaltsverzeichnis** siehst, öffne sie und wähle einen Abschnitt. Bei aktivierter Hervorhebung markiert Canvas beim Scrollen den aktuellen Abschnitt. Je nach Einstellung kann der Sprung weich scrollen, und ein Verzeichnis oberhalb des Artikels kann beim Scrollen sichtbar bleiben.
+
+{{canvas_handbuch:benutzung:inhaltsverzeichnis_overlay.png?520|Dieselbe Seite bei Smartphonebreite mit geöffnetem Inhaltsverzeichnis unter dem Infobereich}}
+
+===== Wenn das Inhaltsverzeichnis fehlt =====
+
+  - Prüfe, ob die Abschnitte mit echter DokuWiki-Überschriftensyntax ausgezeichnet sind.
+  - DokuWiki zählt nur Überschriften der eingestellten Ebenen. Sind es zu wenige, bleibt das Verzeichnis aus. Bitte die Wiki-Administration bei Bedarf, Mindestanzahl und berücksichtigte Ebenen zu prüfen.
+  - Prüfe, ob das Verzeichnis bei dieser Fensterbreite in einem anderen Bereich steht oder ausgeblendet ist.
+  - Suche im Quelltext nach dieser Anweisung. DokuWiki blendet damit das Inhaltsverzeichnis für die gesamte Seite aus. Verwende sie mit Absicht, etwa für eine kurze Übersichtsseite.
+
+<code text>
+~~NOTOC~~
+</code>
+
+Wie du Abschnitte direkt verlinkst und zur nächsthöheren Seite zurückkehrst, zeigt [[canvas_handbuch:benutzung:im_wiki_navigieren|Im Wiki navigieren]].

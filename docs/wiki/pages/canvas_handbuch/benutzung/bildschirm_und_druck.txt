@@ -1,0 +1,56 @@
+====== Darstellung auf dem Bildschirm und im Druck ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Eine kurze Inventarliste zeigt, wie dieselbe Wiki-Seite auf dem Bildschirm und im Ausdruck aussieht. Probiere zuerst die normale Tabelle aus. Danach kannst du sie um Sortierung und Filter erweitern.
+
+===== 1. Seite im Browser prüfen =====
+
+Öffne die Wiki-Seite und wähle, falls der Umschalter angezeigt wird, **Hell** oder **Dunkel** unter **Farbmodus**. Welche Optionen angeboten werden, hängt von den Wiki-Einstellungen ab. Der Wechsel ändert die Darstellung im Browser. Der Text der Wiki-Seite bleibt gleich.
+
+Verkleinere das Browserfenster. Eine breite Tabelle kann in RoWa Canvas horizontal scrollbar werden. Scroll dann innerhalb des Tabellenbereichs, um die weiteren Spalten zu sehen. Kurze Spaltenüberschriften helfen auf schmalen Bildschirmen.
+
+Kopiere zum Ausprobieren diesen DokuWiki-Quelltext in eine Testseite. Die Zeile mit Zirkumflexen bildet die Tabellenüberschrift. Die senkrechten Striche trennen die Datenzellen.
+
+<code text>
+====== Inventarliste ======
+
+Mit dieser Übersicht prüfst du den Bestand an Leihgeräten.
+
+^ Gerät ^ Anzahl ^ Status ^
+| Notebook | 2 | Verfügbar |
+| Headset | 10 | Verfügbar |
+| Beamer | 1 | Ausgeliehen |
+</code>
+
+===== 2. Tabelle auf Wunsch sortierbar und filterbar machen =====
+
+Wenn **WRAP** im Wiki aktiv ist, kannst du die Tabelle in den folgenden Block setzen. Die zusätzliche Zeile mit ''canvascaption'' zeigt eine Tabellenbeschriftung und benötigt **RoWa Canvas Admin**. Wenn dieses Plugin fehlt, lass nur die Beschriftungszeile weg.
+
+<code text>
+<WRAP canvas-table-sort canvas-table-filter>
+<canvascaption>Leihgeräte im Überblick</canvascaption>
+^ Gerät ^ Anzahl ^ Status ^
+| Notebook | 2 | Verfügbar |
+| Headset | 10 | Verfügbar |
+| Beamer | 1 | Ausgeliehen |
+</WRAP>
+</code>
+
+Klicke auf eine Spaltenüberschrift, um zu sortieren. Ein weiterer Klick kehrt die Reihenfolge um. Gib ''Headset'' ins Filterfeld ein, um nur diese Zeile zu sehen. Lösche den Suchtext, um alle Zeilen wieder einzublenden. Die Änderungen beim Sortieren und Filtern werden nicht im Wiki-Quelltext gespeichert.
+
+{{canvas_handbuch:benutzung:bildschirm_druck_hell.png?1000|Inventarliste im hellen Canvas-Farbmodus mit sortierbaren Spalten und Tabellenfilter}}
+
+{{canvas_handbuch:benutzung:bildschirm_druck_dunkel.png?1000|Dieselbe Inventarliste im dunklen Canvas-Farbmodus mit dem Filter Headset}}
+
+===== 3. Drucken oder als PDF speichern =====
+
+  - Öffne **Seite drucken** in den Seiten-Werkzeugen, sofern der Eintrag sichtbar ist. Alternativ öffnest du die Druckvorschau deines Browsers, unter Windows zum Beispiel mit **Strg+P**.
+  - Prüfe in der Vorschau Tabellenbreite, Seitenumbrüche und den Druckkopf. Wähle anschließend einen Drucker oder **Als PDF speichern**, falls dein Browser das anbietet.
+  - Falls der Browser oben oder unten eigene Angaben wie Datum, URL oder Seitenzahl ergänzt, kannst du je nach Browser dessen Option **Kopf- und Fußzeilen** abwählen. Die Angaben aus dem Canvas-Drucklayout werden dadurch nicht abgeschaltet.
+
+RoWa Canvas verwendet für den Druck helle Seiten und blendet Bildschirmnavigation, Bearbeitungsschaltflächen und den Tabellenfilter aus. Auch die am Bildschirm ausgefilterten Tabellenzeilen erscheinen im Ausdruck. Je nach Wiki-Einrichtung ergänzt Canvas das Logo, das Änderungsdatum, die Quell-URL oder einen Copyright-Hinweis. Die Druckregeln sehen A4 vor. Prüfe das Papierformat auch im Druckdialog.
+
+{{canvas_handbuch:benutzung:bildschirm_druck_pdf.png?800|Ausschnitt aus der PDF-Druckausgabe mit heller Seite, Druckkopf und allen drei Tabellenzeilen trotz aktivem Bildschirmfilter}}
+
+Mehr zum Anlegen einer Testseite findest du unter [[canvas_handbuch:benutzung:wiki_seiten_erstellen_bearbeiten|Wiki-Seiten erstellen und bearbeiten]].

@@ -1,0 +1,14 @@
+====== RoWa Canvas – Technisches Handbuch ======
+
+[[canvas_handbuch:start|Zur Handbuchübersicht]]
+
+Dieses Handbuch richtet sich an Personen, die das Template installieren, betreiben oder weiterentwickeln. Es behandelt die Installation, die Konfiguration und den Aufbau von PHP und CSS im Template.
+
+===== Installation und Betrieb =====
+
+  * [[canvas_handbuch:technik:template_installieren_aktualisieren|Template installieren und aktualisieren]]
+  * [[canvas_handbuch:technik:konfiguration_dateien_einstellungen|Konfiguration, Dateien und Einstellungen]]
+  * [[canvas_handbuch:technik:php_ablauf_css_aufbau|PHP-Ablauf und CSS-Aufbau]]
+  * [[canvas_handbuch:technik:fehler_eingrenzen|Fehler eingrenzen]]
+
+Die ausführliche Fassung liegt im Template-Paket unter ''docs/RoWa-Canvas-Technisches-Handbuch.md''.

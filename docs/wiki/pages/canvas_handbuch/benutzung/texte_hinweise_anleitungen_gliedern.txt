@@ -1,0 +1,85 @@
+====== Texte, Hinweise und Anleitungen gliedern ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Eine Anleitung zur Geräteausgabe soll schnell erfassbar sein. Verwende Überschriften für Themen, Absätze für Erläuterungen und nummerierte Schritte für Handlungen in einer festen Reihenfolge.
+
+===== 1. Einen Text mit DokuWiki-Syntax gliedern =====
+
+Kopiere den folgenden Quelltext in eine Testseite. Die Gleichheitszeichen bilden Überschriften. Eine Leerzeile trennt Absätze. Zwei Sterne markieren eine kurze Stelle fett, zwei einfache Anführungszeichen kennzeichnen hier einen Dateinamen als Inline-Code. Das Größerzeichen am Zeilenanfang erzeugt ein Zitat.
+
+<code text>
+====== Leihgerät ausgeben ======
+
+===== Vorbereitung =====
+
+**Inventarnummer prüfen.** Die Prüfpunkte stehen in ''checkliste.txt''.
+
+> Rückgabe bis Freitag.
+
+===== Ausgabe =====
+
+  - Gerät und Zubehör bereitlegen.
+  - Empfang auf dem Übergabebeleg dokumentieren.
+</code>
+
+Setze zwei Leerzeichen vor den Bindestrich, um eine nummerierte Liste zu beginnen. Für Punkte ohne vorgeschriebene Reihenfolge verwendest du an dieser Stelle einen Stern. Mit echten Überschriften kann DokuWiki ein [[canvas_handbuch:benutzung:seite_mit_inhaltsverzeichnis|Inhaltsverzeichnis]] aufbauen.
+
+===== 2. Tipps und Warnungen sichtbar machen =====
+
+Wenn **WRAP** im Wiki installiert ist, kannst du Hinweise als Boxen gestalten. RoWa Canvas gibt ihnen je nach Typ unterschiedliche Farben und Symbole. Schreibe trotzdem **Tipp**, **Warnung** oder **Erledigt** als sichtbaren Text in die Box, damit die Bedeutung auch ohne Farbe verständlich bleibt.
+
+<code text>
+<WRAP tip>
+**Tipp**
+
+Prüfe Gerät und Zubehör gemeinsam am Ausgabeschalter.
+</WRAP>
+
+<WRAP alert>
+**Warnung**
+
+Gib ein Gerät mit sichtbarem Schaden erst nach der Freigabe aus.
+</WRAP>
+
+<WRAP canvas-success>
+**Erledigt**
+
+Gerät und Zubehör wurden auf dem Übergabebeleg erfasst.
+</WRAP>
+</code>
+
+^ Box ^ Geeignet für ^
+| ''info'' und ''tip'' | Hintergrundwissen und praktische Empfehlungen |
+| ''important'' und ''alert'' | Wichtige Hinweise sowie Warnungen oder Fehler |
+| ''canvas-success'' | Bestätigung eines abgeschlossenen Vorgangs |
+| ''canvas-example'', ''canvas-experience'' und ''canvas-notice'' | Beispiele, Erfahrungsberichte und weitere Hinweise |
+
+Die zusätzliche Canvas-Gestaltung wird im Template mitgeliefert. Für diese Boxen genügt WRAP. Wenn WRAP fehlt, kannst du den Hinweis als normalen Absatz mit einer fett gesetzten Bezeichnung schreiben.
+
+{{canvas_handbuch:benutzung:gliederung_hinweise.png?1000|Canvas-Hinweisboxen im hellen Farbmodus mit den Beschriftungen Tipp, Warnung und Erledigt}}
+
+===== 3. Längere Anleitungen als Canvas-Schritte schreiben =====
+
+Eine normale nummerierte Liste reicht für kurze Handlungen. Wenn ein Schritt mehrere Absätze oder ein Bild braucht, kannst du mit **RoWa Canvas Admin** eine Canvas-Schrittfolge verwenden. ''canvassteps'' umfasst die gesamte Liste. Jedes Paar aus ''canvasstep'' und ''/canvasstep'' bildet einen nummerierten Schritt.
+
+<code text>
+<canvassteps>
+<canvasstep>
+**Gerät identifizieren**
+
+Suche die Inventarnummer am Gehäuse und vergleiche sie mit dem Übergabebeleg.
+</canvasstep>
+<canvasstep>
+**Ausgabe dokumentieren**
+
+Trage Datum und empfangende Person auf dem Beleg ein.
+
+Lege den Beleg im Ordner für die Geräteausgabe ab.
+</canvasstep>
+</canvassteps>
+</code>
+
+Öffne **Vorschau** und prüfe, ob beide Schritte nummeriert sind. Achte beim zweiten Schritt darauf, dass beide Absätze zusammen unter derselben Nummer stehen. Falls das Wiki **Hell** und **Dunkel** anbietet, prüfe die Leseansicht in beiden Modi.
+
+{{canvas_handbuch:benutzung:gliederung_schritte.png?1000|Canvas-Schrittfolge im dunklen Farbmodus mit zwei Absätzen im zweiten Schritt}}

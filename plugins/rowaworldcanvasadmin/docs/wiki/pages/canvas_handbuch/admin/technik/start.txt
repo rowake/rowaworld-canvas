@@ -1,0 +1,20 @@
+====== RoWa Canvas Admin – Technisches Handbuch ======
+
+[[canvas_handbuch:start|Zur Handbuchübersicht]]
+
+Dieses Handbuch richtet sich an Personen, die das Admin-Plugin installieren, aktualisieren oder Fehler untersuchen. Es behandelt die Voraussetzungen, die Konfigurationsdateien, die Sicherungen und den Aufbau der Administrationsoberfläche.
+
+===== Installation und Aktualisierung =====
+
+  * [[canvas_handbuch:admin:technik:plugin_installieren_aktualisieren|Admin-Plugin installieren und aktualisieren]]
+
+===== Betrieb und Sicherung =====
+
+  * [[canvas_handbuch:admin:technik:konfiguration_dateien_sicherungen|Konfiguration, Dateien und Sicherungen]]
+  * [[canvas_handbuch:admin:technik:fehler_eingrenzen|Fehler eingrenzen]]
+
+===== Aufbau und Entwicklung =====
+
+  * [[canvas_handbuch:admin:technik:php_ablauf_administration|PHP-Ablauf und Darstellung der Administration]]
+
+Die ausführliche Fassung liegt im Admin-Paket unter ''docs/RoWa-Canvas-Admin-Technisches-Handbuch.md''.

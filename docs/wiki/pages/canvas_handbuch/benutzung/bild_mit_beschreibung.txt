@@ -1,0 +1,55 @@
+====== Ein Bild mit Beschreibung einfügen ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Ein Bild braucht eine verständliche Beschreibung. Am Beispiel eines Arbeitsplatzes siehst du, wie du ein Bild einfügst, einen Alternativtext schreibst und eine Beschriftung für alle sichtbar machst.
+
+===== 1. Bild in den Medien-Manager hochladen =====
+
+  - Öffne den **Medien-Manager** über die Webseiten-Werkzeuge oder über die Medienauswahl im Wiki-Editor. Die verfügbaren Werkzeuge hängen von der Wiki-Einrichtung und deinen Rechten ab.
+  - Wähle den gewünschten Medien-Namensraum, im Beispiel ''beispiele''. Lade die Datei ''arbeitsplatz.png'' hoch und notiere ihre Medien-ID ''beispiele:arbeitsplatz.png''.
+  - Falls du nicht hochladen darfst, wende dich an die Wiki-Administration oder verwende ein bereits freigegebenes Bild.
+
+===== 2. Bildgröße und Beschreibung im Quelltext angeben =====
+
+Kopiere den folgenden Verweis in die Wiki-Seite und ersetze bei Bedarf die Medien-ID. Der Doppelpunkt am Anfang macht den Pfad unabhängig vom Namensraum der Wiki-Seite. Die Zahl ''420'' gibt die gewünschte Breite in Pixeln an. Hinter dem senkrechten Strich steht der Alternativtext.
+
+<code text>
+{{:beispiele:arbeitsplatz.png?420&nolink|Skizze mit Monitor in der Mitte, Dockingstation links und Tastatur davor}}
+</code>
+
+''nolink'' zeigt das Bild ohne anklickbaren Link. Ohne diese Option verwendet DokuWiki sein normales Verweisziel für Bilder. Schreibe im Alternativtext kurz, was am Bild für die Seite wichtig ist. Verlasse dich für eine sichtbare Beschriftung nicht auf den Alternativtext. Browser und Hilfsmittel verwenden ihn unter anderem, wenn das Bild nicht angezeigt oder vorgelesen wird.
+
+{{canvas_handbuch:benutzung:bild_editor_quelltext.png?1000|Wiki-Editor mit Bildverweis, Breite, nolink, Alternativtext und einem beschreibenden Absatz}}
+
+===== 3. Sichtbaren Text ergänzen und Vorschau prüfen =====
+
+Wenn die Beschreibung für alle sichtbar sein soll, setze unter das Bild einen eigenen Absatz. Der Absatz kann erklären, worauf die Lesenden achten sollen, oder eine Quellenangabe enthalten.
+
+<code text>
+{{:beispiele:arbeitsplatz.png?420&nolink|Skizze mit Monitor in der Mitte, Dockingstation links und Tastatur davor}}
+
+**Abbildung – Arbeitsplatz für die Geräteausgabe.** Die Dockingstation steht links unter dem Monitor.
+</code>
+
+Wähle **Vorschau**. Prüfe, ob das Bild erscheint und der erklärende Text darunter lesbar bleibt. Verkleinere das Browserfenster. RoWa Canvas begrenzt Bilder im Artikel auf den verfügbaren Platz. Speichere die Seite, wenn Bild und Beschreibung stimmen.
+
+{{canvas_handbuch:benutzung:bild_artikel_beschreibung.png?1000|Gerenderte Arbeitsplatz-Skizze mit sichtbarer Beschreibung unterhalb des Bilds}}
+
+===== Was RoWa Canvas für Bilder bietet =====
+
+^ Funktion ^ Wann du sie verwendest ^
+| **Anpassung an die Inhaltsbreite** | Wenn das Bild am Desktop und bei schmalem Fenster in den Artikel passen soll. |
+| **Bild-Widget mit Titel, Beschriftung und Quelle** | Wenn die Administration ein Bild mit diesen Angaben wiederverwenden oder in einem Layoutbereich platzieren möchte. Dazu brauchst du RoWa Canvas Admin. |
+| **Bilddialog, Galerie und Vorher-Nachher-Vergleich** | Wenn Lesende ein Bild vergrößern oder mehrere Bilder betrachten sollen. Die Canvas-Syntax verwendet veröffentlichte Bild-Widgets aus RoWa Canvas Admin. |
+| **Ladebestätigung für externe Bilder** | In der normalen Leseansicht kann Canvas bei aktivem Admin-Plugin für extern eingebundene Bilder zunächst den Anbieter und eine Schaltfläche zum Laden anzeigen. Lokal hochgeladene Bilder verwenden ihre DokuWiki-Medienrechte. |
+
+Für eine vergrößerbare Einzelansicht kannst du die Galerie-Syntax mit einem einzigen Bild-Widget verwenden. Ersetze die Platzhalter-Kennung durch die Kennung, die der Widget-Editor anzeigt. Im Bilddialog schließt **Esc** die Ansicht.
+
+<code text>
+{{canvasgallery>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}
+</code>
+
+{{canvas_handbuch:benutzung:bild_canvas_dialog.png?1000|Canvas-Bilddialog mit Arbeitsplatz-Skizze, sichtbarer Beschriftung und Quellenangabe}}
+
+Falls das Bild fehlt, prüfe zuerst die Medien-ID, den Dateinamen und die Leserechte. Zur Arbeit mit einem veröffentlichten Bild-Widget siehe [[canvas_handbuch:admin:benutzung:bild_widget_fusszeile|Bild-Widget anlegen und der Fußzeile zuordnen]].

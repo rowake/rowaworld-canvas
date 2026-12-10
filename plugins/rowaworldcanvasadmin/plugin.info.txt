@@ -1,0 +1,8 @@
+base   rowaworldcanvasadmin
+author  Roland Wagner
+email   webmaster@rowake.net
+url     https://www.dokuwiki.org/plugin:rowaworldcanvasadmin
+name   RoWaWorld Canvas Template Configuration
+date   2026-12-10
+version  1.0.3
+desc   Administration interface for the rowaworld_canvas template

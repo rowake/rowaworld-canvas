@@ -1,0 +1,49 @@
+====== Bilder, Galerie und Vorher-Nachher-Vergleich ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Zwei Skizzen zeigen denselben Arbeitsplatz vor und nach dem Aufräumen. Mit RoWa Canvas kannst du die Bilder einzeln öffnen, in einer Galerie durchblättern oder direkt gegenüberstellen.
+
+===== 1. Bild-Widgets vorbereiten =====
+
+Lade die Bilder im Medien-Manager hoch. Lass sie mit **RoWa Canvas Admin** als zwei aktive, veröffentlichte **Bild-Widgets** einrichten oder lege sie selbst an, wenn du die nötigen Rechte hast. Jedes Bild kann einen eigenen Titel, Alternativtext, eine sichtbare Beschreibung und eine Quelle erhalten. Für den Vergleich sollten Ausschnitt und Blickrichtung ähnlich sein.
+
+Kopiere aus dem Widget-Editor die jeweilige Syntax oder Widget-ID. Die 32 Zeichen langen Kennungen in den Beispielen sind Platzhalter. Verwende die **Widget-ID** aus dem Editor. Wenn du nur ein Bild im Artikel mit einem beschreibenden Absatz brauchst, genügt der normale [[canvas_handbuch:benutzung:bild_mit_beschreibung|DokuWiki-Bildverweis]].
+
+===== 2. Ein Bild vergrößern oder mehrere Bilder durchblättern =====
+
+Für ein einzelnes vergrößerbares Bild genügt eine Kennung. Setze den folgenden Quelltext in eine eigene Zeile.
+
+<code text>
+{{canvasgallery>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}
+</code>
+
+Für mehrere Bilder trennst du die Kennungen durch Kommas. Die Reihenfolge im Quelltext bestimmt die Reihenfolge der Galerie.
+
+<code text>
+{{canvasgallery>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb}}
+</code>
+
+{{canvas_handbuch:benutzung:galerie_arbeitsplatz.png?1000|Canvas-Galerie mit zwei anklickbaren Arbeitsplatz-Skizzen, Beschreibungen und Quellen}}
+
+Klicke auf ein Bild, um es im Canvas-Bilddialog zu öffnen. Bei mehreren Bildern blätterst du mit **Vorheriges Bild** und **Nächstes Bild** oder mit den Pfeiltasten. **Esc** oder **Schließen** beendet die Ansicht. Der Tastaturfokus kehrt zum Bildlink zurück, über den du den Dialog geöffnet hast.
+
+{{canvas_handbuch:benutzung:galerie_bilddialog.png?1000|Vergrößerte zweite Arbeitsplatz-Skizze im Canvas-Bilddialog mit Steuerelementen zum Blättern}}
+
+===== 3. Zwei Bilder als Vorher-Nachher-Vergleich anzeigen =====
+
+Für den Vergleich gibst du genau zwei Kennungen an. Canvas beschriftet das erste Bild mit **Vorher** und das zweite mit **Nachher**. Wenn die Bilder vertauscht sind, tausche die Kennungen im Quelltext.
+
+<code text>
+{{canvascompare>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb}}
+</code>
+
+In der Leseansicht kannst du beide Zustände auf einen Blick vergleichen und jedes Bild für Details öffnen. Prüfe die Reihenfolge und die Beschreibungen in der Vorschau. Öffne anschließend die gespeicherte Seite auch bei schmalem Fenster.
+
+{{canvas_handbuch:benutzung:galerie_vorher_nachher.png?1000|Canvas-Vergleich mit Vorher links und Nachher rechts}}
+
+===== Wenn ein Bild fehlt =====
+
+  - Vergleiche die Kennung mit der im Widget-Editor und prüfe, ob das Bild-Widget aktiv und veröffentlicht ist.
+  - Prüfe mögliche Widget-Filter für Seite, Namensraum oder Benutzergruppe und die DokuWiki-Leserechte für die Bilddatei. Teste mit einem Konto aus der Zielgruppe.
+  - Eine Galerie kann die übrigen verfügbaren Bilder anzeigen. Der Vorher-Nachher-Vergleich erscheint erst, wenn beide Bilder verfügbar sind.

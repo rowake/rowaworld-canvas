@@ -1,0 +1,53 @@
+====== PHP-Ablauf und CSS-Aufbau ======
+
+[[canvas_handbuch:technik:start|Zum technischen Handbuch]]
+
+DokuWiki verarbeitet den Aufruf und stellt den Seitenkontext bereit. RoWa Canvas baut daraus die HTML-Ansicht. Der Browser wendet anschließend die Stylesheets auf diese Ansicht an. Die Pfade in diesem Kapitel beziehen sich auf den Template-Ordner ''lib/tpl/rowaworldcanvas/''.
+
+===== Vom Seitenaufruf zum HTML =====
+
+  - **DokuWiki bereitet den Aufruf vor.** Es ermittelt Seiten-ID, Aktion und Zugriffsrechte. Beim Anzeigen einer Wiki-Seite lautet die Aktion ''show''.
+  - **main.php liest die Template-Konfiguration.** Über ''tpl_getConf()'' erhält es die wirksamen Werte. Funktionen in ''php/'' bereiten unter anderem Geräteklassen, Farben, Typografie, Menüs und Widgets auf.
+  - **Das Template schreibt das HTML.** Es gibt die aktivierten Layoutbereiche und die ihnen zugeordneten Elemente aus. Im Inhaltsbereich ruft es ''tpl_content()'' auf. DokuWiki liefert dort je nach Aktion beispielsweise den Wiki-Artikel, die Bearbeitungsansicht oder eine Admin-Ansicht.
+  - **Der Browser gestaltet die Ansicht.** CSS regelt Breite, Abstände und Gerätesichtbarkeit. JavaScript übernimmt interaktive Funktionen wie das Öffnen der Seitenleiste.
+
+Das folgende Beispiel vereinfacht die Vorbereitung der Ausgabe in ''main.php''. ''canvasLayoutBreakpoints()'' liest die konfigurierten Breiten und fällt bei ungültigen Werten auf die Standardwerte zurück. ''canvasTypographyCss()'' erzeugt CSS für die Schrift-Einstellungen. In diesem Beispiel wird die normale Seitenansicht ohne Admin-Schriftvorschau vorbereitet.
+
+<code php>
+$breakpoints = canvasLayoutBreakpoints();
+$typographyCss = canvasTypographyCss(false);
+</code>
+
+Wer einen Fehler im HTML sucht, kann zuerst das Element im Browser untersuchen und anschließend nach seiner ID in ''main.php'' suchen. Häufige Einstiegspunkte sind ''dokuwiki__header'' für den Kopfbereich, ''dokuwiki__content'' für den Hauptinhalt, ''rowaworld-canvas-sidebar'' für die Seitenleiste und ''dokuwiki__footer'' für den Fußbereich.
+
+===== Wo die Darstellung definiert ist =====
+
+^ Datei ^ Aufgabe ^
+| ''vendor/bootstrap/bootstrap.min.css'' | Mitgelieferte Basis für Raster, Abstände, Schaltflächen und weitere Komponenten. |
+| ''css/layout.css'' | Layoutbereiche im Browser, Geräteklassen, Seitenleiste, Inhaltsverzeichnis und gemeinsame Komponenten. |
+| ''css/admin.css'' | Zusätzliche Bildschirmregeln für die DokuWiki-Administration. |
+| ''css/media-manager.css'' | Zusätzliche Regeln für die Medienverwaltung als eigene Seite. |
+| ''css/print.css'' | Ausgabe in der Druckvorschau und beim Drucken. |
+| ''style.ini'' | Farb-Ersatzwerte für Styles, die DokuWiki kompiliert. |
+
+Neben diesen Dateien kann ''main.php'' aus der Konfiguration erzeugte CSS-Regeln im HTML ausgeben. Ein Beispiel aus ''css/layout.css'' zeigt, wie die Grundzeilenhöhe den konfigurierten Wert übernimmt. Ohne gesetzte Variable verwendet der Browser den Faktor ''1.5''.
+
+<code css>
+:root {
+    --bs-body-line-height: var(--canvas-base-line-height, 1.5);
+}
+</code>
+
+Eigene Regeln für ein einzelnes Wiki gehören in dessen ''conf/userstyle.css''. Mit den Browser-Entwicklertools kannst du unter **Styles** sehen, aus welcher Datei oder welchem Style-Block eine Regel kommt. Unter **Berechnet** findest du den Wert, der am ausgewählten Element tatsächlich wirkt.
+
+===== Dieselbe Seite auf Desktop und Smartphone =====
+
+Die Standardgrenzen liegen bei 768 Pixeln für Tablets und 992 Pixeln für Desktop. Wenn im Wiki eigene Umschaltpunkte gespeichert sind, setzt ''main.php'' die Werte in der ausgegebenen Fassung von ''css/layout.css'' ein. Prüfe bei Änderungen deshalb auch die tatsächlich ausgelieferte CSS-Regel.
+
+In der folgenden Testkonfiguration steht die Seitenleiste bei Desktopbreite neben dem Artikel. Bei Smartphonebreite ist sie über die Schaltfläche **Seitenleiste** erreichbar. Beide Ansichten stammen von derselben Beispielseite.
+
+{{canvas_handbuch:technik:template_php_css_desktop.png?1050|Testseite bei Desktopbreite mit Kopfbereich, Infobereich, Seitenleiste neben dem Artikel und Fußbereich}}
+
+{{canvas_handbuch:technik:template_php_css_smartphone.png?520|Dieselbe Testseite bei Smartphonebreite mit Schaltfläche für die ausgeblendete Seitenleiste}}
+
+Für Änderungen am Layout prüfst du die betroffene Ansicht am besten knapp unter und über dem konfigurierten Umschaltpunkt. Geht es um Farben, prüfe Hell und Dunkel. Geht es um die Druckausgabe, öffne die Druckvorschau.

@@ -1,0 +1,154 @@
+/* Der Vollbild-Medien-Manager richtet seine Spalten nach der Breite des Inhaltscontainers statt nach der Fensterbreite. */
+
+[data-canvas-media] {
+    container-type: inline-size;
+}
+
+[data-canvas-media] #mediamanager__page {
+    display: grid;
+    gap: 0.875rem;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+}
+
+@container (min-width: 40rem) {
+    [data-canvas-media] #mediamanager__page {
+        grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr);
+    }
+
+    [data-canvas-media] #mediamanager__page > .file {
+        grid-column: 2;
+    }
+}
+
+@container (min-width: 64rem) {
+    [data-canvas-media] #mediamanager__page {
+        grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr) minmax(0, 1.5fr);
+    }
+
+    [data-canvas-media] #mediamanager__page > .file {
+        grid-column: auto;
+    }
+
+    [data-canvas-media] #mediamanager__page:not(:has(> .file :is(.panelContent, .panelHeader))) > .filelist {
+        grid-column: 2 / -1;
+    }
+}
+
+[data-canvas-media] #mediamanager__page > :not(.panel) {
+    grid-column: 1 / -1;
+    margin-block-end: 0;
+}
+
+[data-canvas-media] #mediamanager__page > .panel {
+    /* The native resizer sets inline widths for its float layout. */
+    width: auto !important;
+    min-inline-size: 0;
+    float: none;
+    padding: 0.75rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    overflow-wrap: anywhere;
+}
+
+[data-canvas-media] #mediamanager__page > .file:not(:has(.panelContent, .panelHeader)) {
+    display: none;
+}
+
+[data-canvas-media] #mediamanager__page .ui-resizable-handle {
+    display: none;
+}
+
+[data-canvas-media] #mediamanager__page .panelContent {
+    /* DokuWiki's resize script gives every panel a fixed viewport height. */
+    height: auto !important;
+    max-block-size: min(60vh, 32rem);
+    overflow: auto;
+    margin: 0;
+}
+
+[data-canvas-media] #mediamanager__page .panelHeader {
+    padding: 0.5rem;
+    margin: 0 0 0.625rem;
+    background: var(--bs-tertiary-bg);
+    border-radius: var(--bs-border-radius-sm);
+}
+
+[data-canvas-media] #mediamanager__page :is(h2, h3) {
+    font-size: 1.15rem;
+    margin-block-end: 0.5rem;
+}
+
+[data-canvas-media] #mediamanager__page :is(.tabs, .panelHeader ul) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+[data-canvas-media] #mediamanager__page .tabs :is(a, strong) {
+    display: inline-block;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-sm);
+}
+
+[data-canvas-media] #mediamanager__page .tabs :is(.active, strong),
+[data-canvas-media] #mediamanager__page .namespaces .selected {
+    background: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary-text-emphasis);
+}
+
+[data-canvas-media] #mediamanager__page .namespaces ul {
+    padding-inline-start: 1rem;
+    margin-block: 0.2rem;
+    list-style: none;
+}
+
+/* Ein Symbol und sein Namensraum-Link teilen sich eine Zeile. Untergeordnete Namensräume werden darunter eingerückt. */
+[data-canvas-media] #media__tree li.media {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 0.4rem;
+}
+
+[data-canvas-media] #media__tree li.media > img {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    cursor: pointer;
+}
+
+[data-canvas-media] #media__tree li.media > .li {
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: 0;
+    padding-block: 0.2rem;
+}
+
+[data-canvas-media] #media__tree li.media > ul {
+    grid-column: 1 / -1;
+}
+
+[data-canvas-media] #mediamanager__page :is(img, input, select, textarea) {
+    max-inline-size: 100%;
+}
+
+[data-canvas-media] #mediamanager__page :is(button, input:not([type="hidden"]), select, textarea, .ui-button) {
+    color: var(--bs-body-color);
+    background: var(--bs-tertiary-bg);
+    border-color: var(--bs-border-color);
+    border-radius: var(--bs-border-radius-sm);
+}
+
+[data-canvas-media] #mediamanager__page :is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}

@@ -1,0 +1,42 @@
+====== Text-Widget anlegen und der Fußzeile zuordnen ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Ein Text-Widget eignet sich für einen kurzen Hinweis, der in der Fußzeile mehrerer Wiki-Seiten erscheinen soll. In diesem Beispiel legst du das Widget **Kontakt zur Redaktion** an und ordnest es der Spalte **Schnellzugriff** zu.
+
+===== 1. Text-Widget anlegen =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Inhaltselemente → Widget-Bibliothek**.
+  - Klappe **Neues Widget** auf. Gib als **Name** den Titel **Kontakt zur Redaktion** ein und wähle als **Widget-Typ** den Eintrag **Text**.
+  - Füge den Beispieltext in das Feld **Text** ein. Lass die Filter leer, damit der Hinweis in allen passenden Seiten erscheint.
+  - Klicke am Ende des Formulars auf **Widget anlegen**. Prüfe danach, ob beim Widget in der Liste die Checkbox **Aktiv** gesetzt ist.
+
+<code text>
+Ist dir ein Fehler aufgefallen?
+Schreib der Redaktion und nenne die betroffene Wiki-Seite.
+</code>
+
+Die Zeilenumbrüche bleiben in der Ausgabe erhalten. Beim Typ **Text** werden DokuWiki-Syntax und HTML als Zeichen angezeigt. Ein Beispiel für anklickbare Links findest du im Kapitel [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]].
+
+{{canvas_handbuch:admin:benutzung:text_widget_anlegen.png?800|Ausschnitt aus dem Formular mit dem Namen Kontakt zur Redaktion, Widget-Typ Text und zweizeiligem Beispieltext}}
+
+===== 2. Widget einer Fußzeilenspalte zuordnen =====
+
+  - Öffne **Seitenlayout → Fußbereich** und klappe die Spalte **Schnellzugriff** auf. Falls du zuerst Spalten anlegen musst, folge der Anleitung [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]].
+  - Wähle unter **Inhaltselement hinzufügen** das Widget **Kontakt zur Redaktion** und klicke auf **Hinzufügen**.
+  - Prüfe die Häkchen für **Desktop**, **Tablet** und **Smartphone**. Wenn du sie änderst, klicke auf **Sichtbarkeit speichern**.
+
+{{canvas_handbuch:admin:benutzung:text_widget_zuordnung.png?800|Fußzeilenspalte Schnellzugriff mit dem zugeordneten Text-Widget und den drei Geräte-Checkboxen}}
+
+===== 3. Ausgabe prüfen und Text ändern =====
+
+Öffne eine normale Wiki-Seite und scrolle zur Fußzeile. Dort sollten der Titel **Kontakt zur Redaktion** und die beiden Textzeilen erscheinen. Wenn das Widget fehlt, prüfe, ob es aktiv und veröffentlicht ist. Auf dem getesteten Gerät müssen außerdem Fußbereich, Spalte und Widget sichtbar sein. Ein Namensraum-, Seiten- oder Gruppenfilter kann den Hinweis zusätzlich einschränken.
+
+Für eine Änderung öffnest du das Widget in der Bibliothek über **Verwalten → Widget bearbeiten**. Ersetze den Text zum Beispiel durch diesen kürzeren Hinweis und klicke auf **Änderungen veröffentlichen**. Der neue Text erscheint an allen bestehenden Zuordnungen.
+
+<code text>
+Fragen zur Seite?
+Melde dich bei der Redaktion.
+</code>
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

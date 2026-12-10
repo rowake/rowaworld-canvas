@@ -1,0 +1,42 @@
+====== Allgemein ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Im Tab **Allgemein** stellst du ein, welche Angaben neben lokalen Dateiverweisen erscheinen und was beim Drucken einer Wiki-Seite ausgegeben wird. Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Allgemein**.
+
+===== Dateiformat und Dateigröße anzeigen =====
+
+  - Öffne die Karte **Dateiverweise**.
+  - Wähle bei **Dateiformat bei lokalen Dateiverweisen anzeigen** und **Dateigröße bei lokalen Dateiverweisen anzeigen** jeweils **Eingeblendet** oder **Ausgeblendet**.
+  - Klicke auf **Einstellungen speichern** und öffne eine Wiki-Seite mit einem Dateiverweis.
+
+{{canvas_handbuch:admin:benutzung:allgemein_dateiverweise.png?900|Karte Dateiverweise mit eingeblendetem Dateiformat und eingeblendeter Dateigröße}}
+
+Lade für einen Test eine PDF-Datei in den Medien-Manager. Passe die Medien-ID im folgenden DokuWiki-Beispiel an deine Datei an.
+
+<code text>
+{{:handbuch:abholschein.pdf|Abholschein}}
+</code>
+
+Sind beide Optionen aktiv, steht hinter **Abholschein** beispielsweise ''(PDF, 20 KB)''. Die Größe hängt von der Datei ab. Das Template ergänzt die Angaben bei vorhandenen, lesbaren lokalen Dateien. Bei externen Links oder fehlender Leseberechtigung bleiben die Zusatzangaben aus.
+
+===== Druckansicht einstellen =====
+
+  - Öffne die Karte **Druckansicht**.
+  - Wähle für **Logo im Druck**, **Änderungsdatum im Druck** und **Quell-URL im Druck** jeweils, ob die Angabe erscheinen soll. Für das Logo muss ein Wiki-Logo verfügbar sein.
+  - Wähle für Änderungsdatum, Quell-URL und Copyright-Hinweis jeweils **Im Druckkopf** oder **Unter dem Seiteninhalt**.
+  - Gib bei Bedarf unter **Eigener Copyright-Text für den Druck** einen Text ein und klicke auf **Druckoptionen speichern**.
+
+<code text>
+© Beispielredaktion
+</code>
+
+Bleibt das Feld leer, übernimmt die Druckansicht den vorhandenen Copyright-Text des Fußbereichs. Fehlt auch dieser, erscheint der Wiki-Titel mit Copyright-Zeichen.
+
+{{canvas_handbuch:admin:benutzung:allgemein_druckansicht.png?900|Karte Druckansicht mit Quell-URL im Druckkopf und Copyright unter dem Seiteninhalt}}
+
+Öffne eine normale Wiki-Seite und wähle **Seite drucken** in den Seiten-Werkzeugen oder öffne die Druckvorschau deines Browsers. Prüfe, ob die Angaben an der gewünschten Stelle erscheinen. **Standardwerte einsetzen** trägt die Vorgaben in das Formular ein. Übernimm sie anschließend mit **Druckoptionen speichern**.
+
+===== Widget-Bibliothek öffnen =====
+
+Der Link **Widget-Bibliothek** unter den Karten führt direkt zur Bibliothek im Tab [[canvas_handbuch:admin:benutzung:inhaltselemente|Inhaltselemente]].

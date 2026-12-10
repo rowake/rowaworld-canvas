@@ -1,0 +1,70 @@
+====== PHP-Ablauf und Darstellung der Administration ======
+
+[[canvas_handbuch:admin:technik:start|Zum technischen Admin-Handbuch]]
+
+Dieses Kapitel verfolgt den Weg einer Einstellung von der Admin-Oberfläche bis zur Wiki-Seite. Als Beispiel dient **Allgemein → Dateiverweise**. Dort stellst du ein, ob DokuWiki neben einem lokalen Dateilink das Format und die Größe anzeigt.
+
+===== 1. Welche Datei übernimmt welche Aufgabe? =====
+
+^ Datei ^ Aufgabe ^
+| ''lib/plugins/rowaworldcanvasadmin/admin.php'' | ''html()'' baut die Tabs und Formulare auf. ''handle()'' verarbeitet die abgesendeten Formulare. |
+| ''lib/plugins/rowaworldcanvasadmin/action.php'' | Verbindet Funktionen mit DokuWiki-Ereignissen. So werden Dateiverweise bei der Ausgabe des Wiki-Inhalts verarbeitet. |
+| ''lib/plugins/rowaworldcanvasadmin/lang/de/lang.php'' und ''lang/en/lang.php'' | Beschriftungen, Hilfetexte und Meldungen. |
+| ''lib/plugins/rowaworldcanvasadmin/js/'' | Browserfunktionen wie Vorschauen und die Aktiv-Checkbox der Widgets. |
+| ''lib/tpl/rowaworldcanvas/main.php'' und ''css/admin.css'' | Binden die Admin-Darstellung ein und begrenzen ihre CSS-Regeln auf den vorgesehenen Bereich. |
+| ''lib/tpl/rowaworldcanvas/php/'' | Gemeinsame PHP-Funktionen, etwa für Dateiverweise, Widgets und Sicherungen. |
+
+Die Pfade beziehen sich auf das veröffentlichte Installationspaket. Wo DokuWiki die gespeicherten Werte ablegt, steht im Kapitel [[canvas_handbuch:admin:technik:konfiguration_dateien_sicherungen|Konfiguration, Dateien und Sicherungen]].
+
+===== 2. Beispiel – Dateiverweise speichern =====
+
+  - Beim Öffnen des Tabs **Allgemein** rendert ''html()'' die passenden Karten. ''showPageInfoSettings()'' liest die gespeicherten Werte und zeigt die Eingabefelder für Format und Größe. Geschützte Felder sind deaktiviert.
+  - **Einstellungen speichern** schickt die Formularwerte per POST an ''handle()''. Das Formular enthält ein von DokuWiki erzeugtes Sicherheitstoken. PHP prüft Administratorrechte und Token, bevor es Änderungen verarbeitet.
+  - ''saveNavigationFields()'' prüft die erlaubten Felder und Werte. Für Format und Größe sind **0** und **1** erlaubt. Geschützte Werte werden übersprungen.
+  - Bei einer tatsächlichen Änderung speichert die DokuWiki-Konfigurationsverwaltung den Wert. Falls die automatische Vorsicherung eingeschaltet ist, wird vorher eine Sicherung angelegt. Nach erfolgreicher Verarbeitung leitet PHP zur Karte **Dateiverweise** zurück.
+
+{{canvas_handbuch:admin:technik:php_admin_dateiverweise.png?950|Karte Dateiverweise mit auswählbarem Dateiformat und einem schreibgeschützten Größenfeld}}
+
+Diese beiden Ausschnitte aus ''admin.php'' zeigen, woran du das Formular im PHP-Code erkennst. Der Hilfsaufruf erzeugt das Sicherheitstoken. Die Speichern-Schaltfläche liefert den Aktionsnamen.
+
+<code php>
+formSecurityToken();
+</code>
+
+<code html>
+<button class="btn btn-primary" name="canvas_save_page_info" value="1">
+    Einstellungen speichern
+</button>
+</code>
+
+Auf einer normalen Wiki-Seite ruft ''action.php'' über das Ereignis ''TPL_CONTENT_DISPLAY'' die Funktion ''canvasRenderFileLinks()'' aus ''php/file-links.php'' auf. Sie liest die gespeicherten Schalter und ergänzt Format oder Größe nur bei vorhandenen, lesbaren lokalen Dateien. So lässt sich unterscheiden, ob ein Problem beim Speichern oder erst bei der Ausgabe entsteht.
+
+===== 3. So bleiben die CSS-Regeln auf die Administration begrenzt =====
+
+''main.php'' lädt ''css/admin.css'' in der Admin-Ansicht. Das Attribut ''data-canvas-admin'' kennzeichnet den allgemeinen Admin-Inhalt. ''data-canvas-admin-content'' ist zusätzlich am Inhalt der RoWa-Canvas-Konfiguration gesetzt. Daran kannst du eine Regel für die Konfigurationskarten binden. Dieser verkürzte CSS-Ausschnitt zeigt das Prinzip.
+
+<code css>
+[data-canvas-admin-content] .canvas-settings-section {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--canvas-admin-surface);
+}
+</code>
+
+Die Variablen folgen der aktiven Bootstrap-Farbgebung. Prüfe Darstellungsänderungen in **Hell** und **Dunkel** sowie bei schmaler Fensterbreite. Beschriftungen gehören in die Sprachdateien, damit beide Oberflächensprachen dieselbe Funktion verständlich benennen.
+
+===== 4. Beispiel – Die Aktiv-Checkbox eines Widgets =====
+
+In der **Widget-Bibliothek** kann JavaScript die Checkbox **Aktiv** bedienen. Das Skript ''js/widget-search.js'' nutzt dasselbe POST-Formular wie die Aktivierungsaktion unter **Verwalten**. Im Formular heißt der gespeicherte Wert ''inactive''. Deshalb steht eine gesetzte Aktiv-Checkbox für ''0''.
+
+<code javascript>
+activity.addEventListener('change', () => {
+    form.elements.namedItem('canvas_widget[inactive]').value =
+        activity.checked ? '0' : '1';
+    form.requestSubmit(submit);
+});
+</code>
+
+{{canvas_handbuch:admin:technik:php_admin_widgetaktiv.png?950|Widget-Bibliothek in dunkler Ansicht mit einem aktiven und einem inaktiven Test-Widget}}
+
+Die Checkbox löst das Formular aus. Ob die Änderung erlaubt ist und gespeichert wird, entscheidet der PHP-Code auf dem Server. Wenn die Anzeige nach einem Klick unverändert bleibt, prüfe zuerst die Rückmeldung in der Admin-Oberfläche und die Antwort auf den Formularaufruf.

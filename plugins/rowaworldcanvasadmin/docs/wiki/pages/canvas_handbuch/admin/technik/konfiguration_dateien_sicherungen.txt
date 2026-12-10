@@ -1,0 +1,65 @@
+====== Konfiguration, Dateien und Sicherungen ======
+
+[[canvas_handbuch:admin:technik:start|Zum technischen Admin-Handbuch]]
+
+RoWa Canvas Admin speichert Template-Einstellungen über die DokuWiki-Konfigurationsverwaltung. Designprofile, Sicherungen und importierte Ressourcen liegen im Metadatenverzeichnis des Wikis. Für einen Umzug oder eine vollständige Wiederherstellung brauchst du daher sowohl die Wiki-Konfiguration als auch den Datenbestand.
+
+===== 1. Welche Einstellungen stehen in welcher Datei? =====
+
+Die Pfade in der Tabelle beziehen sich auf das DokuWiki-Hauptverzeichnis und die Standard-Datenpfade. Bei einer eigenen Konfigurationskaskade oder einem abweichenden Metadatenverzeichnis können die tatsächlichen Pfade anders lauten.
+
+^ Datei oder Verzeichnis ^ Inhalt ^
+| ''conf/local.php'' | Gespeicherte lokale DokuWiki- und Template-Einstellungen. RoWa Canvas verwendet beim veröffentlichten Template den Schlüssel ''rowaworldcanvas'' unter ''tpl''. |
+| ''conf/local.protected.php'' | Geschützte DokuWiki-Einstellungen. Ein dort vorgegebener Template-Wert ist in der Admin-Oberfläche schreibgeschützt. |
+| ''lib/tpl/rowaworldcanvas/conf/default.php'' | Mitgelieferte Standardwerte. |
+| ''lib/tpl/rowaworldcanvas/conf/metadata.php'' | Typen und weitere Vorgaben für die Konfigurationsfelder. |
+| ''data/meta/rowaworldcanvas/design-profiles.php'' | Gespeicherte Designprofile und eigene Designvorlagen. |
+| ''data/meta/rowaworldcanvas/backups/'' | Lokaler Bestand der Template-Sicherungen. |
+| ''data/meta/rowaworldcanvas/logos/'' und ''data/meta/rowaworldcanvas/fonts/'' | Von Canvas abgelegte Logos und eigene Schriften. |
+| ''data/pages/'' und ''data/media/'' | Wiki-Seiten und gewöhnliche Wiki-Medien, darunter auch Medien, auf die Widgets oder Profilbilder verweisen. |
+
+Ein gespeicherter Farbwert kann in ''conf/local.php'' beispielsweise so aussehen. Möchtest du ihn ändern, verwende im Alltag die Karte **Farben → Grundfarben**. So prüft das Plugin die Eingabe beim Speichern.
+
+<code php>
+$conf['tpl']['rowaworldcanvas']['color_base_light_background'] = '#F4F7FB';
+</code>
+
+Das folgende PowerShell-Beispiel listet nur vorhandene Dateien und Verzeichnisse auf. Es gibt keine Konfigurationswerte aus. Passe den Wiki-Pfad und bei Bedarf den Metadatenpfad an. Die Ressourcenordner entstehen bei ihrer ersten Verwendung.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$meta = Join-Path $wiki 'data/meta/rowaworldcanvas'
+$paths = @(
+    (Join-Path $wiki 'conf/local.php')
+    (Join-Path $wiki 'conf/local.protected.php')
+    (Join-Path $meta 'design-profiles.php')
+    (Join-Path $meta 'backups')
+    (Join-Path $meta 'logos')
+    (Join-Path $meta 'fonts')
+)
+foreach ($path in $paths) {
+    if (Test-Path -LiteralPath $path) {
+        Get-Item -LiteralPath $path | Select-Object FullName, LastWriteTime
+    }
+}
+</code>
+
+===== 2. Designprofile und Sicherungen einsetzen =====
+
+Ein **Designprofil** speichert ausgewählte Gestaltungswerte. Unter **Designprofile → Umfang von Designprofilen** siehst du die erfassten Einstellungen und Hinweise zu lokalen Ressourcen. Eine **vollständige Template-Sicherung** erfasst die Template-Konfiguration sowie den Bestand an Designprofilen und eigenen Vorlagen. Sie eignet sich beispielsweise vor Änderungen an Menüs, Widgets und Layoutzuordnungen.
+
+{{canvas_handbuch:admin:technik:konfiguration_profilumfang.png?900|Aktuelle Karte Umfang von Designprofilen mit Gestaltungsbereichen und lokalen Ressourcen}}
+
+Lokale Sicherungen verwaltest du im Tab **Sicherung**. Für eine Kopie außerhalb des Wikis verwendest du **JSON herunterladen**. JSON enthält Einstellungen und Verweise. Ein ZIP-Export kann zusätzlich verfügbare, ausgewählte Logos und Schriften enthalten. Wiki-Seiten, gewöhnliche Wiki-Medien und Benutzerkonten sicherst du über die DokuWiki-Datensicherung. Sichere bei einem Umzug insbesondere die aktiven Konfigurations- und Datenverzeichnisse gemeinsam, damit referenzierte Medien weiterhin verfügbar sind.
+
+===== 3. Automatische Sicherungen und Wiederherstellung =====
+
+Unter **Sicherung → Automatische Sicherung** kannst du eine Vorsicherung vor dem Speichern von Template-Einstellungen aktivieren und deren Höchstzahl festlegen. Werden zu viele automatische Sicherungen gespeichert, entfernt die Rotation die ältesten löschbaren automatischen Stände. Manuelle, importierte und löschgeschützte Sicherungen sind von der Rotation ausgenommen.
+
+{{canvas_handbuch:admin:technik:konfiguration_sicherungspolitik.png?900|Aktuelle Karte Automatische Sicherung mit aktivierter Vorsicherung und einer Höchstzahl von zehn}}
+
+Öffne vor der Wiederherstellung **Wiederherstellung prüfen**. Die Vorschau zeigt Abweichungen sowie geschützte Werte. Wähle die gewünschten Bereiche aus. Vor der Übernahme legt das Template eine Vorsicherung an. Hat sich die Konfiguration seit dem Öffnen der Vorschau geändert, öffne die Vorschau erneut, bevor du übernimmst.
+
+{{canvas_handbuch:admin:technik:konfiguration_geschuetzter_wert.png?950|Wiederherstellungsvorschau aus einer Testkonfiguration mit einem geschützten Layoutwert und einer Farbänderung}}
+
+Version **1.0.3** unterstützt Sicherungen aus **1.0.2** im Sicherungsformat 1. Die praktische Anleitung mit einem importierbaren JSON-Beispiel findest du im [[canvas_handbuch:admin:benutzung:sicherung|Kapitel Sicherung]] des Admin-Benutzerhandbuchs.

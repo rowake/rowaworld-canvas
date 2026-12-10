@@ -1,0 +1,58 @@
+====== Konfiguration, Dateien und Einstellungen ======
+
+[[canvas_handbuch:technik:start|Zum technischen Handbuch]]
+
+Nach der [[canvas_handbuch:technik:template_installieren_aktualisieren|Installation]] lädt DokuWiki die Template-Einstellungen bei jedem Seitenaufruf. Für die Beispiele hier ist das öffentliche Template mit der ID ''rowaworldcanvas'' aktiv. Die Pfade sind relativ zum DokuWiki-Hauptverzeichnis.
+
+===== Welche Datei ist wofür da? =====
+
+^ Datei oder Verzeichnis ^ Aufgabe ^
+| ''conf/local.php'' | Enthält installationsspezifische Einstellungen. Die gespeicherten Template-Werte stehen unter ''$conf['tpl']['rowaworldcanvas']''. Bearbeite sie im Normalbetrieb über die Template-Konfiguration. |
+| ''conf/local.protected.php'' | Enthält Werte, die serverseitig vorgegeben werden. Ein solcher Wert hat Vorrang vor dem lokalen und ist im Konfigurationsmanager gesperrt. |
+| ''lib/tpl/rowaworldcanvas/conf/default.php'' | Liefert die Standardwerte des Templates. DokuWiki verwendet sie, wenn für einen Schlüssel kein Wert vorgegeben wurde. |
+| ''lib/tpl/rowaworldcanvas/conf/metadata.php'' | Definiert die Eingabetypen und zulässigen Werte. Zum Beispiel darf die maximale Inhaltsbreite zwischen 320 und 2560 Pixeln liegen. |
+| ''lib/tpl/rowaworldcanvas/lang/'' | Enthält übersetzte Bezeichnungen und Texte der Vorlage. Die Texte der Canvas-Admin-Oberfläche liegen im Sprachordner des Admin-Plugins. |
+| ''conf/userstyle.css'' | Hier kannst du Wiki-spezifische CSS-Regeln hinterlegen. Die CSS-Dateien unter ''lib/tpl/rowaworldcanvas/css/'' gehören zum Template-Paket und können bei einem Update ersetzt werden. |
+| ''data/meta/rowaworldcanvas/'' | Enthält unter anderem Designprofile, Konfigurationssicherungen sowie importierte Logos und Schriften. Der erste Teil des Pfads richtet sich nach dem DokuWiki-Metadatenverzeichnis. Bilder aus der DokuWiki-Medienverwaltung liegen im konfigurierten Medienverzeichnis. |
+
+===== Welcher Wert gilt? =====
+
+DokuWiki prüft zuerst den geschützten Wert, danach den lokalen und schließlich den mitgelieferten Standard. So lässt sich ein einzelner Wert festlegen, während andere Einstellungen über die Oberfläche bearbeitbar bleiben.
+
+Dieses Beispiel zeigt zwei lokale Werte, wie sie in ''conf/local.php'' gespeichert sein können. Die Zahl ''1080'' begrenzt die Inhaltsbreite, wenn die Option **Volle Inhaltsbreite** ausgeschaltet ist. ''light'' ist der Standardfarbmodus. Eine im Browser gewählte Farbeinstellung kann die sichtbare Darstellung ändern.
+
+<code php>
+$conf['tpl']['rowaworldcanvas']['content_max_width'] = 1080;
+$conf['tpl']['rowaworldcanvas']['color_mode_default'] = 'light';
+</code>
+
+{{canvas_handbuch:technik:template_konfiguration_lokal.png?950|DokuWiki-Konfigurationsmanager mit lokal gesetzter Inhaltsbreite 1080 und bearbeitbarem Farbmodus light}}
+
+Steht diese zusätzliche Zeile in ''conf/local.protected.php'', gilt ''dark''. Die lokale Inhaltsbreite bleibt wirksam.
+
+<code php>
+$conf['tpl']['rowaworldcanvas']['color_mode_default'] = 'dark';
+</code>
+
+{{canvas_handbuch:technik:template_konfiguration_geschuetzt.png?950|DokuWiki-Konfigurationsmanager mit gesperrtem Farbmodus dark und weiterhin bearbeitbarer Inhaltsbreite}}
+
+===== Einstellungen im Template lesen =====
+
+Verwende in PHP nach der DokuWiki-Initialisierung ''tpl_getConf()''. Die Funktion liest den wirksamen Wert für das aktive Template. Das zweite Argument dient als Ersatzwert, falls der Schlüssel fehlt. Dieses Beispiel eignet sich für PHP-Code innerhalb des Templates.
+
+<code php>
+$maxWidth = (int) tpl_getConf('content_max_width', 1200);
+$defaultMode = (string) tpl_getConf('color_mode_default', 'auto');
+</code>
+
+Du kannst die ausgelieferten Standardwerte für beide Schlüssel in PowerShell anzeigen. Der Befehl liest nur die Standarddatei aus dem Template-Paket. Passe den Wiki-Pfad an.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$defaults = Join-Path $wiki 'lib/tpl/rowaworldcanvas/conf/default.php'
+Select-String -LiteralPath $defaults -SimpleMatch 'content_max_width', 'color_mode_default'
+</code>
+
+===== Vor einem Update =====
+
+Sichere die Wiki-Konfiguration und den Datenbestand einschließlich Metadaten und Medien. Eine Sicherung aus dem Canvas-Admin-Tab **Sicherung** hilft beim Wiederherstellen der Template-Einstellungen. Wie Konfigurationsdateien, Profile und Sicherungen dabei zusammenspielen, beschreibt das technische Admin-Handbuch unter [[canvas_handbuch:admin:technik:konfiguration_dateien_sicherungen|Konfiguration, Dateien und Sicherungen]].

@@ -1,0 +1,41 @@
+====== Fußzeile mit mehreren Spalten einrichten ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+In diesem Beispiel bekommt die Fußzeile zwei Spalten. **Über diese Seite** zeigt die Seiteninformationen. **Schnellzugriff** enthält Links und erscheint auf Tablets und Desktop. Auf dem Smartphone bleibt die erste Spalte sichtbar.
+
+===== 1. Spalten anlegen =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Layoutbereiche → Fußbereich**.
+  - Prüfe unter **Verhalten und Sichtbarkeit**, ob der Fußbereich auf den gewünschten Geräteklassen aktiviert ist.
+  - Öffne **Spalten der Fußzeile**, wähle **2** und speichere. Nach dem Speichern kannst du beide Spalten benennen.
+  - Gib **Über diese Seite** und **Schnellzugriff** ein. Entferne bei **Schnellzugriff** das Häkchen für **Smartphone**. Speichere die Einstellungen der Spalten.
+
+{{canvas_handbuch:admin:benutzung:fusszeile_spalten.png?800|Spalten der Fußzeile mit den Namen Über diese Seite und Schnellzugriff. Für Schnellzugriff ist Smartphone abgewählt.}}
+
+===== 2. Inhalte zuordnen =====
+
+  - Öffne **Seitenlayout → Fußbereich**. Klappe **Über diese Seite** auf und füge das Widget **Seiteninformationen** hinzu. Die [[canvas_handbuch:admin:benutzung:seiteninformationen_fusszeile|Anleitung zu den Seiteninformationen]] zeigt, wie du es anlegst.
+  - Klappe **Schnellzugriff** auf und füge ein Navigationsmenü oder ein Linklisten-Widget hinzu.
+  - Wenn eine Spalte mehrere Elemente enthält, änderst du ihre Reihenfolge mit den Pfeilen in der Tabelle. Mit **Verschieben** kannst du ein Element in eine andere Spalte bringen.
+
+{{canvas_handbuch:admin:benutzung:fusszeile_zuordnung.png?800|Seitenlayout mit dem Widget Seiteninformationen und den Geräteschaltern in der ersten Fußzeilenspalte}}
+
+===== Beispiel für ein Linklisten-Widget =====
+
+Wähle in der **Widget-Bibliothek** den Typ **Linkliste**. Jede Zeile enthält einen Linktext, einen senkrechten Strich und das Ziel. Du kannst diese Zeilen in das Textfeld übernehmen, sofern die Wiki-Seiten vorhanden sind.
+
+<code text>
+Startseite | wiki:start
+RoWa-Canvas-Handbücher | wiki:canvas_handbuch:start
+</code>
+
+Das Präfix ''wiki:'' kennzeichnet ein internes Linkziel. Für die Startseite setzt du hinter das Präfix die Startseiten-ID deines Wikis, im Beispiel ''start''.
+
+===== 3. Darstellung prüfen =====
+
+Öffne eine normale Wiki-Seite. Prüfe die Fußzeile bei breitem und schmalem Browserfenster. Bei zwei sichtbaren Spalten stehen sie auf Smartphones untereinander.
+
+Wenn ein Element fehlt, prüfe die drei Häkchen für das betroffene Gerät. **Fußbereich**, **Spalte** und **Inhaltselement** müssen auf diesem Gerät sichtbar sein. Wenn du später eine belegte Spalte entfernst, wähle eine verbleibende Zielspalte, in die ihre Inhalte übernommen werden sollen.
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

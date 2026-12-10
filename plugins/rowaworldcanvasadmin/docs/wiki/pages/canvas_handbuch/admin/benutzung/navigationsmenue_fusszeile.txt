@@ -1,0 +1,49 @@
+====== Navigationsmenü anlegen und der Fußzeile zuordnen ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+In diesem Beispiel legst du das Menü **Schnellzugriff** mit Links zur Startseite und zu den RoWa-Canvas-Handbüchern an. Danach ordnest du es einer Fußzeilenspalte zu. Wenn du das Menü später bearbeitest, ändern sich seine Links an allen Stellen, denen es zugeordnet ist.
+
+===== 1. Menü anlegen =====
+
+  - Melde dich als Administrator an. Öffne **Admin → Template-Konfiguration (rowaworldcanvas) → Inhaltselemente → Navigationsmenüs**.
+  - Gib als Namen **Schnellzugriff** ein und klicke auf **Menü anlegen**.
+  - Klappe das neue Menü auf. Prüfe, dass es aktiv ist.
+
+===== 2. Links hinzufügen =====
+
+  - Gib im Formular unter den vorhandenen Menüeinträgen als **Linktext** den Text ein, den Leser anklicken sollen.
+  - Wähle unter **Linktyp** den Eintrag **Wiki-Seite**. Gib die Seiten-ID ein und klicke auf **Eintrag hinzufügen**.
+  - Wiederhole den Vorgang für den zweiten Link. Lass **Übergeordneter Eintrag** bei beiden Links auf **Oberste Ebene**.
+
+{{canvas_handbuch:admin:benutzung:navigationsmenue_eintrag.png?800|Formular Eintrag hinzufügen mit dem Linktext RoWa-Canvas-Handbücher und der passenden DokuWiki-Seiten-ID}}
+
+==== Beispiele für das Zielfeld ====
+
+Eine interne Wiki-Seite wird über ihre ID angegeben. Für den Linktext **RoWa-Canvas-Handbücher** lautet das Ziel:
+
+<code text>
+canvas_handbuch:start
+</code>
+
+Für den Linktext **Startseite** lautet es in einer Standardinstallation ''start''. Wenn dein Wiki eine andere Startseiten-ID verwendet, trage diese ein.
+
+Wähle für eine Webadresse den Linktyp **Externer Link** und gib die vollständige Adresse ein. Die folgende Adresse ist ein Beispiel:
+
+<code text>
+https://example.org/hilfe
+</code>
+
+===== 3. Menü einer Fußzeilenspalte zuordnen =====
+
+  - Öffne **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf, etwa **Schnellzugriff**. Falls noch keine Spalten eingerichtet sind, folge der Anleitung [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]].
+  - Wähle in **Inhaltselement hinzufügen** das Navigationsmenü **Schnellzugriff** und klicke auf **Hinzufügen**.
+  - Prüfe die Gerätesichtbarkeit in der Menüzeile. Wenn du Häkchen änderst, klicke auf **Sichtbarkeit speichern**.
+
+{{canvas_handbuch:admin:benutzung:navigationsmenue_zuordnung.png?800|Fußzeilenspalte Schnellzugriff mit zugeordnetem Navigationsmenü und Checkboxen für die Geräteklassen}}
+
+===== 4. Ergebnis prüfen =====
+
+Öffne eine normale Wiki-Seite, scrolle zur Fußzeile und klicke beide Links an. Wenn das Menü fehlt, prüfe, ob es aktiv ist und ob **Fußbereich**, **Spalte** und **Menü** auf der getesteten Geräteklasse sichtbar sind. Interne Linkziele können nur von Benutzern geöffnet werden, die dafür Leserechte haben.
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

@@ -1,0 +1,58 @@
+====== Sichtbarkeit der Fußzeile für Desktop, Tablet und Smartphone einstellen ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+In diesem Beispiel bleibt die Fußzeile auf allen drei Geräteklassen sichtbar. Der Slogan erscheint überall. Der Copyright-Hinweis steht in einer zweiten Spalte und erscheint nur auf dem Desktop.
+
+^ Einstellung ^ Desktop ^ Tablet ^ Smartphone ^
+| Fußbereich und Spalte 1 mit Slogan | An | An | An |
+| Spalte 2 mit Copyright | An | Aus | Aus |
+
+Wenn du noch keine Spalten hast, richte zuerst [[canvas_handbuch:admin:benutzung:fusszeile_spalten|zwei Fußzeilenspalten]] ein. Die Anleitung [[canvas_handbuch:admin:benutzung:copyright_slogan_fusszeile|Copyright und Slogan in der Fußzeile anzeigen]] zeigt, wie du die Inhalte anlegst und zuordnest.
+
+===== 1. Gesamten Fußbereich einblenden =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Layoutbereiche → Fußbereich**.
+  - Klappe **Verhalten und Sichtbarkeit** auf. Wähle im Auswahlfeld **Sichtbarkeit** den Wert **Eingeblendet**.
+  - Setze die Häkchen für **Smartphone**, **Tablet** und **Desktop** und klicke in dieser Karte auf **Darstellung speichern**. Entferne hier ein Häkchen, wenn die komplette Fußzeile auf dieser Geräteklasse entfallen soll.
+
+{{canvas_handbuch:admin:benutzung:fusszeile_sichtbarkeit_bereich.png?900|Sichtbarkeit des gesamten Fußbereichs für alle drei Geräteklassen}}
+
+===== 2. Sichtbarkeit der Spalten einstellen =====
+
+  - Klappe im selben Fußbereich **Spalten der Fußzeile** auf. Lass in der ersten Zeile alle drei Häkchen gesetzt.
+  - Lass in der zweiten Zeile nur **Desktop** gesetzt. Klicke in dieser Karte auf **Darstellung speichern**.
+
+{{canvas_handbuch:admin:benutzung:fusszeile_sichtbarkeit_spalten.png?900|Spalte 1 auf allen Geräten und Spalte 2 nur auf Desktop}}
+
+===== 3. Einzelne Inhalte ein- oder ausblenden =====
+
+Öffne **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf. In jeder Inhaltszeile kannst du die Geräte einzeln auswählen. Klicke danach in derselben Zeile auf **Sichtbarkeit speichern**. Für das Beispiel dürfen die drei Häkchen beim Copyright gesetzt bleiben. Die zweite Spalte ist bereits auf Desktop beschränkt.
+
+{{canvas_handbuch:admin:benutzung:fusszeile_sichtbarkeit_inhalt.png?900|Geräteauswahl beim Inhaltselement Copyright in Spalte 2}}
+
+===== 4. Ergebnis prüfen =====
+
+Öffne unten in **Seitenlayout → Fußbereich** die **Live-Vorschau des Fußbereichs** und klappe **Desktop**, **Tablet** und **Smartphone** nacheinander auf. Alternativ kannst du eine normale Wiki-Seite aufrufen und das Browserfenster verkleinern. Bei den Standard-Umschaltpunkten beginnt Tablet bei 768 Pixeln und Desktop bei 992 Pixeln. Eigene Werte findest du unter **Layoutbereiche → Gesamte Seite → Umschaltpunkte der Geräteklassen**.
+
+Mit der Geräteansicht deines Browsers kannst du bei den Standard-Umschaltpunkten zum Beispiel diese Fensterbreiten testen.
+
+<code text>
+390 px    Smartphone   Slogan
+800 px    Tablet       Slogan
+1200 px   Desktop      Slogan und Copyright
+</code>
+
+Ein Inhalt erscheint nur, wenn der Fußbereich, seine Spalte und der Inhalt selbst für die Geräteklasse freigegeben sind. Das folgende PHP-Beispiel zeigt diese Regel für das Copyright auf dem Tablet. Es dient zum Nachvollziehen und wird nicht in die Template-Konfiguration eingefügt.
+
+<code php>
+$fussbereichSichtbar = true;
+$spalteSichtbar = false;    // Spalte 2 ist auf dem Tablet ausgeblendet.
+$copyrightSichtbar = true; // Das Häkchen in der Inhaltszeile ist gesetzt.
+$copyrightAnzeigen = $fussbereichSichtbar && $spalteSichtbar && $copyrightSichtbar;
+// Ergebnis: false. Das Copyright erscheint auf dem Tablet nicht.
+</code>
+
+Falls die gesamte Fußzeile auf einer Wiki-Seite fehlt, prüfe, ob dort mindestens ein Inhalt sichtbar ist. Prüfe unter **Verhalten und Sichtbarkeit** auch, ob eine Ausblendregel für die Seite, den Namensraum oder die Benutzergruppe greift.
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

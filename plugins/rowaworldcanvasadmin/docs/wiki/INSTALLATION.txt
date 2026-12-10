@@ -1,0 +1,4 @@
+Dieses Paket enthält die Startseiten der beiden Admin-Handbücher und die
+Wiki-Kapitel unter pages. Die Screenshots liegen unter media. Die zentrale
+Übersichtsseite und die Importanleitung liegen im Template-Paket unter
+docs/wiki. Importiere beide Paketinhalte gemeinsam.

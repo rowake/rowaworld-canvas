@@ -1,0 +1,170 @@
+/* Druckdarstellung mit A4-Seitenrändern. Die Regeln setzen Bildschirmfarben und Seitendekorationen für den Ausdruck zurück. */
+
+@page {
+    size: A4;
+    margin: 16mm;
+}
+
+html[data-bs-theme],
+body,
+#dokuwiki__top,
+#dokuwiki__content {
+    color: #111 !important;
+    background: #fff !important;
+    color-scheme: light;
+}
+
+#dokuwiki__top.min-vh-100 {
+    display: block !important;
+    min-height: 0 !important;
+}
+
+#dokuwiki__content {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 !important;
+}
+
+#dokuwiki__content .card {
+    --bs-body-color: #111;
+    --bs-body-bg: #fff;
+    --bs-border-color-translucent: #666;
+    --bs-link-color-rgb: 17, 17, 17;
+}
+
+.canvas-print-header {
+    border-bottom: 1px solid #666;
+    margin-bottom: 6mm;
+    padding-bottom: 3mm;
+    break-inside: avoid;
+}
+
+.canvas-print-header img {
+    width: auto;
+    max-width: 35mm;
+    max-height: 15mm;
+}
+
+.canvas-print-title {
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: inherit;
+    overflow-wrap: anywhere;
+}
+
+#dokuwiki__content [data-canvas-print-repeated-title] {
+    display: none !important;
+}
+
+.canvas-print-source {
+    overflow-wrap: anywhere;
+}
+
+.canvas-print-details {
+    border-top: 1px solid #666;
+    margin-top: 6mm;
+    padding-top: 3mm;
+    break-inside: avoid;
+}
+
+#dokuwiki__content .canvas-image-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5mm;
+    break-inside: avoid;
+}
+
+.canvas-image-comparison .canvas-gallery-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#dokuwiki__content :is(.dw__toc, .secedit, .editbutton_section, button:not(.canvas-table-sort-button), .inclmeta .permalink) {
+    display: none !important;
+}
+
+#dokuwiki__content .canvas-table-sort-button {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+}
+
+#dokuwiki__content :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+}
+
+#dokuwiki__content :is(img, tr) {
+    break-inside: avoid;
+}
+
+#dokuwiki__content video.media {
+    max-inline-size: 100%;
+    block-size: auto;
+}
+
+#dokuwiki__content .canvas-steps > li {
+    padding-inline-start: 0.4em;
+    margin-block-end: 4mm;
+    overflow-wrap: anywhere;
+}
+
+#dokuwiki__content div.plugin_wrap:is(.wrap_info, .wrap_tip, .wrap_important, .wrap_alert,
+    .wrap_canvas-success, .wrap_canvas-example, .wrap_canvas-experience, .wrap_canvas-notice) {
+    margin-block: 3mm;
+    padding: 2mm 3mm;
+    color: #111;
+    background: #fff;
+    border: 1px solid #666;
+    break-inside: avoid;
+    overflow-wrap: anywhere;
+}
+
+#dokuwiki__content img:not(.canvas-print-header img) {
+    max-width: 100%;
+    max-height: 225mm;
+    height: auto;
+    object-fit: contain;
+}
+
+#dokuwiki__content table {
+    max-width: 100%;
+}
+
+#dokuwiki__content :is(th, td) {
+    padding: 0.15em 0.4em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#dokuwiki__content table.inline :is(th, td) {
+    color: #111;
+    background-color: #fff;
+    border: 1px solid #666;
+}
+
+#dokuwiki__content table.inline > caption.canvas-table-caption {
+    caption-side: top;
+    color: #111;
+    font-weight: 600;
+}
+
+#dokuwiki__content table.inline th {
+    background-color: #eee;
+}
+
+#dokuwiki__content th {
+    min-width: 7ch;
+}
+
+#dokuwiki__content pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#dokuwiki__content .canvas-code-label {
+    font-weight: 600;
+    break-after: avoid;
+}

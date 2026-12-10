@@ -1,0 +1,71 @@
+====== Sicherung ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Sicherung**. Hier sicherst du die Einstellungen des Templates und kannst sie später ganz oder in ausgewählten Bereichen wiederherstellen. Wiki-Seiten, Medien und Benutzerkonten gehören zu einer getrennten DokuWiki-Datensicherung.
+
+===== Die Karten im Überblick =====
+
+^ Karte oder Aktion ^ Wofür du sie brauchst ^
+| Gespeicherte Sicherungen | Sicherungen suchen, filtern, sortieren, herunterladen und für die Wiederherstellung auswählen. Unter **Sicherung verwalten** kannst du eine Sicherung umbenennen oder vor dem Löschen schützen. |
+| Sicherung erstellen | Den aktuellen Stand der Template-Konfiguration als vollständige Sicherung oder als Teilsicherung ablegen. |
+| Sicherung importieren | Eine JSON-Sicherung prüfen und ablegen oder eine ZIP-Sicherung mit Ressourcen vorprüfen und übernehmen. |
+| Automatische Sicherung | Vorsicherungen vor dem Speichern von Template-Einstellungen einschalten und ihre Aufbewahrung begrenzen. |
+| Werkseinstellungen prüfen | Die vorgesehenen Standardwerte ansehen und gezielt Einstellungen zurücksetzen. |
+
+===== 1. Vor einer Änderung eine Sicherung anlegen =====
+
+  - Öffne **Sicherung erstellen**. Gib einen Namen ein, zum Beispiel **Vor Farbwechsel**, und ergänze bei Bedarf eine Beschreibung.
+  - Wähle **Vollständige Template-Konfiguration**, wenn du den ganzen Stand festhalten möchtest. Für das Beispiel wählst du **Ausgewählte Bereiche** und setzt nur das Häkchen bei **Farben**.
+  - Klicke auf **Sicherung erstellen**. Der neue Eintrag erscheint unter **Gespeicherte Sicherungen**.
+
+{{canvas_handbuch:admin:benutzung:sicherung_erstellen.png?900|Formular Sicherung erstellen mit Name, Beschreibung und ausgewähltem Bereich Farben}}
+
+===== 2. Sicherungen wiederfinden und herunterladen =====
+
+Klappe **Sicherungen suchen und filtern** auf. Suche nach Name oder Beschreibung oder wähle einen enthaltenen Bereich. Klicke auf **Filter anwenden**. Setze bei wichtigen Ständen unter **Sicherung verwalten** den **Löschschutz**.
+
+**JSON herunterladen** speichert eine Kopie der Einstellungen und ihrer Ressourcenverweise. Für verfügbare referenzierte Logos oder Schriften kann **ZIP mit Ressourcen** angeboten werden. Wähle nur Ressourcen aus, die du weitergeben darfst, und ergänze die erforderlichen Lizenzhinweise.
+
+{{canvas_handbuch:admin:benutzung:sicherung_liste.png?1000|Gefilterte Sicherungsliste mit dem Eintrag Vor Farbwechsel und den Aktionen für Download und Wiederherstellung}}
+
+===== 3. Nur den gewünschten Bereich wiederherstellen =====
+
+  - Klicke beim gewünschten Eintrag auf **Wiederherstellung prüfen**. Öffne **Abweichende Einstellungen** und kontrolliere, ob die erwarteten Felder aufgeführt sind.
+  - Wähle für das Beispiel nur **Farben** und bestätige die Wiederherstellung. Klicke auf **Auswahl wiederherstellen**. Vor dem Anwenden legt das Template eine Vorsicherung der aktuellen Konfiguration an.
+  - Prüfe anschließend eine Wiki-Seite im betroffenen Farbmodus. Die Vorsicherung findest du unter **Gespeicherte Sicherungen**.
+
+{{canvas_handbuch:admin:benutzung:sicherung_wiederherstellung.png?950|Wiederherstellungsvorschau einer Farbsicherung mit dem abweichenden Feld für den hellen Hintergrund}}
+
+Wenn du **Designprofile und eigene Vorlagen** zur Wiederherstellung auswählst, ersetzt die Sicherung den bisherigen Bestand. Aktuell löschgeschützte Profile bleiben erhalten.
+
+===== 4. Eine Datei importieren =====
+
+Öffne **Sicherung importieren**. Wähle für eine JSON-Datei **JSON prüfen und ablegen**. Bei einer ZIP-Datei klicke zuerst auf **ZIP-Sicherung vorprüfen**, kontrolliere die angezeigten Ressourcen und wähle dann dieselbe Datei erneut aus. Bestätige die Auswahl und klicke auf **ZIP-Sicherung übernehmen**. Die abgelegte Sicherung erscheint in der Liste. Einstellungen werden erst im anschließenden Wiederherstellungsschritt angewendet.
+
+Dieses kleine JSON-Beispiel enthält genau einen Farbwert. Speichere es als ''farbstand-beispiel.json'' und importiere es zum Üben. In der Vorschau wird der Schlüssel ''color_base_light_background'' als Abweichung aufgeführt, sofern aktuell ein anderer Wert gilt.
+
+<code json>
+{
+  "format_version": 1,
+  "template": "rowaworld_canvas",
+  "template_version": "1.0.2",
+  "kind": "manual",
+  "created_at": "2026-12-10T09:00:00+00:00",
+  "name": "Farbstand Beispiel",
+  "description": "Helle Grund-Hintergrundfarbe für die Wiederherstellungsvorschau.",
+  "settings": {
+    "colors": {
+      "color_base_light_background": "#F4F7FB"
+    }
+  }
+}
+</code>
+
+RoWa Canvas **1.0.3** unterstützt die Wiederherstellung aus **1.0.2**. Das Beispiel zeigt diesen Versionswechsel. Verwende für andere Versionen eine kompatible Sicherung aus deinem Wiki.
+
+===== 5. Automatische Sicherungen und Werkseinstellungen =====
+
+Unter **Automatische Sicherung** kannst du **Vor dem Speichern von Template-Einstellungen automatisch sichern** aktivieren. Gib als **Höchstzahl automatischer Sicherungen** beispielsweise **10** ein und klicke auf **Einstellung speichern**. Bei Überschreitung der Grenze werden die ältesten löschbaren automatischen Sicherungen entfernt. Manuelle, importierte und löschgeschützte Sicherungen sind davon ausgenommen.
+
+Mit **Werkseinstellungen prüfen** öffnest du eine Vorschau der Standardwerte. Dort kannst du Bereiche, Karten oder einzelne Einstellungen auswählen. Vor dem bestätigten Zurücksetzen wird eine vollständige Vorsicherung angelegt.

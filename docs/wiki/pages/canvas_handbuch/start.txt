@@ -1,0 +1,11 @@
+====== RoWa Canvas – Handbücher ======
+
+Hier findest du Anleitungen für die Gestaltung und den Betrieb eines DokuWiki mit RoWa Canvas. Wähle den Einstieg, der zu deiner Aufgabe passt.
+
+^ Handbuch ^ Wofür du es brauchst ^
+| [[canvas_handbuch:benutzung:start|RoWa Canvas – Benutzerhandbuch]] | Wiki-Seiten schreiben, gestalten und im Browser oder im Druck prüfen. |
+| [[canvas_handbuch:technik:start|RoWa Canvas – Technisches Handbuch]] | Das Template installieren und verstehen, wie Konfiguration, PHP und CSS zusammenspielen. |
+| [[canvas_handbuch:admin:benutzung:start|RoWa Canvas Admin – Benutzerhandbuch]] | Inhaltselemente einrichten, Layoutbereiche gestalten und Einstellungen sichern. |
+| [[canvas_handbuch:admin:technik:start|RoWa Canvas Admin – Technisches Handbuch]] | Das Admin-Plugin installieren, aktualisieren und Fehler eingrenzen. |
+
+Importiere die Wiki-Seiten aus beiden Installationspaketen, damit alle vier Startseiten und die Admin-Kapitel verfügbar sind.

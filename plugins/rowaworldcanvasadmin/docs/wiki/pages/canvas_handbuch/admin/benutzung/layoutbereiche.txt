@@ -1,0 +1,67 @@
+====== Layoutbereiche ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Layoutbereiche**. Hier stellst du ein, wie breit die Wiki-Seite und ihre Bereiche sind, welche Abstände sie haben und wann sie sichtbar sind. Möchtest du zum Beispiel ein Menü oder Widget hinzufügen, öffne [[canvas_handbuch:admin:benutzung:seitenlayout|Seitenlayout]].
+
+===== Die Karten im Überblick =====
+
+^ Karte ^ Was du dort einstellst ^
+| Gesamte Seite | Umschaltpunkte der Geräteklassen und Gesamtbreite des Layouts, bei Bedarf mit eigenen Breiten je Gerät. |
+| Kopfbereich | Sichtbarkeit und Abstände des Bereichs mit Wiki-Titel, Logo oder anderen zugeordneten Elementen. |
+| Kopfnavigation | Sichtbarkeit der Menüleiste zwischen Kopfbereich und Infobereich. |
+| Infobereich | Sichtbarkeit und Abstände. Erfolgs- und Fehlermeldungen bleiben bei Bedarf oberhalb des Inhalts sichtbar. |
+| Inhaltsbereich | Breite, Ausrichtung und Abstände des Artikels. Die Geräteschalter unter **Zusätzliche Inhalte** betreffen die ergänzenden Elemente. Der Wiki-Artikel bleibt sichtbar. |
+| Seitenleiste | Sichtbarkeit, Position, Breite, Abstände sowie Verhalten beim Ein- und Ausklappen und beim Scrollen. |
+| Fußbereich | Abstände, Verhalten, Ausblendregeln sowie Anzahl und Gerätesichtbarkeit der Spalten. |
+
+{{canvas_handbuch:admin:benutzung:layoutbereiche_uebersicht.png?850|Übersicht der sieben Karten im Tab Layoutbereiche}}
+
+===== Beispiel 1 – Geräteklassen und Gesamtbreite einstellen =====
+
+  - Öffne **Gesamte Seite → Umschaltpunkte der Geräteklassen**. Trage ganze Pixelwerte zwischen **320** und **2560** ein. Der Desktop-Wert muss größer sein als der Tablet-Wert.
+  - Lass für das Beispiel **Tablet ab (px)** auf **768** und **Desktop ab (px)** auf **992**. Die Klasse richtet sich nach der Breite des Browserfensters. Verkleinerst du das Fenster auf einem Desktop-PC, kann das Wiki daher ins Tablet- oder Smartphone-Layout wechseln.
+  - Mit **Globale Gesamtbreite in Pixeln** begrenzt du das gesamte Seitenlayout. **0** nutzt die volle verfügbare Breite. Unter **Gesamtbreite nach Gerät** kannst du für jede Klasse die globale Einstellung übernehmen, volle Breite wählen oder eine eigene Maximalbreite festlegen.
+
+So lässt sich die Geräteauswahl bei den Standardwerten in PHP nachvollziehen. Der Code dient als Erklärung. Die Werte bearbeitest du in der Oberfläche.
+
+<code php>
+$fensterbreite = 820;
+$tabletAb = 768;
+$desktopAb = 992;
+
+if ($fensterbreite >= $desktopAb) {
+    $geraet = 'Desktop';
+} elseif ($fensterbreite >= $tabletAb) {
+    $geraet = 'Tablet';
+} else {
+    $geraet = 'Smartphone';
+}
+// Bei 820 Pixeln lautet das Ergebnis „Tablet“.
+</code>
+
+{{canvas_handbuch:admin:benutzung:layoutbereiche_gesamte_seite.png?900|Karte Gesamte Seite mit den Standard-Umschaltpunkten und einer beispielhaften Gesamtbreite}}
+
+===== Beispiel 2 – Einen schmaleren Artikel mittig anzeigen =====
+
+  - Öffne die Karte **Inhaltsbereich**. Stelle **Volle Inhaltsbreite** auf **Aus** und wähle bei **Inhaltsbreite nach Gerät → Desktop** die Option **Eigene Maximalbreite**. Trage für den Test **800 px** ein.
+  - Stelle **Inhaltsblock nach Gerät ausrichten → Desktop** auf **Mittig**. Das verschiebt den ganzen Block. Die Textausrichtung innerhalb des Artikels ändert sich dabei nicht.
+  - Klappe bei Bedarf **Abstände des Inhaltsbereichs nach Gerät** auf. Ein horizontaler Innenabstand schafft Platz zwischen dem Inhalt und seinem Rand. Ein vertikaler Außenabstand schafft Platz zu den benachbarten Bereichen oberhalb und unterhalb des Blocks.
+  - Wähle unten in **Vorschau der Inhaltsbreite** eine Beispielbreite aus und klicke auf **Layout speichern**. Prüfe das Ergebnis auf einer Wiki-Seite in einem breiten Browserfenster. Bei wenig verfügbarem Platz bleibt der Block schmaler als seine eingestellte Maximalbreite.
+
+Das Beispiel fasst die wichtigsten Werte zum Nachstellen zusammen.
+
+<code text>
+Gesamte Seite   → Globale Gesamtbreite       1200 px
+Inhaltsbereich  → Volle Inhaltsbreite       Aus
+Inhaltsbereich  → Inhaltsbreite Desktop     Eigene Maximalbreite · 800 px
+Inhaltsbereich  → Inhaltsblock Desktop      Mittig
+</code>
+
+{{canvas_handbuch:admin:benutzung:layoutbereiche_inhaltsbereich.png?900|Karte Inhaltsbereich mit mittigem Inhaltsblock und 800 Pixeln Maximalbreite auf dem Desktop}}
+
+===== Seitenleiste und Fußbereich prüfen =====
+
+Unter **Seitenleiste → Position der Seitenleiste nach Gerät** kannst du etwa **Desktop** auf **Rechts** stellen. **Allgemeine Position übernehmen** verwendet die Position aus den Grundeinstellungen der Seitenleiste. Speichere die Position mit **Layout speichern**. Möchtest du die Seitenleiste auf einem Gerät sehen, prüfe zusätzlich deren Sichtbarkeit und Gerätemodus.
+
+Der **Fußbereich** hat eigene Schaltflächen zum Speichern von Verhalten und Spalten. Die Anleitungen [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]], [[canvas_handbuch:admin:benutzung:fusszeile_sichtbarkeit|Sichtbarkeit nach Gerät einstellen]] und [[canvas_handbuch:admin:benutzung:fusszeile_ausblendregeln|Ausblendregeln für Seiten, Namensräume und Gruppen einrichten]] zeigen diese Einstellungen Schritt für Schritt.

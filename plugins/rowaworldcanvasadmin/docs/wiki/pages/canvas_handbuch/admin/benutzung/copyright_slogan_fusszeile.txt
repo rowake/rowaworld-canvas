@@ -1,0 +1,47 @@
+====== Copyright und Slogan in der Fußzeile anzeigen ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+In diesem Beispiel enthält die Fußzeile einen Copyright-Hinweis und einen kurzen Slogan. Du speicherst beide Inhalte zuerst unter **Inhaltselemente** und legst anschließend unter **Seitenlayout** fest, in welcher Spalte sie erscheinen.
+
+===== 1. Copyright eintragen =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Inhaltselemente → Copyright**.
+  - Kopiere den Beispieltext in **Copyright-Text** und ersetze den Namen durch den Namen, den du anzeigen möchtest.
+
+<code text>
+© Beispielredaktion
+</code>
+
+  - Lass das Jahr im Text weg, wenn das Template es ergänzen soll. Unter **Jahresangabe** wählst du **Ohne Jahr**, **Aktuelles Jahr** oder **Vom Startjahr bis heute**. Für einen Zeitraum trägst du zusätzlich ein **Startjahr** ein, zum Beispiel ''2024''.
+  - Wenn der Copyright-Hinweis anklickbar sein soll, gib unter **Copyright-Link** eine vollständige HTTP- oder HTTPS-Adresse ein. Speichere die Einstellungen.
+
+Bei Startjahr ''2024'' und aktuellem Jahr ''2026'' sieht das Ergebnis so aus:
+
+<code text>
+© Beispielredaktion 2024–2026
+</code>
+
+===== 2. Slogan eintragen =====
+
+Öffne unter **Inhaltselemente** die Karte **Slogan**. Gib eine kurze Zeile ein, die beschreibt, wofür dein Wiki steht, und speichere sie. Ein leeres Feld entfernt den Slogan.
+
+<code text>
+Wissen sammeln und teilen
+</code>
+
+{{canvas_handbuch:admin:benutzung:copyright_slogan_einstellungen.png?900|Aktuelle Karten für Copyright und Slogan mit Beispieltexten, Jahresangabe und Startjahr}}
+
+===== 3. Beide Inhalte der Fußzeile zuordnen =====
+
+  - Öffne **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf, etwa **Über dieses Wiki**. Bei Bedarf hilft die Anleitung [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]].
+  - Wähle unter **Inhaltselement hinzufügen** zuerst **Copyright**, dann **Slogan**. Klicke nach jeder Auswahl auf **Hinzufügen**.
+  - Mit den Pfeilen in der Tabelle legst du die Reihenfolge fest. Prüfe für beide Einträge die Häkchen für **Desktop**, **Tablet** und **Smartphone**. Speichere Änderungen über **Sichtbarkeit speichern**.
+
+{{canvas_handbuch:admin:benutzung:copyright_slogan_zuordnung.png?800|Fußzeilenspalte mit Copyright und Slogan, Reihenfolge und Gerätesichtbarkeit}}
+
+===== 4. Ergebnis prüfen =====
+
+Öffne eine normale Wiki-Seite und scrolle zur Fußzeile. Prüfe, ob beide Texte in der gewählten Reihenfolge erscheinen. Falls ein Text fehlt, prüfe, ob sein Feld ausgefüllt ist und ob **Fußbereich**, **Spalte** und **Inhaltselement** auf dem getesteten Gerät eingeblendet sind. Ein zuvor gesetzter Copyright-Link lässt sich hier durch Anklicken prüfen.
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

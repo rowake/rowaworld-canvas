@@ -1,0 +1,46 @@
+====== Eine einfache Tabelle schreiben ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Eine Tabelle hilft, gleichartige Angaben zu vergleichen. In diesem Beispiel führt die Werkstatt pro Zeile einen Prüfschritt, die Zuständigkeit und den Status auf.
+
+===== 1. Überschriften und Zeilen eingeben =====
+
+Öffne eine Testseite zum Bearbeiten und füge diesen DokuWiki-Quelltext ein. Für diese Tabelle brauchst du kein zusätzliches Plugin.
+
+<code text>
+^ Aufgabe ^ Zuständig ^ Status ^
+| Zubehör prüfen | Technik | Erledigt |
+| Termin bestätigen | Service | Offen |
+| Übergabe buchen | Service | Erledigt |
+</code>
+
+Setze ''^'' vor, zwischen und nach den Spaltenüberschriften. Verwende ''|'' für die Datenzellen. Jede Zeile bekommt hier drei Zellen. Halte die Tabellenzeilen direkt untereinander. Falls ein Wert fehlt, schreibe beispielsweise ''–'' in die Zelle. Wähle **Vorschau**, prüfe die Zuordnung der Werte und speichere die Seite.
+
+{{canvas_handbuch:benutzung:tabelle_einfach.png?1000|Einfache DokuWiki-Tabelle mit drei Spalten und drei Aufgaben}}
+
+===== 2. Breite Tabellen auf kleinen Bildschirmen lesen =====
+
+Verkleinere das Browserfenster. Passt eine Tabelle nicht in den Artikel, kannst du in RoWa Canvas innerhalb der Tabelle seitlich scrollen. Wische auf dem Smartphone über die Tabelle. Am Desktop kannst du mit Tab zum scrollbaren Bereich wechseln und die Pfeiltasten verwenden. Kurze Überschriften und knappe Zellen machen die Tabelle auch ohne seitliches Scrollen besser lesbar.
+
+{{canvas_handbuch:benutzung:tabelle_schmal.png?520|Breitere Werkstatt-Tabelle bei Smartphonebreite mit eigenem horizontal scrollbarem Bereich}}
+
+===== 3. Sortierung, Filter und Tabellenbeschriftung hinzufügen =====
+
+Wenn im Wiki **WRAP** aktiv ist, umschließe die Tabelle mit diesem Block. Für die sichtbare Beschriftung mit ''canvascaption'' brauchst du zusätzlich **RoWa Canvas Admin**. Wenn dieses Plugin fehlt, lass die Beschriftungszeile weg.
+
+<code text>
+<WRAP canvas-table-sort canvas-table-filter>
+<canvascaption>Prüfschritte für die Geräteausgabe</canvascaption>
+^ Aufgabe ^ Platz ^ Zuständig ^ Status ^
+| Zubehör prüfen | 10 | Technik | Erledigt |
+| Termin bestätigen | 2 | Service | Offen |
+| Übergabe buchen | 1 | Service | Erledigt |
+</WRAP>
+</code>
+
+Klicke auf **Platz**, um nach der Zahl zu sortieren. Bei aufsteigender Reihenfolge erscheinen die Werte als 1, 2 und 10. Klicke erneut, um die Reihenfolge umzukehren. Gib im Filterfeld ''Service'' ein. Canvas zeigt dann die beiden Zeilen, in denen dieser Text vorkommt. Mit einem leeren Filterfeld siehst du wieder alle Zeilen.
+
+{{canvas_handbuch:benutzung:tabelle_sortiert_gefiltert.png?1000|Canvas-Tabelle mit Beschriftung, Sortierung nach Platz und zwei Treffern für Service}}
+
+Für die Sortierung verwende genau eine Kopfzeile und in allen Zeilen dieselbe Anzahl einzelner Zellen. Verbundene Zellen können die Sortierung verhindern. Sortieren und Filtern verändert die aktuelle Ansicht. Im [[canvas_handbuch:benutzung:bildschirm_und_druck|Druck]] erscheinen auch die Zeilen, die der Filter am Bildschirm ausblendet.

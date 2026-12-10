@@ -1,0 +1,58 @@
+====== Quellcode, Konsolenbefehl und Download ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Quellcode und Befehle bleiben leichter lesbar, wenn sie in eigenen Blöcken stehen. DokuWiki übernimmt Einrückungen und Zeilenumbrüche. RoWa Canvas ergänzt die Darstellung, etwa durch eine Sprachbezeichnung oder getrennte Beschriftungen für Befehl und Ausgabe.
+
+===== 1. Quellcode mit Sprachangabe zeigen =====
+
+Kopiere dieses Beispiel in den Wiki-Editor. Die Sprachangabe ''php'' weist DokuWiki an, den Code entsprechend hervorzuheben. In der Vorschau siehst du den Quelltext. Er wird beim Öffnen der Wiki-Seite nicht ausgeführt.
+
+<file text>
+<code php>
+echo "Test erfolgreich";
+</code>
+</file>
+
+Wenn **Kopieren** angezeigt wird, kannst du den Code direkt in die Zwischenablage übernehmen. Die Schaltfläche gehört zu DokuWiki und setzt voraus, dass der Browser die Zwischenablage auf dieser Seite freigibt, beispielsweise über HTTPS. Du kannst den Text auch markieren und selbst kopieren. Lange Zeilen lassen sich im Block seitlich scrollen.
+
+===== 2. Einen Codeblock mit Dateinamen und Zeilennummern anbieten =====
+
+Mit ''file'' und einem Dateinamen stellt DokuWiki den Block auch zum Herunterladen bereit. Die beiden Einstellungen im Beispiel schalten Zeilennummern ein und beginnen bei Zeile 7. Das ist praktisch, wenn du später auf einzelne Zeilen verweisen möchtest.
+
+<code text>
+<file php beispiel.php [enable_line_numbers=true start_line_numbers_at=7]>
+<?php
+echo "Test erfolgreich", PHP_EOL;
+</file>
+</code>
+
+Klicke in der Leseansicht auf **beispiel.php**, um den Quelltext als Datei zu erhalten. Die Zeilennummern gehören zur Anzeige. Die heruntergeladene Datei enthält den Quelltext ohne diese Nummern.
+
+{{canvas_handbuch:benutzung:quellcode_dateidownload.png?1000|PHP-Code in RoWa Canvas mit Sprachlabel, Kopierschaltfläche, Dateilink und Zeilennummern 7 und 8}}
+
+===== 3. Konsolenbefehl und erwartete Ausgabe trennen =====
+
+Mit installiertem **WRAP** kannst du den ausführbaren Befehl und die erwartete Ausgabe als unterschiedliche Blöcke kennzeichnen. Dieses Beispiel ist für eine Bash-Shell. Der Befehl gibt den Text ''Test erfolgreich'' aus.
+
+<file text>
+<WRAP canvas-console-command>
+<code bash>
+printf '%s\n' 'Test erfolgreich'
+</code>
+</WRAP>
+
+<WRAP canvas-console-output>
+<code>
+Test erfolgreich
+</code>
+</WRAP>
+</file>
+
+RoWa Canvas beschriftet die Blöcke als **Konsolenbefehl** und **Konsolenausgabe** und gestaltet die Ausgabe separat. Im Ausgabeblock blendet Canvas die DokuWiki-Kopierschaltfläche aus. Kopiere zum Ausprobieren den Befehl und vergleiche die Terminalausgabe mit dem zweiten Block.
+
+{{canvas_handbuch:benutzung:quellcode_konsole.png?1000|Getrennte Canvas-Blöcke für den Bash-Befehl und die erwartete Konsolenausgabe}}
+
+Für diese Darstellung genügt WRAP zusätzlich zu DokuWiki und dem Canvas-Template. Wenn WRAP fehlt, kannst du zwei normale Codeblöcke mit eigenen Überschriften verwenden.
+
+Einen bereits im Medien-Manager vorhandenen Anhang verlinkst du über seine Medien-ID. Das Beispiel dafür findest du unter [[canvas_handbuch:benutzung:links_dateiverweise_medien|Links, Dateiverweise und Medien]].

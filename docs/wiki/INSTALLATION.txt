@@ -1,0 +1,22 @@
+Die Wiki-Handbücher installieren
+
+Das Template-Paket enthält die Übersichtsseite, die beiden Startseiten für
+RoWa Canvas, die Template-Kapitel mit Bildern und das optionale Importscript. Das Admin-Paket enthält die
+beiden Startseiten für RoWa Canvas Admin, die Kapitel und ihre Bilder.
+Die Installation von Template und Plugin allein verändert keine Wiki-Seiten.
+
+Für PowerShell 7 auf dem Rechner mit dem Wiki:
+./Import-CanvasHandbuch.ps1 -WikiRoot 'E:/xampp/htdocs/rowaworld' -BundleRoot @('.', 'E:/Pfad/zum/entpackten/rowaworldcanvasadmin/docs/wiki')
+
+Führe den Befehl aus docs/wiki des Template-Pakets aus und passe die Pfade an.
+Mit -WhatIf zeigt das Script die geplanten Kopiervorgänge.
+Es legt fehlende Dateien an und meldet abweichende vorhandene Dateien.
+Vergleiche bei einem Update die gemeldeten Seiten mit den Paketfassungen
+und übernimm die gewünschten Änderungen im Wiki.
+Alternativ lassen sich die Inhalte von pages nach data/pages und media
+nach data/media kopieren. Behalte dabei den Ordner canvas_handbuch bei
+und überspringe vorhandene Dateien.
+
+Öffne danach im Wiki canvas_handbuch:start.
+Falls dein Wiki andere Datenpfade verwendet, kopiere die Dateien manuell
+in die konfigurierten Verzeichnisse für Seiten und Medien.

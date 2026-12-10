@@ -1,0 +1,63 @@
+====== Im Wiki navigieren ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Du möchtest in der Werkstatt nachsehen, wie ein Leihgerät zurückgegeben wird. An diesem Beispiel lernst du, eine Seite zu finden, zu einem Abschnitt zu springen und danach zur Übersicht zurückzukehren.
+
+===== 1. Eine Seite finden =====
+
+  - Gib in die **Suche** zum Beispiel ''Geräteübergabe'' ein. Wenn Live-Suchvorschläge eingerichtet sind, kannst du einen passenden Vorschlag direkt öffnen. Drücke die Eingabetaste, um die vollständige Trefferliste aufzurufen.
+  - Wenn du das Thema schon kennst, nutze das passende Menü im Kopfbereich, in der Seitenleiste oder im Fußbereich. Die Menüeinträge und ihre Position hängen von der Wiki-Einrichtung ab.
+  - Wenn du sehen möchtest, welche Seiten es zu einem Thema gibt, öffne **Übersicht** und klappe im Seitenbaum den Zweig **Werkstatt** auf. Wähle dort **Geräteübergabe**.
+
+{{canvas_handbuch:benutzung:navigation_seitenbaum.png?1000|Canvas-Seitenbaum mit geöffnetem Zweig Werkstatt und der Seite Geräteübergabe}}
+
+===== 2. Zu einem Abschnitt springen und zurückkehren =====
+
+Im **Inhaltsverzeichnis** wählst du **Rückgabe**. Damit springst du zur entsprechenden Überschrift auf derselben Seite. Je nach Einrichtung findest du das Inhaltsverzeichnis in der Seitenleiste, oberhalb des Artikels oder hinter der Schaltfläche **Inhaltsverzeichnis**. Es erscheint, wenn die Seite ausreichend viele berücksichtigte Überschriften hat.
+
+Im **Seitenpfad** führt **Werkstatt** zur Startseite dieses Namensraums. Der Wiki-Titel im Kopf führt zur Startseite des Wikis. Wenn der **Seitenverlauf** eingeblendet ist, kannst du außerdem eine kürzlich besuchte Seite erneut öffnen.
+
+{{canvas_handbuch:benutzung:navigation_seitenpfad_toc.png?1050|Seite Geräteübergabe mit dem verlinkten Seitenpfad und dem Eintrag Rückgabe im Inhaltsverzeichnis der Seitenleiste}}
+
+===== 3. Navigation auf einem schmalen Bildschirm =====
+
+Wenn RoWa Canvas die Seitenleiste als ausklappbares Bedienfeld darstellt, öffne sie mit **Seitenleiste**. Dort findest du die für Smartphones freigegebenen Menüs und Werkzeuge. Fehlt die Schaltfläche, nutze die sichtbaren Menüs oder die Suche. Je nach Einrichtung kann ein Layoutbereich bei dieser Fensterbreite ausgeblendet sein. DokuWiki berücksichtigt außerdem deine Leserechte.
+
+===== Wiki-Quelltext zum Ausprobieren =====
+
+Füge diese beiden Links in eine Werkstatt-Übersicht ein. Der erste öffnet die Seite am Anfang, der zweite führt direkt zum Abschnitt **Rückgabe**. Die Schreibweise nach ''#'' ist die Abschnitts-ID im Link.
+
+<code text>
+  * [[werkstatt:geraeteuebergabe|Geräteübergabe öffnen]]
+  * [[werkstatt:geraeteuebergabe#rueckgabe|Direkt zur Rückgabe]]
+</code>
+
+Das folgende Beispiel gehört auf die Zielseite. Die Überschriften liefern die Einträge für das Inhaltsverzeichnis. Mehr zur Bearbeitung findest du unter [[canvas_handbuch:benutzung:wiki_seiten_erstellen_bearbeiten|Wiki-Seiten erstellen und bearbeiten]].
+
+<code text>
+====== Geräteübergabe ======
+
+===== Vorbereitung =====
+
+Inventarnummer und Zubehör prüfen.
+
+===== Übergabe =====
+
+Empfang auf dem Übergabebeleg dokumentieren.
+
+===== Rückgabe =====
+
+Gerät und Zubehör zum vereinbarten Termin zurückgeben.
+</code>
+
+Verwende beim Kopieren in dein Wiki die tatsächliche Seiten-ID. Den genauen Abschnittslink kannst du aus dem Inhaltsverzeichnis der Zielseite kopieren. Prüfe den Link in der Vorschau oder nach dem Speichern.
+
+===== Was RoWa Canvas zur Navigation beiträgt =====
+
+^ Funktion ^ Was du davon hast ^
+| **Suche mit Live-Vorschlägen** | Du kannst einen vorgeschlagenen Seitentreffer direkt öffnen, sofern die Funktion eingeschaltet ist. |
+| **Seitenleiste je nach Fensterbreite** | Die Navigation kann dauerhaft sichtbar, kompakt oder über eine Schaltfläche erreichbar sein. |
+| **Platzierbares Inhaltsverzeichnis** | Du kannst innerhalb des Artikels springen. Je nach Einrichtung kann der aktuelle Abschnitt hervorgehoben werden. |
+| **Anpassbarer Seitenbaum** | Die Übersicht kann Seitentitel und Symbole anzeigen. Wenn das Merken der Zweige aktiviert ist, können geöffnete Zweige beim nächsten Besuch im selben Browser wieder geöffnet werden. |
+| **Anpassbarer Seitenpfad** | Hierarchischer Pfad und zuletzt besuchte Seiten lassen sich getrennt einrichten. Je nach Einstellung bleiben sie beim Scrollen sichtbar. |

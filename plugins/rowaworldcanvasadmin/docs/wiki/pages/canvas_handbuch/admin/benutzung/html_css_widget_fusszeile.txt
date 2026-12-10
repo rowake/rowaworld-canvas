@@ -1,0 +1,48 @@
+====== HTML-und-CSS-Widget anlegen und der Fußzeile zuordnen ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+In diesem Beispiel gestaltest du einen kurzen **Redaktionshinweis** mit einer Überschrift und einem farbigen Hintergrund. Das Widget eignet sich für einen Hinweis, der in der Fußzeile mehrerer Wiki-Seiten erscheinen soll.
+
+===== 1. Widget anlegen =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Inhaltselemente → Widget-Bibliothek**.
+  - Klappe **Neues Widget** auf. Gib als Namen **Redaktionshinweis** ein und wähle den Widget-Typ **HTML und CSS**.
+  - Kopiere den folgenden HTML-Code in das Feld **Text**. Die Überschrift und der Absatz bilden den Inhalt des Hinweises. Der Widget-Name dient zur Zuordnung und erscheint in der Fußzeile als Titel.
+
+<code html>
+<h4>Hinweis zur Bearbeitung</h4>
+<p>Ist dir ein Fehler aufgefallen? Nenne der Redaktion die betroffene Wiki-Seite.</p>
+</code>
+
+===== 2. Farben und Abstand festlegen =====
+
+Kopiere diese Zeilen in das Feld **CSS für dieses Widget**:
+
+<code css>
+color: #24292f;
+background-color: #fff3cd;
+padding: 12px;
+</code>
+
+Die erste Zeile setzt die Textfarbe, die zweite den Hintergrund und die dritte den Innenabstand. Gib die Eigenschaften direkt ein. Das Formular erwartet CSS-Deklarationen ohne Selektor und geschweifte Klammern. Setze Textfarbe und Hintergrund gemeinsam, damit die Kombination auch beim Wechsel zwischen Hell und Dunkel zusammenpasst.
+
+{{canvas_handbuch:admin:benutzung:html_css_widget_anlegen.png?900|Aktuelles Widget-Formular mit HTML-Überschrift, Absatz und drei CSS-Deklarationen}}
+
+Prüfe den Hinweis in der Vorschau, speichere mit **Widget anlegen** und kontrolliere in der Bibliothek die Checkbox **Aktiv**.
+
+===== 3. Widget der Fußzeile zuordnen =====
+
+  - Öffne **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf, etwa **Schnellzugriff**. Hilfe beim Anlegen von Spalten findest du unter [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]].
+  - Wähle unter **Inhaltselement hinzufügen** den **Redaktionshinweis** und klicke auf **Hinzufügen**.
+  - Prüfe die Häkchen für **Desktop**, **Tablet** und **Smartphone**. Speichere Änderungen mit **Sichtbarkeit speichern**.
+
+{{canvas_handbuch:admin:benutzung:html_css_widget_zuordnung.png?800|Fußzeilenspalte mit dem zugeordneten HTML-und-CSS-Widget Redaktionshinweis}}
+
+===== 4. Ergebnis prüfen =====
+
+Öffne eine normale Wiki-Seite und scrolle zur Fußzeile. Stelle den Farbmodus einmal auf **Hell** und einmal auf **Dunkel**. Der Hinweis sollte in beiden Modi gut lesbar sein. Wenn das Widget fehlt, prüfe **Aktiv** und die Gerätesichtbarkeit von Fußbereich, Spalte und Widget.
+
+Wenn sich das Widget nicht speichern lässt, prüfe zuerst, ob alle HTML-Elemente geschlossen sind und die CSS-Eigenschaften in der Hilfe des Formulars stehen. Für einen Hinweis mit einfachen Zeilenumbrüchen genügt ein [[canvas_handbuch:admin:benutzung:text_widget_fusszeile|Text-Widget]].
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

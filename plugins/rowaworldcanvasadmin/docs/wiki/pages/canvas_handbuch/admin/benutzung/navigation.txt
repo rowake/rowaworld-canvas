@@ -1,0 +1,56 @@
+====== Navigation ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Navigation**. Der Tab ist der Einstieg zu den Einstellungen für Menüs, Inhaltsverzeichnis und Kopfnavigation. Wähle die Karte, die zu deiner Aufgabe passt. Die Einstellungen bearbeitest und speicherst du am Ziel.
+
+^ Karte im Tab Navigation ^ Wohin sie führt ^
+| **Navigationsmenüs** | **Inhaltselemente → Navigationsmenüs**. Hier legst du Menüs an und bearbeitest ihre Links. |
+| **Inhaltsverzeichnis** | **Inhaltselemente → Inhaltsverzeichnis**. Hier stellst du Überschriftenebenen, Mindestanzahl und Bedienung ein. |
+| **Menüs der Kopfnavigation zuordnen** | **Seitenlayout → Kopfnavigation**. Hier ordnest du Menüs zu und legst ihre Reihenfolge und Gerätesichtbarkeit fest. |
+| **Sichtbarkeit der Kopfnavigation** | **Layoutbereiche → Kopfnavigation**. Hier legst du fest, auf welchen Geräten der gesamte Bereich sichtbar ist. |
+
+{{canvas_handbuch:admin:benutzung:navigation_einstieg.png?900|Aktueller Tab Navigation mit vier Karten und ihren Aufgaben}}
+
+===== Beispiel – Ein Menü für die Kopfnavigation anlegen =====
+
+  - Klicke im Tab **Navigation** auf **Navigationsmenüs**. Gib als **Menüname** zum Beispiel **Handbuch-Navigation** ein und klicke auf **Menü anlegen**.
+  - Klappe das Menü auf und prüfe den Status **Aktiv**. Gib im Formular unter den vorhandenen Einträgen als **Linktext** den Wert **Handbücher** ein. Wähle **Wiki-Seite** als **Linktyp** und kopiere diese Seiten-ID ins Zielfeld.
+
+<code text>
+canvas_handbuch:start
+</code>
+
+  - Lass **Übergeordneter Eintrag** auf **Oberste Ebene** und klicke auf **Eintrag hinzufügen**.
+  - Lege einen zweiten Eintrag an, etwa **Externe Hilfe**. Wähle **Externer Link** und verwende die vollständige HTTP- oder HTTPS-Adresse. Die folgende Adresse dient als Platzhalter und kann durch die tatsächliche Hilfe-Adresse ersetzt werden.
+
+<code text>
+https://example.org/hilfe
+</code>
+
+Das folgende JSON-Beispiel zeigt dieselben zwei Einträge. Es dient zum Nachvollziehen. Die Werte trägst du über das Menüformular ein.
+
+<code json>
+[
+  {
+    "id": "handbuch-navigation",
+    "title": "Handbuch-Navigation",
+    "active": true,
+    "entries": [
+      { "id": "handbuecher", "label": "Handbücher", "type": "wiki", "target": "canvas_handbuch:start" },
+      { "id": "hilfe", "label": "Externe Hilfe", "type": "external", "target": "https://example.org/hilfe" }
+    ]
+  }
+]
+</code>
+
+===== Menü zuordnen und prüfen =====
+
+  - Klicke im Tab **Navigation** auf **Menüs der Kopfnavigation zuordnen**. Wähle unter **Inhaltselement hinzufügen** die **Handbuch-Navigation** und klicke auf **Hinzufügen**.
+  - Für das Beispiel soll das Menü auf **Desktop** und **Tablet** erscheinen. Entferne das Häkchen bei **Smartphone** und klicke in der Menüzeile auf **Sichtbarkeit speichern**.
+  - Prüfe über **Navigation → Sichtbarkeit der Kopfnavigation**, ob der gesamte Bereich auf Desktop und Tablet sichtbar ist. Änderungen an dieser Karte speicherst du mit **Layout speichern**.
+  - Öffne eine normale Wiki-Seite und prüfe das Menü bei unterschiedlichen Fensterbreiten. Der Link **Handbücher** sollte zur Übersicht führen. Interne Linkziele benötigen die entsprechenden Leserechte.
+
+{{canvas_handbuch:admin:benutzung:navigation_kopfnavigation.png?1000|Handbuch-Navigation in der Kopfnavigation mit Sichtbarkeit für Desktop und Tablet}}
+
+Wenn du dieselben Links auch in der Seitenleiste oder in einer Fußzeilenspalte brauchst, kannst du das vorhandene Menü dort ebenfalls zuordnen. Die Anleitung [[canvas_handbuch:admin:benutzung:navigationsmenue_fusszeile|Navigationsmenü anlegen und der Fußzeile zuordnen]] zeigt den Ablauf für die Fußzeile. Ein Beispiel zum **Inhaltsverzeichnis** findest du auf der Seite [[canvas_handbuch:admin:benutzung:inhaltselemente|Inhaltselemente]].

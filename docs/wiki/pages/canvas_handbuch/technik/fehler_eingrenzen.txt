@@ -1,0 +1,70 @@
+====== Fehler eingrenzen ======
+
+[[canvas_handbuch:technik:start|Zum technischen Handbuch]]
+
+Beginne auf einer Seite, auf der du den Fehler zuverlässig siehst. Notiere die Seiten-ID, die Fensterbreite, den Farbmodus und ob du angemeldet bist. Ändere anschließend jeweils nur eine Einstellung. Wenn du gleichzeitig Template, CSS und Geräteeinstellungen änderst, lässt sich die Ursache schwerer erkennen.
+
+^ Was fällt auf? ^ Erster Prüfschritt ^
+| Das ganze Wiki sieht anders aus als erwartet. | Aktive Designvorlage und Paketdateien kontrollieren. |
+| Nach dem Update fehlen Farben, Abstände oder Symbole. | Im Browser prüfen, welche CSS-Dateien geladen wurden und ob eine Datei mit einem Fehler antwortet. |
+| Die Seitenleiste oder der Fußbereich fehlt nur bei schmalem Fenster. | Gerätegrenzen und Sichtbarkeit des Bereichs prüfen. |
+| Ein einzelnes Menü oder Widget fehlt. | Zuordnung, Gerätesichtbarkeit und Filter des Elements prüfen. |
+| Eine Seite bleibt leer oder zeigt einen Serverfehler. | Zeitpunkt und URL notieren und das aktuelle PHP- oder DokuWiki-Fehlerprotokoll prüfen. |
+
+===== 1. Aktive Vorlage und Dateien prüfen =====
+
+Öffne **Admin → Konfiguration → Basis**. Für das öffentliche RoWa-Canvas-Paket muss bei **Designvorlage (Template)** ''rowaworldcanvas'' ausgewählt sein. Im Screenshot ist absichtlich ''dokuwiki'' ausgewählt. Falls ''rowaworldcanvas'' in der Liste fehlt, prüfe, ob das ZIP im richtigen Verzeichnis entpackt wurde.
+
+{{canvas_handbuch:technik:template_fehler_designvorlage.png?950|DokuWiki-Konfiguration mit absichtlich ausgewählter Standardvorlage dokuwiki}}
+
+Das folgende PowerShell-Beispiel prüft vier Dateien und zeigt die Versionszeile der installierten Vorlage. Passe den Wiki-Pfad an. Ein Wert ''False'' weist auf eine fehlende Datei am erwarteten Ort hin. Prüfe dann auch, ob beim Entpacken ein zusätzlicher Ordner entstanden ist.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$template = Join-Path $wiki 'lib/tpl/rowaworldcanvas'
+'template.info.txt', 'main.php', 'css/layout.css', 'vendor/bootstrap/bootstrap.min.css' |
+    ForEach-Object {
+        [pscustomobject]@{
+            Datei = $_
+            Vorhanden = Test-Path -LiteralPath (Join-Path $template $_) -PathType Leaf
+        }
+    }
+
+$info = Join-Path $template 'template.info.txt'
+if (Test-Path -LiteralPath $info -PathType Leaf) {
+    Select-String -LiteralPath $info -Pattern '^version\s+'
+}
+</code>
+
+Wenn Dateien fehlen oder Versionen vermischt sind, installiere das vollständige Paket wie unter [[canvas_handbuch:technik:template_installieren_aktualisieren|Template installieren und aktualisieren]] beschrieben.
+
+===== 2. CSS-Dateien im Browser kontrollieren =====
+
+Öffne die Browser-Entwicklertools, wechsle zu **Netzwerk** und lade die betroffene Seite neu. Filtere nach CSS. Prüfe, ob Bootstrap vom Template-Pfad geladen wird. Bei den Standard-Umschaltpunkten lädt der Browser auch ''css/layout.css'' als Datei. Bei eigenen Umschaltpunkten steht das Layout-CSS als Style-Block im HTML. Ein fehlender Netzwerkeintrag für ''layout.css'' kann dann normal sein.
+
+Wenn eine erwartete Anfrage mit ''404'' endet, vergleiche die angefragte URL mit den Dateien auf dem Server. Wenn die Dateien vorhanden sind, teste einen Neuladevorgang mit deaktiviertem Browsercache. Sind die Dateien geladen, untersuche das betroffene Element unter **Styles** und **Berechnet**. So siehst du, ob zum Beispiel eine Regel aus dem lokalen ''conf/userstyle.css'' die gewünschte Gestaltung überschreibt. Details zu den Dateien stehen unter [[canvas_handbuch:technik:php_ablauf_css_aufbau|PHP-Ablauf und CSS-Aufbau]].
+
+===== 3. Fehlenden Bereich bei der betroffenen Fensterbreite prüfen =====
+
+Prüfe unter **Layoutbereiche → Gesamte Seite** die Umschaltpunkte. Standardmäßig beginnt Tablet bei 768 Pixeln und Desktop bei 992 Pixeln. Prüfe danach im betroffenen Layoutbereich dessen Gerätesichtbarkeit. Die Seitenleiste kann auf Smartphones auch vollständig ausgeblendet sein. Der Screenshot zeigt diesen Testfall mit den Standard-Umschaltpunkten.
+
+{{canvas_handbuch:technik:template_fehler_seitenleiste.png?950|DokuWiki-Konfiguration mit 768 und 992 Pixeln sowie vollständig ausgeblendeter Seitenleiste für Smartphones}}
+
+Dieses Beispiel für die Browser-Konsole liest die Fensterbreite und den Zustand der Seitenleiste auf der geöffneten Wiki-Seite. Wenn das Element fehlt, erscheint bei ''Anzeige'' der Text ''Nicht im HTML''. Der berechnete CSS-Wert beschreibt nur ''display'' des Elements. Eine zugeklappte Seitenleiste kann trotzdem im HTML stehen.
+
+<code javascript>
+const sidebar = document.getElementById('rowaworld-canvas-sidebar');
+console.table({
+    Fensterbreite: window.innerWidth,
+    Anzeige: sidebar ? getComputedStyle(sidebar).display : 'Nicht im HTML',
+    SmartphoneModus: sidebar?.dataset.mobileMode ?? '–',
+});
+</code>
+
+Fehlt nur ein Inhaltselement, öffne **Seitenlayout** und kontrolliere die Zuordnung zum Bereich oder zur Fußspalte. Prüfe bei Widgets zusätzlich die Aktivierung und mögliche Filter für Seite, Namensraum oder Benutzergruppe. Vergleiche bei geschützten Inhalten das Ergebnis mit dem betroffenen Konto.
+
+===== 4. Fehlerprotokoll lesen und Befund festhalten =====
+
+Wenn nach einem Update ein Serverfehler erscheint, prüfe zuerst, ob er auf jeder Seite oder nur bei einer bestimmten Aktion auftritt. Suche im DokuWiki-Protokoll oder im Fehlerprotokoll des Webservers nach dem Eintrag zum notierten Zeitpunkt. Halte den ersten relevanten Fehlertext, die betroffene Datei und die Paketversion fest. Falls du einen Ausschnitt weitergibst, entferne Zugangsdaten, Sitzungswerte und vertrauliche Pfade.
+
+Für ein fehlendes Admin-Menü, gesperrte Werte oder Importprobleme gibt es eigene Prüfschritte unter [[canvas_handbuch:admin:technik:fehler_eingrenzen|Fehler eingrenzen im technischen Admin-Handbuch]].

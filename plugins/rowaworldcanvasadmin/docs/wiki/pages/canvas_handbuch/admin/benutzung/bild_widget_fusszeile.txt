@@ -1,0 +1,45 @@
+====== Bild-Widget anlegen und der Fußzeile zuordnen ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Mit einem Bild-Widget kannst du ein Wiki-Bild in der Fußzeile zeigen, zum Beispiel ein Projektzeichen. Hier verwenden wir ein kleines Beispielbild. Es wird mit diesem Kapitel geliefert.
+
+===== 1. Bild im Wiki finden =====
+
+Öffne **Medien-Manager**. Wenn du ein eigenes Bild verwenden möchtest, lade es dort als PNG, JPEG, GIF oder WebP hoch. Die **Medien-ID** besteht aus dem Namensraum und dem Dateinamen. Du brauchst sie gleich im Widget-Formular. Das mitgelieferte Bild hat diese ID:
+
+<code text>
+canvas_handbuch:admin:benutzung:bild_widget_beispiel.png
+</code>
+
+Du kannst die Medien-ID auf einer normalen Wiki-Seite ausprobieren. Kopiere dafür diesen DokuWiki-Code in den Seiteneditor:
+
+<code text>
+{{canvas_handbuch:admin:benutzung:bild_widget_beispiel.png|Blauer Punkt auf weißem Grund}}
+</code>
+
+{{canvas_handbuch:admin:benutzung:bild_widget_beispiel.png|Blauer Punkt auf weißem Grund}}
+
+===== 2. Bild-Widget anlegen =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Inhaltselemente → Widget-Bibliothek**.
+  - Klappe **Neues Widget** auf. Gib als Namen **Projektzeichen** ein und wähle den Widget-Typ **Bild**.
+  - Kopiere nur die Medien-ID in das Feld **Medien-ID**. Lass die geschweiften Klammern aus dem Wiki-Code weg.
+  - Beschreibe ein aussagekräftiges Bild im Feld **Alternativtext**, hier **Blauer Punkt auf weißem Grund**. Bei einem rein dekorativen Bild lässt du das Feld leer. Bei Bedarf ergänzt du eine **Bildbeschreibung** und eine **Quellenangabe**.
+  - Klicke am Ende des Formulars auf **Widget anlegen** und prüfe in der Liste die Checkbox **Aktiv**.
+
+{{canvas_handbuch:admin:benutzung:bild_widget_anlegen.png?900|Aktuelles Bild-Widget-Formular mit Name, Bildtyp, Medien-ID und Alternativtext}}
+
+===== 3. Widget der Fußzeile zuordnen =====
+
+  - Öffne **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf, etwa **Schnellzugriff**. Für eine neue Spalte folge der Anleitung [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]].
+  - Wähle unter **Inhaltselement hinzufügen** das Widget **Projektzeichen** und klicke auf **Hinzufügen**.
+  - Prüfe die Häkchen für **Desktop**, **Tablet** und **Smartphone**. Speichere Änderungen mit **Sichtbarkeit speichern**.
+
+{{canvas_handbuch:admin:benutzung:bild_widget_zuordnung.png?800|Fußzeilenspalte mit dem zugeordneten Bild-Widget Projektzeichen und Gerätesichtbarkeit}}
+
+===== 4. Ergebnis prüfen =====
+
+Öffne eine normale Wiki-Seite und scrolle zur Fußzeile. Dort sollten der Titel **Projektzeichen** und das Bild erscheinen. Falls nur der Titel sichtbar ist, kontrolliere die Medien-ID und prüfe, ob die vorgesehenen Leser das Bild im Medien-Manager sehen dürfen. Fehlt das ganze Widget, prüfe **Aktiv** sowie die Sichtbarkeit von Fußbereich, Spalte und Widget für das getestete Gerät.
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

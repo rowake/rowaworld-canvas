@@ -1,0 +1,65 @@
+====== Seitenübersichten und wiederverwendbare Inhalte ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Eine Service-Übersicht hilft, häufig gesuchte Seiten zu finden. Ein Hinweis oder eine Kontaktinfo, die an mehreren Stellen erscheint, lässt sich an einer zentralen Stelle pflegen.
+
+===== 1. Themen mit kurzen Beschreibungen verlinken =====
+
+Lege eine Seite wie ''service:start'' an. Verwende eine Überschrift pro Thema. Gib jedem Link einen Namen, der das Ziel erklärt, und ergänze bei Bedarf eine kurze Beschreibung. Ersetze die Seiten-IDs durch vorhandene Ziele in deinem Wiki.
+
+<code text>
+====== Service-Übersicht ======
+
+===== Geräte =====
+
+[[service:geraete:uebersicht|Geräteverwaltung öffnen]]
+
+Hier findest du Hinweise zu Ausgabe, Rückgabe und Zubehör.
+
+===== Hilfe =====
+
+[[service:hilfe|Hilfe zur Geräteausgabe]]
+
+Hier steht, was bei fehlendem Zubehör oder einem Defekt zu tun ist.
+</code>
+
+Das Beispiel verwendet DokuWiki-Links und benötigt kein zusätzliches Plugin. Wenn Ziele fehlen, lege sie bei Bedarf an und prüfe die Links in der Leseansicht. Je nach Canvas-Einrichtung findest du dieselben Themen auch in einem Menü oder in einer eingebundenen Wiki-Seite in der Seitenleiste.
+
+{{canvas_handbuch:benutzung:seitenuebersicht_service.png?1000|Service-Übersicht mit verlinkten Themen im Artikel und einer zentral gepflegten Navigation in der Seitenleiste}}
+
+===== 2. Einen Kontakt auf mehreren Seiten anzeigen =====
+
+Lege die Kontaktinfo auf der Wiki-Seite ''service:kontakt'' ab. So kann die zuständige Person den Text zentral pflegen.
+
+<code text>
+====== Servicekontakt ======
+
+**Werkstatt-Service**
+
+Bei Fragen zur Geräteausgabe hilft dir das Team am Ausgabeschalter.
+</code>
+
+Wenn das **Include-Plugin** installiert ist, setze die folgende Zeile an die Stelle, an der der Kontakt im Artikel erscheinen soll. Du kannst dieselbe Einbindung auf mehreren Seiten verwenden. Änderungen am Kontakttext gehören anschließend auf die Quellseite.
+
+<code text>
+{{page>service:kontakt}}
+</code>
+
+Wenn Include fehlt oder die Kontaktinfo nur bei Bedarf geöffnet werden soll, verlinke die Seite mit ''[[service:kontakt|Servicekontakt öffnen]]''. Prüfe die Einbindung mit einem Konto, das die Zielgruppe repräsentiert. Die DokuWiki-Leserechte der Quellseite gelten auch beim Einbinden.
+
+{{canvas_handbuch:benutzung:seitenuebersicht_kontakt.png?1000|Hilfeseite mit dem aus service:kontakt eingebundenen Kontakt und denselben Links in der Canvas-Seitenleiste}}
+
+===== 3. Wiederverwendbare Inhalte im Canvas-Layout platzieren =====
+
+^ Wo soll der Inhalt erscheinen? ^ Welche Lösung passt? ^
+| Im Artikel als Einstieg zu einem Thema | Verwende einen normalen Wiki-Link mit verständlichem Linktext. |
+| An mehreren Stellen im Artikel | Pflege den Text auf einer Wiki-Seite und binde ihn mit Include ein. |
+| In der Canvas-Seitenleiste | Verwende bei entsprechender Einrichtung die **Eingebundene Wiki-Seite**. DokuWiki kann dafür die nächstgelegene Seitenleisten-Seite eines Namensraums verwenden. |
+| Im Kopf, in der Seitenleiste, im Inhalts- oder Fußbereich | Die Administration kann ein **Widget** mit RoWa Canvas Admin anlegen und einem passenden Bereich zuordnen. In der Fußzeile wird es einer Spalte zugeordnet. |
+
+Ein **Text-Widget** eignet sich etwa für einen kurzen Servicehinweis. Ein **Linklisten-Widget** eignet sich für häufig benötigte Formulare. Die Administration kann die Anzeige unter anderem nach Seite, Namensraum oder Benutzergruppe filtern und die Gerätesichtbarkeit bei der Zuordnung festlegen.
+
+{{canvas_handbuch:benutzung:seitenuebersicht_widget.png?1000|Canvas-Fußzeile mit einem wiederverwendbaren Servicehinweis unterhalb der Hilfeseite}}
+
+Eine Schritt-für-Schritt-Anleitung findest du unter [[canvas_handbuch:admin:benutzung:text_widget_fusszeile|Text-Widget anlegen und der Fußzeile zuordnen]].

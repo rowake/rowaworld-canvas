@@ -1,0 +1,71 @@
+====== Typografie ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Typografie**. Hier stellst du die Schriftfamilie, Größe und Abstände für dein Wiki ein. Beginne mit der Grundschrift und passe anschließend bei Bedarf einzelne Bereiche oder Elemente an.
+
+===== Die Karten im Überblick =====
+
+^ Karte ^ Was du dort einstellst ^
+| Grundschrift | Schriftfamilie, Ausweichschrift und Vorschau. In der Unterkarte **Grundtypografie** stehen die Grundwerte für Größe, Gewicht, Abstände und Textausrichtung sowie eigene Werte je Geräteklasse. |
+| Überschriften | Schrift und Abstände für jede Ebene **H1 bis H6**, bei Bedarf mit einer Trennlinie unter der Überschrift. |
+| Schrift in Layoutbereichen | Schrift für Kopfbereich, Kopfnavigation, Infobereich, Inhaltsbereich, Seitenleiste und Fußbereich. Im Kopfbereich kannst du Wiki-Titel und Slogan getrennt einstellen. |
+| Schrift für Seitenelemente | Schrift etwa für Menülinks, Artikellinks, Schaltflächen, Tabellen, Listen, Zitate, Formulare, Code, Hinweise und Beschriftungen. |
+| Eigene Schriften prüfen und verwalten | Eigene Schriftdateien prüfen, ablegen und vorhandene Schriftschnitte verwalten. |
+
+===== 1. Schriftfamilie und Ausweichschrift wählen =====
+
+Öffne **Grundschrift** und wähle zum Beispiel **Source Sans 3 (mitgeliefert)**. Bei **Ausweichschrift** kannst du **Automatisch** verwenden. Möchtest du eine bestimmte Ersatzschrift vorgeben, wähle sie dort aus. Sie kommt zum Einsatz, wenn die gewählte Schrift nicht verfügbar ist oder ein Zeichen fehlt.
+
+Vergleiche in der Vorschau normal, fett und kursiv gesetzten Text und klicke auf **Grundschrift speichern**.
+
+{{canvas_handbuch:admin:benutzung:typografie_grundschrift.png?900|Karte Grundschrift mit Source Sans 3, automatischer Ausweichschrift und Schriftvorschau}}
+
+===== 2. Größe und Abstände für Fließtext einstellen =====
+
+Klappe innerhalb von **Grundschrift** die Karte **Grundtypografie** auf. Trage unter **Grundwerte** zum Beispiel **1,05** für die Grundschriftgröße auf breiten Bildschirmen, **400** für das Schriftgewicht, **1,65** für die Zeilenhöhe und **1,2** für den Absatzabstand ein. Eine Zeilenhöhe von 1,65 entspricht dem 1,65-Fachen der Schriftgröße. Die Abstände in rem orientieren sich an der Schriftgröße des Wurzelelements im Browser.
+
+Das CSS-Beispiel zeigt, wie die Werte zusammenwirken. In der Template-Konfiguration trägst du nur die Zahlen in die zugehörigen Felder ein.
+
+<code css>
+.beispieltext {
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.beispieltext p {
+    margin-block-end: 1.2rem;
+}
+</code>
+
+Falls du auf Smartphones eine feste Schriftgröße ausprobieren möchtest, trage unter **Werte nach Gerät → Schriftgröße → Smartphone** den Wert **0,95** ein. Bei leeren Gerätefeldern gelten die Grundwerte. Ohne eigene Gerätegröße passt sich die Schriftgröße fließend an die Fensterbreite an.
+
+Klicke auf **Grundtypografie speichern** und vergleiche die Wiki-Seite bei schmalem und breitem Browserfenster. **Standardwerte übernehmen** setzt die Formularwerte auf ihre Vorgaben. Speichere anschließend, wenn diese Werte gelten sollen.
+
+{{canvas_handbuch:admin:benutzung:typografie_grundtypografie.png?1000|Grundtypografie mit Grundwerten und eigener Schriftgröße für Smartphones}}
+
+===== 3. Überschriften an einer Wiki-Seite prüfen =====
+
+Öffne **Überschriften**. Stelle als Beispiel **H1 · Schriftgröße (rem)** auf **2,2** und **H2 · Schriftgröße (rem)** auf **1,6**. Lass die übrigen Felder auf **Standard** oder leer, wenn die Vorgaben der jeweiligen Ebene gelten sollen. Prüfe die Vorschau und klicke auf **Überschriften speichern**.
+
+{{canvas_handbuch:admin:benutzung:typografie_ueberschriften.png?1000|Ausschnitt aus der Karte Überschriften mit den Beispielgrößen für H1 und H2}}
+
+Mit diesem DokuWiki-Code kannst du auf einer Testseite den Unterschied zwischen Überschrift, Fließtext und Code prüfen.
+
+<code text>
+====== Schriften im Wiki prüfen ======
+
+Dieser Absatz enthält **fetten** und //kursiven// Text.
+
+===== Unterüberschrift =====
+
+Dieser Absatz zeigt den Abstand nach der Überschrift.
+Der Wert ''1.65'' steht hier als Code im Fließtext.
+</code>
+
+Wenn nur ein Bereich oder Element anders aussehen soll, öffne **Schrift in Layoutbereichen** oder **Schrift für Seitenelemente** und speichere in der passenden Karte. So kannst du beispielsweise die Schrift für Menülinks oder Code ändern, während die übrigen Inhalte der Grundschrift folgen.
+
+===== Eigene Schriftdatei verwenden =====
+
+Öffne **Eigene Schriften prüfen und verwalten**. Wähle eine WOFF2-, WOFF- oder TTF-Datei bis 8 MiB und klicke auf **Datei prüfen**. Für **Geprüfte Schrift ablegen** brauchst du einen Schriftnamen, eine Lizenzangabe und eine bestandene Dekodierprüfung. Danach kannst du die Schrift etwa unter **Grundschrift** auswählen. Für Fett und Kursiv kannst du vorhandene Schriftschnitte derselben Familie ergänzen.

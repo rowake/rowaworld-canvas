@@ -1,0 +1,68 @@
+====== Designprofile ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Designprofile**. Ein Designprofil hält einen Gestaltungsstand des Wikis fest. Du kannst ihn mit der aktuellen Gestaltung vergleichen, in der Live-Vorschau ansehen und später ganz oder in ausgewählten Bereichen übernehmen.
+
+===== Die Karten im Überblick =====
+
+^ Karte ^ Wofür du sie brauchst ^
+| Gespeicherte Designprofile | Profile als Liste oder Karten anzeigen, vergleichen, verwalten und exportieren. |
+| Profil aus aktuellem Design erstellen | Die aktuellen Gestaltungswerte unter einem neuen Namen speichern. |
+| Mitgelieferte Designvorlagen | Mit einer Vorlage wie **Standard** oder **Kompakt** ein neues Profil beginnen. |
+| Eigene Designvorlagen | Gespeicherte Gestaltung als Ausgangspunkt für weitere Profile verwenden. |
+| Designprofile importieren | Eine JSON-Datei oder ein ZIP-Paket prüfen und die enthaltenen Profile speichern. |
+| Umfang von Designprofilen | Nachsehen, welche Einstellungen gespeichert werden und welche lokalen Ressourcen referenziert sind. |
+
+===== 1. Das aktuelle Design als Profil speichern =====
+
+Öffne **Profil aus aktuellem Design erstellen**. Gib zum Beispiel **Stand vor Farbwechsel** als **Profilname** ein. Ergänze bei Bedarf eine Beschreibung oder die Wiki-Medien-ID eines bereits hochgeladenen Vorschaubilds. Klicke dann auf **Aktuelles Design speichern**. Das neue Profil findest du unter **Gespeicherte Designprofile**.
+
+Unter **Profil bearbeiten oder kopieren** kannst du Angaben ändern, eine Kopie oder Designvorlage anlegen und einen wichtigen Stand vor dem Löschen schützen. **Als Standard festlegen** kennzeichnet das Profil in der Liste. Zum Anwenden der Gestaltungswerte öffnest du den Vergleich.
+
+{{canvas_handbuch:admin:benutzung:designprofile_erstellen.png?900|Formular zum Speichern des aktuellen Designs als Profil}}
+
+===== 2. Unterschiede vergleichen und gezielt übernehmen =====
+
+  - Klicke beim gewünschten Profil auf **Mit aktuellem Design vergleichen**. Klappe einen Bereich mit Abweichungen auf. Die Tabelle zeigt den **Aktuellen Wert** und den **Gespeicherten Wert**. Geschützte Einstellungen werden gesondert angezeigt.
+  - Öffne bei Bedarf die **Live-Vorschau**. Wähle eine Geräteklasse und den Farbmodus, um beide Gestaltungen an derselben Beispielseite anzusehen. Beim Vergleichen und Vorschauen werden keine Einstellungen übernommen.
+  - Wenn du zum Beispiel nur die Farben übernehmen möchtest, markiere **Farben** unter **Gestaltungsbereiche auswählen**. Bestätige die Auswahl und klicke auf **Ausgewählte Bereiche übernehmen**. Mit **Profil global aktivieren** übernimmst du alle Werte des Profils, sofern es sich vollständig anwenden lässt.
+
+{{canvas_handbuch:admin:benutzung:designprofile_vergleich.png?1000|Vergleich eines Beispielprofils mit abweichender Gesamtbreite und Hintergrundfarbe sowie der Auswahl zur Übernahme}}
+
+Vor der Übernahme erstellt das Template eine Vorsicherung im Tab [[canvas_handbuch:admin:benutzung:sicherung|Sicherung]]. Dort findest du auch Sicherungen für Einstellungen außerhalb der Designprofile. Unter **Umfang von Designprofilen** kannst du prüfen, welche Werte in ein Profil fallen.
+
+===== 3. Profile exportieren und importieren =====
+
+Zum Exportieren markierst du die gewünschten Profile unter **Gespeicherte Designprofile**. Klappe **Ausgewählte Profile exportieren** auf und wähle **Auswahl als JSON herunterladen**. JSON enthält Gestaltungswerte und Verweise auf Ressourcen. Wenn du verfügbare Schriften oder Logos mitgeben möchtest, öffne **ZIP mit Ressourcen** und prüfe die Auswahl und Lizenzangaben.
+
+Auf dem Ziel-Wiki öffnest du **Designprofile importieren**, wählst die Datei aus und klickst auf **Datei prüfen**. Prüfe Namen und Hinweise in der Importvorschau. Ist ein Profilname bereits vergeben, vergib einen anderen. Bei einem ZIP-Paket prüfst du zusätzlich die enthaltenen Ressourcen. Mit **Profile speichern** werden die Profile zur Auswahl hinzugefügt. Anschließend kannst du sie vergleichen und bei Bedarf übernehmen.
+
+{{canvas_handbuch:admin:benutzung:designprofile_import.png?900|Karte Designprofile importieren mit Dateiauswahl und Schaltfläche Datei prüfen}}
+
+===== Code-Beispiel – Ein kleines Profil für Version 1.0.3 =====
+
+Dieses Beispielprofil enthält zwei Einstellungen. Es setzt die globale Gesamtbreite auf **1200 Pixel** und die helle Grund-Hintergrundfarbe auf **#F4F7FB**. Speichere den Block beispielsweise als ''designprofil-kompakt.json'' und öffne ihn mit **Datei prüfen**. Das Beispiel ist für Template-Version **1.0.3**. Bei einer anderen Version verwende dafür einen passenden Export aus dem Template.
+
+<code json>
+{
+  "format_version": 1,
+  "template": "rowaworld_canvas",
+  "kind": "design_profiles",
+  "profiles": [
+    {
+      "name": "Kompakt und hell",
+      "description": "Beispiel mit 1200 Pixeln Gesamtbreite und hellem Hintergrund.",
+      "preview_image": "",
+      "template_version": "1.0.3",
+      "settings": {
+        "layout": { "layout_max_width": 1200 },
+        "colors": { "color_base_light_background": "#F4F7FB" }
+      },
+      "font_references": []
+    }
+  ]
+}
+</code>
+
+Wenn du nur den Hintergrund übernehmen möchtest, wähle im Vergleich des importierten Profils den Bereich **Farben**. Die Gesamtbreite bleibt bei dieser Auswahl unverändert.

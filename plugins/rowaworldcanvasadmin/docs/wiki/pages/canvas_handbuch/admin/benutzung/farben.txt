@@ -1,0 +1,58 @@
+====== Farben ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Farben**. Beginne mit dem Farbmodus und den Grundfarben. Wenn du danach zum Beispiel nur die Fußzeile ändern möchtest, öffne die passende Bereichskarte.
+
+===== Die Karten im Überblick =====
+
+^ Karte ^ Was du dort einstellst ^
+| Farbmodus | Verfügbare Modi, Standardmodus, persönliche Farbwahl und sichtbaren Umschalter. |
+| Grundfarben | Primärfarbe, Sekundärfarbe, Text-, Hintergrund- und Rahmenfarbe für Hell und Dunkel. |
+| Farben der Layoutbereiche | Eigene Farben für Kopfbereich, Kopfnavigation, Infobereich, Inhaltsbereich, Seitenleiste und Fußbereich. |
+| Signalfarben | Farben für Information, Erfolg, Warnung und Fehler. Die Vorschau hilft dir, Text und Symbole vor dem jeweiligen Hintergrund zu prüfen. |
+| Elementfarben | Farben für einzelne Elemente wie Links, Tabellen, Schaltflächen, Eingabefelder oder Codeblöcke. |
+
+===== 1. Farbmodus einstellen =====
+
+Öffne **Farbmodus**. Schalte unter **Verfügbare Farbmodi** die Modi ein, die du anbieten möchtest. **Automatisch** richtet sich nach der Farbeinstellung des Browsers oder Betriebssystems. Mindestens ein Modus muss aktiv sein. Wähle einen aktiven Modus als **Standardfarbmodus**.
+
+Mit **Persönlichen Farbmodus erlauben** erlaubst du die eigene Wahl. **Farbmodus-Umschalter anzeigen** blendet das Auswahlfeld auf der Wiki-Seite ein, wenn die persönliche Wahl erlaubt ist und mindestens zwei Modi aktiv sind. Klicke auf **Farbmodus speichern** und prüfe auf einer normalen Wiki-Seite, ob die erwarteten Optionen angeboten werden.
+
+{{canvas_handbuch:admin:benutzung:farben_farbmodus.png?900|Karte Farbmodus mit drei aktiven Modi und Hell als Standard}}
+
+===== 2. Grundfarben für Hell und Dunkel einstellen =====
+
+Öffne **Grundfarben**. Trage einen Farbwert im Format ''#RRGGBB'' ein oder verwende die Farbauswahl. Gib für **Hell** und **Dunkel** jeweils eine passende Text- und Hintergrundfarbe ein. Kopiere dafür die Farbwerte aus diesem CSS-Beispiel in die gleichnamigen Felder der Oberfläche.
+
+<code css>
+/* Hell */
+.beispiel-hell {
+    background-color: #F4F7FB;
+    color: #243247;
+}
+
+/* Dunkel */
+.beispiel-dunkel {
+    background-color: #18212B;
+    color: #EAF0F6;
+}
+</code>
+
+''background-color'' entspricht der **Hintergrundfarbe**, ''color'' der **Textfarbe**. Ein leeres Feld verwendet in dieser Karte den Bootstrap-Standard. Mit **Standard einsetzen** setzt du ein einzelnes Feld zurück. Prüfe den Beispieltext in beiden Vorschauen und klicke auf **Grundfarben speichern**.
+
+{{canvas_handbuch:admin:benutzung:farben_grundfarben.png?1000|Grundfarben für Hell und Dunkel mit Beispielwerten und Vorschau}}
+
+===== 3. Nur den Fußbereich farblich absetzen =====
+
+Öffne **Farben der Layoutbereiche → Layoutfarben des Fußbereichs**. Trage die folgenden Werte in **Hintergrundfarbe** und **Linkfarbe** ein. Lass die übrigen Felder leer, wenn sie die Grundfarben des jeweiligen Modus übernehmen sollen.
+
+<code text>
+              Hintergrund    Link
+Hell          #E8EEF6        #174A87
+Dunkel        #101820        #9BC4FF
+</code>
+
+{{canvas_handbuch:admin:benutzung:farben_fussbereich.png?1000|Layoutfarben des Fußbereichs mit eigenen Hintergründen für Hell und Dunkel}}
+
+Klicke auf **Fußbereichsfarben speichern** und prüfe in beiden Farbmodi, ob Text, Links und Symbole in der Fußzeile gut erkennbar sind. **Grundfarbe übernehmen** leert das jeweilige Feld. Speichere anschließend, damit dort wieder die Grundfarbe gilt. Bei **Kopfnavigation** und **Infobereich** übernimmt ein leeres Feld die bisherige gemeinsame Navigationsfarbe, sofern sie gesetzt ist. Andernfalls gilt auch dort die Grundfarbe.

@@ -1,0 +1,50 @@
+====== Logo in der Fußzeile anzeigen ======
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+Das Logo wird einmal unter **Inhaltselemente** ausgewählt. Anschließend legst du unter **Seitenlayout** fest, in welcher Fußzeilenspalte es erscheint.
+
+===== 1. Logo bereitstellen =====
+
+Wenn dein Wiki bereits ein DokuWiki-Logo verwendet, kannst du es direkt in Schritt 2 auswählen. Für ein neues Logo öffnest du den **Medien-Manager** und lädst im Namensraum ''wiki'' eine PNG-Datei mit dem Namen ''logo.png'' hoch. Die vollständige Medien-ID lautet:
+
+<code text>
+wiki:logo.png
+</code>
+
+Falls für das Wiki schon eine passende SVG-Logodatei vorhanden ist, kann diese bei der automatischen Auswahl Vorrang haben. Prüfe deshalb die Vorschau in Schritt 2. Die Änderung an der Logoquelle wirkt auch in anderen Bereichen, denen das Logo bereits zugeordnet ist.
+
+Dieses einfache SVG kannst du als Vorlage für ein eigenes Logo verwenden. Speichere den Code in einer Datei mit der Endung ''.svg'' und exportiere die Grafik als ''logo.png'' für den Upload. Ändere bei Bedarf Farben und Text.
+
+<code xml>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="96" viewBox="0 0 300 96">
+  <rect width="300" height="96" rx="14" fill="#134d69"/>
+  <path d="M22 30h32v36H22z M28 39h20 M28 48h20 M28 57h14"
+        fill="none" stroke="#fff" stroke-width="3"/>
+  <text x="70" y="58" fill="#fff" font-family="sans-serif" font-size="26">
+    Beispielwiki
+  </text>
+</svg>
+</code>
+
+===== 2. Logoquelle auswählen =====
+
+  - Öffne als Administrator **Admin → Template-Konfiguration (rowaworldcanvas) → Inhaltselemente → Logo**.
+  - Wähle **DokuWiki-Logo verwenden** und klicke auf **Logo speichern**. Falls bereits ein Logo aus einem Designpaket verfügbar ist, kannst du es ebenfalls unter **Logoquelle** auswählen.
+  - Prüfe oberhalb der Auswahl, ob die gewünschte Grafik angezeigt wird.
+
+{{canvas_handbuch:admin:benutzung:logo_fusszeile_einstellungen.png?800|Karte Logo mit Beispielgrafik und ausgewählter DokuWiki-Logoquelle}}
+
+===== 3. Logo einer Fußzeilenspalte zuordnen =====
+
+  - Öffne **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf, etwa **Über dieses Wiki**. Falls noch keine Spalten eingerichtet sind, folge zuerst der Anleitung [[canvas_handbuch:admin:benutzung:fusszeile_spalten|Fußzeile mit mehreren Spalten einrichten]].
+  - Wähle unter **Inhaltselement hinzufügen** den Eintrag **Logo** und klicke auf **Hinzufügen**.
+  - Mit den Pfeilen bestimmst du die Reihenfolge innerhalb der Spalte. Setze bei **Desktop**, **Tablet** und **Smartphone** die gewünschten Häkchen und klicke auf **Sichtbarkeit speichern**.
+
+{{canvas_handbuch:admin:benutzung:logo_fusszeile_zuordnung.png?900|Fußzeilenspalte mit zugeordnetem Logo und Gerätesichtbarkeit}}
+
+===== 4. Ergebnis prüfen =====
+
+Öffne eine normale Wiki-Seite und scrolle zur Fußzeile. Falls das Logo fehlt, kontrolliere die Vorschau in der Karte **Logo** und prüfe, ob Fußbereich, Spalte und Logo für das getestete Gerät sichtbar sind.
+
+[[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

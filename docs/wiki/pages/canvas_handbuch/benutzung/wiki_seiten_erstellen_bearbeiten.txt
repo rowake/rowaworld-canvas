@@ -1,0 +1,81 @@
+====== Wiki-Seiten erstellen und bearbeiten ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+In diesem Kapitel legst du eine Seite für eine Geräteübergabe an, prüfst sie in der Vorschau und speicherst sie. Die Beispiele verwenden DokuWiki-Quelltext. Für das erste Beispiel reicht die normale DokuWiki-Syntax.
+
+===== 1. Neue Seite anlegen =====
+
+  - Öffne eine vorhandene Übersicht, in der die neue Seite verlinkt werden soll. Wähle **Diese Seite bearbeiten**, sofern die Schaltfläche angezeigt wird.
+  - Füge den folgenden Link ein und speichere die Übersicht. Verwende einen eigenen Namensraum, wenn ''werkstatt'' bei euch schon für andere Inhalte vorgesehen ist.
+  - Öffne den Link **Geräteübergabe**. Wenn die Zielseite noch fehlt und du sie anlegen darfst, wähle **Seite anlegen**.
+
+<code text>
+[[werkstatt:geraeteuebergabe|Geräteübergabe]]
+</code>
+
+''werkstatt'' ist der Namensraum, ''geraeteuebergabe'' die Seite darin und ''Geräteübergabe'' der sichtbare Linktext. Bei einer neuen Seite ist der Hinweis **404 · Seite nicht gefunden** zu erwarten. Falls die Seite schon existiert, öffnet der Link den vorhandenen Artikel.
+
+{{canvas_handbuch:benutzung:wiki_seite_erstellen.png?950|RoWa Canvas zeigt auf der fehlenden Beispielseite die Schaltfläche Seite anlegen}}
+
+===== 2. Quelltext einfügen und Vorschau prüfen =====
+
+Kopiere den folgenden Quelltext in den Editor. Die Gleichheitszeichen machen die erste Zeile zum Seitentitel und die folgenden Überschriften zu Abschnitten. Zwei Leerzeichen und ein Stern beginnen einen Listenpunkt.
+
+<code text>
+====== Geräteübergabe ======
+
+Mit dieser Checkliste prüfst du ein Leihgerät vor der Ausgabe.
+
+===== Vorbereitung =====
+
+  * Inventarnummer prüfen
+  * Ladegerät und Tasche bereitlegen
+
+===== Übergabe =====
+
+  * Zubehör gemeinsam prüfen
+  * Empfang dokumentieren
+
+===== Rückgabe =====
+
+Termin und Aufbewahrungsort festhalten.
+</code>
+
+Wähle **Vorschau**, um Überschriften, Abstände und Listen zu kontrollieren. Die Vorschau speichert die Seite noch nicht. Trage unter **Zusammenfassung** kurz ein, was du geändert hast, etwa ''Checkliste angelegt'', und klicke auf **Speichern**.
+
+{{canvas_handbuch:benutzung:wiki_seite_editor.png?950|DokuWiki-Editor mit dem Quelltext der Geräteübergabe und den Schaltflächen Speichern und Vorschau}}
+
+===== 3. Vorhandene Seite bearbeiten =====
+
+Öffne den Artikel und wähle **Diese Seite bearbeiten**. Wenn DokuWiki für einen Abschnitt eine eigene Schaltfläche **Bearbeiten** anzeigt, kannst du direkt diesen Teil öffnen. Prüfe die Änderung erneut in der Vorschau und speichere sie mit einer kurzen Zusammenfassung. Über **Ältere Versionen** in den Seiten-Werkzeugen kannst du frühere Stände öffnen, sofern das Werkzeug verfügbar ist.
+
+Wenn eine Schaltfläche fehlt, melde dich gegebenenfalls an und prüfe, ob du im betreffenden Namensraum Seiten anlegen oder bearbeiten darfst. Die Rechte vergibt DokuWiki. Wo die Werkzeuge angezeigt werden, hängt von der Canvas-Einrichtung ab.
+
+===== Was RoWa Canvas dabei bietet =====
+
+^ Funktion ^ So nutzt du sie ^
+| **Bearbeitungsaktion im Seitenlayout** | RoWa Canvas kann die Aktion zum Erstellen oder Bearbeiten gut erreichbar oberhalb des Artikels anzeigen. |
+| **Inhaltsverzeichnis an verschiedenen Stellen** | Bei ausreichend vielen Überschriften kannst du direkt zu einem Abschnitt springen. Je nach Einrichtung steht das Verzeichnis in der Seitenleiste, oberhalb des Inhalts oder als aufklappbares Overlay unter dem Infobereich. |
+| **Layout für schmale Fenster** | Prüfe Tabellen, Bilder und Navigation auch bei Smartphonebreite. Je nach Einstellung öffnest du die Seitenleiste über eine Schaltfläche. |
+| **Farbmodus und Druckansicht** | Prüfe bei sichtbarer Auswahl den Artikel in **Hell** und **Dunkel**. Über **Seite drucken** in den Seiten-Werkzeugen oder die Druckfunktion des Browsers kontrollierst du den Ausdruck. |
+| **Canvas-Schrittlisten** | Mit RoWa Canvas Admin kannst du ausführliche Anleitungen als nummerierte Schritte gestalten. |
+
+Wenn RoWa Canvas Admin aktiv ist, kannst du unter **Übergabe** statt der einfachen Aufzählung diese Schrittfolge einsetzen. Öffne anschließend die Vorschau. Die beiden Schritte sollten nummeriert erscheinen.
+
+<code text>
+<canvassteps>
+<canvasstep>
+**Zubehör prüfen**
+
+Gleiche Ladegerät und Tasche mit dem Übergabebeleg ab.
+</canvasstep>
+<canvasstep>
+**Empfang dokumentieren**
+
+Halte fest, wer das Gerät entgegengenommen hat.
+</canvasstep>
+</canvassteps>
+</code>
+
+{{canvas_handbuch:benutzung:wiki_seite_ergebnis.png?1050|Fertige Beispielseite mit Inhaltsverzeichnis in der Seitenleiste und nummerierter Canvas-Schrittfolge}}

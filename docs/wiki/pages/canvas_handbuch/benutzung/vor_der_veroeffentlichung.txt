@@ -1,0 +1,55 @@
+====== Vor der Veröffentlichung einer Wiki-Seite ======
+
+[[canvas_handbuch:benutzung:start|Zum RoWa-Canvas-Benutzerhandbuch]]
+
+Bevor du eine Seite weitergibst, prüfe sie so, wie andere sie lesen werden. Bei einer für Gäste lesbaren Seite kann **Speichern** bereits genügen, damit andere die Änderung sehen. Nutze für umfangreiche Vorarbeiten einen Bereich mit passenden DokuWiki-Zugriffsrechten.
+
+===== 1. Vorschau mit einem kurzen Beispiel prüfen =====
+
+Kopiere den Quelltext in eine Testseite. Ersetze den Link und die Bilddatei durch vorhandene Ziele. Der Text nach dem senkrechten Strich macht das Linkziel verständlich oder beschreibt das Bild.
+
+<code text>
+====== Leihgerät zurückgeben ======
+
+===== Ablauf =====
+
+  - Gerät und Zubehör am Ausgabeschalter abgeben.
+  - Rückgabe auf dem Beleg bestätigen lassen.
+
+===== Rückgabestelle =====
+
+{{:beispiele:rueckgabe.png?300&nolink|Schild mit Pfeil nach rechts zur Rückgabestelle}}
+
+Folge dem Pfeil bis zum Schalter.
+
+===== Hilfe =====
+
+[[service:kontakt|Werkstatt-Service kontaktieren]]
+</code>
+
+Wähle im Editor **Vorschau**. Lies Überschriften, Schritte und Beschriftungen durch. Prüfe, ob das Bild erscheint und der sichtbare Text die wesentliche Information vermittelt. Die Vorschau speichert die Seite noch nicht.
+
+{{canvas_handbuch:benutzung:veroeffentlichung_vorschau.png?1000|DokuWiki-Vorschau der Rückgabe-Anleitung mit nummerierten Schritten und Überschriften}}
+
+===== 2. Die gespeicherte Leseansicht kontrollieren =====
+
+Öffne nach dem Speichern die Seite in der normalen Leseansicht. Je nach Canvas-Einrichtung findest du ein Inhaltsverzeichnis in der Seitenleiste oder über die Schaltfläche **Inhaltsverzeichnis**. Probiere einen Abschnittslink aus. Teste auch den Kontaktlink.
+
+  - **Schmales Fenster.** Prüfe, ob Bild, Text und Tabellen lesbar sind. Wenn Canvas eine ausklappbare Seitenleiste verwendet, öffne sie über **Seitenleiste**.
+  - **Tastatur.** Gehe mit Tab zu den Links und Schaltflächen. Prüfe, ob der Fokus sichtbar ist. Aktiviere einen Link mit der Eingabetaste. Falls beim ersten Tab der Canvas-Sprunglink erscheint, kannst du damit direkt zum Inhalt wechseln.
+  - **Farbmodus.** Wechsle bei sichtbarer Auswahl zwischen **Hell** und **Dunkel**. Achte darauf, dass Texte, Links, Hinweise und Bildbeschriftungen in beiden Modi verständlich bleiben.
+
+{{canvas_handbuch:benutzung:veroeffentlichung_tastatur.png?1000|Desktop-Leseansicht mit hervorgehobenem Tastaturfokus auf dem Kontaktlink}}
+
+{{canvas_handbuch:benutzung:veroeffentlichung_smartphone.png?520|Dieselbe Seite in dunkler Leseansicht bei Smartphonebreite mit erreichbarer Seitenleisten-Schaltfläche}}
+
+===== 3. Zugriff und Ausgabe für die Zielgruppe prüfen =====
+
+^ Prüffrage ^ So kontrollierst du sie ^
+| Darf die Zielgruppe die Seite und ihre Medien öffnen? | Teste mit einem passenden DokuWiki-Konto. Prüfe bei öffentlichem Inhalt zusätzlich ein privates Browserfenster ohne Anmeldung. Öffne verlinkte Dateien und eingebundene Wiki-Seiten ebenfalls. |
+| Sind Bildbeschreibung und Quelle nachvollziehbar? | Prüfe den Alternativtext im Quelltext und die sichtbare Beschreibung. Ergänze bei Bedarf eine Quellenangabe. |
+| Sind Canvas-Funktionen einsatzbereit? | Wenn du eine Galerie, eine Schrittfolge oder eine sortierbare Tabelle verwendest, prüfe die Funktion in der gespeicherten Leseansicht. Manche Funktionen benötigen RoWa Canvas Admin oder WRAP. |
+| Soll die Seite gedruckt oder als HTML weitergegeben werden? | Prüfe den [[canvas_handbuch:benutzung:ausdruck_html_ausgabe_pruefen|Ausdruck oder HTML-Export]] separat. |
+| Können andere die Änderung später nachvollziehen? | Trage beim Speichern eine kurze **Zusammenfassung** ein, etwa ''Rückgabeablauf und Kontakt ergänzt''. |
+
+Schicke erst danach den Link an die Zielgruppe. Wenn du noch einen Fehler findest, bearbeite die Seite erneut und wiederhole den betroffenen Prüfschritt.
