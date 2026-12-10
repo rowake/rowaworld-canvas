@@ -3,6 +3,7 @@
 ## 1.0.4 – 10.12.2026
 
 - Die allgemeine DokuWiki-Konfiguration zeigt die Standardwerte für Grundschrift und Ersatzschrift korrekt an.
+- Sicherungen aus 1.0.2 und 1.0.3 sowie exportierte Designprofile aus 1.0.3 bleiben importierbar.
 
 ## 1.0.3 – 10.12.2026
 

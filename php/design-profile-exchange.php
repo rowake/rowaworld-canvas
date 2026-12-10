@@ -69,6 +69,7 @@ function canvasImportDesignProfiles(string $json): array
     $settings = $configuration->getSettings();
     $allowed = canvasDesignProfileKeys();
     $version = canvasBackupTemplateVersion();
+    $compatibleVersions = $version === '1.0.4' ? ['1.0.4', '1.0.3'] : [$version];
     $result = [];
     foreach ($profiles as $profile) {
         if (!is_array($profile) || !is_string($profile['name'] ?? null)
@@ -76,7 +77,7 @@ function canvasImportDesignProfiles(string $json): array
             || !is_array($profile['settings'] ?? null) || !$profile['settings']) {
             throw new InvalidArgumentException('Invalid profile fields');
         }
-        if (($profile['template_version'] ?? null) !== $version) {
+        if (!in_array($profile['template_version'] ?? null, $compatibleVersions, true)) {
             throw new UnexpectedValueException('Incompatible template version');
         }
         $details = canvasProfileDetails($profile['name'], $profile['description'], '');

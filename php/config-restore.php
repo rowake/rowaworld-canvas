@@ -33,8 +33,12 @@ function canvasRestoreRecord(string $json, ?array $allowed = null): array
 {
     $record = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
     $currentVersion = canvasBackupTemplateVersion();
-    // Both releases use format 1 and 1.0.3 still accepts the 1.0.2 settings.
-    $compatibleVersions = $currentVersion === '1.0.3' ? ['1.0.3', '1.0.2'] : [$currentVersion];
+    // Diese Versionen verwenden dasselbe Sicherungsformat und kompatible Einstellungen.
+    $compatibleVersions = match ($currentVersion) {
+        '1.0.4' => ['1.0.4', '1.0.3', '1.0.2'],
+        '1.0.3' => ['1.0.3', '1.0.2'],
+        default => [$currentVersion],
+    };
     if (!is_array($record) || ($record['format_version'] ?? null) !== 1
         || ($record['template'] ?? null) !== 'rowaworld_canvas'
         || !in_array($record['template_version'] ?? null, $compatibleVersions, true)) {
