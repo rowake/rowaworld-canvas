@@ -69,7 +69,11 @@ function canvasImportDesignProfiles(string $json): array
     $settings = $configuration->getSettings();
     $allowed = canvasDesignProfileKeys();
     $version = canvasBackupTemplateVersion();
-    $compatibleVersions = $version === '1.0.4' ? ['1.0.4', '1.0.3'] : [$version];
+    $compatibleVersions = match ($version) {
+        '1.0.5' => ['1.0.5', '1.0.4', '1.0.3'],
+        '1.0.4' => ['1.0.4', '1.0.3'],
+        default => [$version],
+    };
     $result = [];
     foreach ($profiles as $profile) {
         if (!is_array($profile) || !is_string($profile['name'] ?? null)

@@ -1,5 +1,9 @@
 # Änderungsübersicht
 
+## 1.0.5 – 11.12.2026
+
+- Das neue Paketdatum ermöglicht die Aktualisierung über den DokuWiki-Erweiterungsmanager.
+
 ## 1.0.4 – 10.12.2026
 
 - Die allgemeine DokuWiki-Konfiguration zeigt die Standardwerte für Grundschrift und Ersatzschrift korrekt an.

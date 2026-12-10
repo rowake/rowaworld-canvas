@@ -35,6 +35,7 @@ function canvasRestoreRecord(string $json, ?array $allowed = null): array
     $currentVersion = canvasBackupTemplateVersion();
     // Diese Versionen verwenden dasselbe Sicherungsformat und kompatible Einstellungen.
     $compatibleVersions = match ($currentVersion) {
+        '1.0.5' => ['1.0.5', '1.0.4', '1.0.3', '1.0.2'],
         '1.0.4' => ['1.0.4', '1.0.3', '1.0.2'],
         '1.0.3' => ['1.0.3', '1.0.2'],
         default => [$currentVersion],
