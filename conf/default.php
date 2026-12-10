@@ -4,14 +4,16 @@
  * Definiert die Standardwerte für Template-Einstellungen ohne lokalen Eintrag.
  */
 
+require_once __DIR__ . '/../php/typography.php';
+
+// DokuWiki liest diese Standardwerte als literale Zuweisungen.
 $conf['active_design_profile'] = '';
 $conf['backup_before_save'] = '0';
 $conf['backup_automatic_limit'] = '10';
 $conf['design_logo'] = '';
 $conf['page_areas'] = '';
 $conf['font_family'] = 'bootstrap';
-require_once __DIR__ . '/../php/typography.php';
-$conf['font_fallback'] = CANVAS_DEFAULT_FONT_FALLBACK;
+$conf['font_fallback'] = 'automatic';
 foreach (array_keys(canvasHeaderFontConstraints() + canvasHeadingConstraints()) as $key) {
     $conf[$key] = '';
 }

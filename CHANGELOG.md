@@ -1,5 +1,9 @@
 # Änderungsübersicht
 
+## 1.0.4 – 10.12.2026
+
+- Die allgemeine DokuWiki-Konfiguration zeigt die Standardwerte für Grundschrift und Ersatzschrift korrekt an.
+
 ## 1.0.3 – 10.12.2026
 
 - Die Tabs folgen dem Einrichtungsablauf. Die Geräteoptionen des bisherigen Tabs **Layout** stehen unter **Layoutbereiche**. Farben und Typografie folgen den sechs Layoutbereichen.
