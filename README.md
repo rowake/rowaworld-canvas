@@ -2,6 +2,18 @@
 
 `rowaworld_canvas` stellt das Wiki-Layout und die Gestaltungselemente bereit. Das getrennte Plugin `rowaworldcanvasadmin` ergänzt die Template-Konfiguration und die Canvas-Wiki-Syntax. Beide gehören zum Paketstand `1.0.3`.
 
+## Seitenlayout auf Desktop und Smartphone
+
+In RoWa Canvas Admin legst du fest, in welchen Bereichen Suche, Navigationsmenüs und Widgets erscheinen und auf welchen Geräten sie sichtbar sind. Im [DokuWiki-Forum](https://forum.dokuwiki.org/d/26343-rowa-canvas-a-configurable-page-layout-for-dokuwiki) kannst du Fragen stellen und Feedback zum Seitenlayout geben.
+
+**Desktop** · Das Inhaltsverzeichnis steht in der Seitenleiste neben dem Artikel.
+
+![Desktop-Ansicht der Wiki-Seite mit geöffneter Seitenleiste](docs/rowa-canvas-desktop.jpg)
+
+**Smartphone** · Der Artikel nutzt eine Spalte. Die Seitenleiste lässt sich per Schaltfläche öffnen.
+
+![Smartphone-Ansicht derselben Wiki-Seite mit eingeklappter Seitenleiste](docs/rowa-canvas-smartphone.jpg)
+
 ## Installation im Test-Wiki
 
 1. Das Template-Archiv so nach `lib/tpl/` entpacken, dass `lib/tpl/rowaworld_canvas/template.info.txt` vorhanden ist.
