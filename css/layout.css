@@ -530,6 +530,49 @@
         text-decoration: underline;
     }
 
+    #dokuwiki__content .plugin_wrap.wrap_safety {
+        background-color: #007a33;
+        color: #fff;
+    }
+
+    html[data-bs-theme="dark"] #dokuwiki__content .plugin_wrap.wrap_help {
+        background-color: #3c1757;
+        color: #f0dcff;
+    }
+
+    html[data-bs-theme="dark"] #dokuwiki__content .plugin_wrap.wrap_todo {
+        background-color: #17573e;
+        color: #e2f5eb;
+    }
+
+    html[data-bs-theme="dark"] #dokuwiki__content .plugin_wrap.wrap_download {
+        background-color: #345717;
+        color: #eaf5df;
+    }
+
+    html[data-bs-theme="dark"] #dokuwiki__content .wrap_hi {
+        background-color: var(--bs-warning-bg-subtle);
+        color: var(--bs-warning-text-emphasis);
+    }
+
+    html[data-bs-theme="dark"] #dokuwiki__content .wrap_lo {
+        color: #adb5bd;
+    }
+
+    html[data-bs-theme="dark"] #dokuwiki__content .wrap_em {
+        color: var(--bs-danger-text-emphasis);
+    }
+
+    #dokuwiki__content .wrap_button a:is(:link, :visited) {
+        background-color: var(--bs-primary-bg-subtle);
+        border-color: var(--bs-primary-text-emphasis);
+        color: var(--bs-primary-text-emphasis);
+    }
+
+    #dokuwiki__content .wrap_button a:is(:hover, :focus-visible) {
+        text-decoration: underline;
+    }
+
     [data-canvas-layout-color] {
         background-color: var(--canvas-layout-color-background, var(--bs-body-bg));
         color: var(--canvas-layout-color-text, var(--bs-body-color));

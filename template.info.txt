@@ -2,7 +2,7 @@ base     rowaworld_canvas
 author  Roland Wagner
 email   webmaster@rowake.net
 url     https://www.dokuwiki.org/template:rowaworldcanvas
-date     2026-12-13
+date     2026-12-14
 name     rowaworld_canvas
-version  1.1.0
+version  1.1.1
 desc     DokuWiki template RoWa Canvas

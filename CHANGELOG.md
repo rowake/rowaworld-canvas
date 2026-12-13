@@ -1,5 +1,9 @@
 # Änderungsübersicht
 
+## 1.1.1 – 14.12.2026
+
+- Verbessert die Textkontraste der WRAP-Varianten `help`, `todo`, `download`, `hi`, `lo`, `em`, `safety` und `button` in den betroffenen Farbmodi.
+
 ## 1.1.0 – 13.12.2026
 
 - Die Widget-Bibliothek öffnet zum Anlegen und Bearbeiten von Widgets einen Dialog. Vorlagen stehen in einer sortierbaren Tabelle mit Filter. „HTML und CSS“ ist als Vorlage mit einem kurzen Beispiel enthalten.

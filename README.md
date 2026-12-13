@@ -1,6 +1,6 @@
 # RoWaWorld Canvas für DokuWiki
 
-`rowaworld_canvas` stellt das Wiki-Layout und die Gestaltungselemente bereit. Das getrennte Plugin `rowaworldcanvasadmin` ergänzt die Template-Konfiguration und die Canvas-Wiki-Syntax. Beide gehören zum Paketstand `1.1.0`.
+`rowaworld_canvas` stellt das Wiki-Layout und die Gestaltungselemente bereit. Das getrennte Plugin `rowaworldcanvasadmin` ergänzt die Template-Konfiguration und die Canvas-Wiki-Syntax. Beide gehören zum Paketstand `1.1.1`.
 
 ## Seitenlayout auf Desktop und Smartphone
 
