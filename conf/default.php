@@ -199,6 +199,7 @@ foreach (['mobile', 'tablet', 'desktop'] as $device) {
     $conf['layout_variant_' . $device] = 'standard';
 }
 $conf['layout_breakpoint_desktop'] = 992;
+$conf['color_palette_library'] = '[]';
 $conf['color_mode_default'] = 'auto';
 $conf['color_mode_enabled_light'] = 1;
 $conf['color_mode_enabled_dark'] = 1;

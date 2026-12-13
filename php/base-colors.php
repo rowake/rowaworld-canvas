@@ -60,6 +60,58 @@ function canvasBaseColorCss(): string
     return implode("\n", $rules);
 }
 
+/** Liefert die drei mitgelieferten Paletten je Farbmodus. */
+function canvasBuiltInPalettes(string $mode): array
+{
+    $fields = array_keys(CANVAS_BASE_COLORS[$mode]);
+    $schemes = $mode === 'light' ? [
+        'nature' => ['#256343', '#525f47', '#22342a', '#f4faf5', '#a8bcad'],
+        'contrast' => ['#003c9e', '#444444', '#111111', '#ffffff', '#555555'],
+    ] : [
+        'nature' => ['#8cdaa8', '#b5c5a1', '#e3efe7', '#18251e', '#60796a'],
+        'contrast' => ['#ffe564', '#dedede', '#ffffff', '#111111', '#a0a0a0'],
+    ];
+    return [
+        'canvas' => array_replace(CANVAS_BASE_COLORS[$mode], $mode === 'dark'
+            ? ['primary' => '#6ea8fe', 'secondary' => '#adb5bd'] : []),
+        ...array_map(static fn (array $colors): array => array_combine($fields, $colors), $schemes),
+    ];
+}
+
+/** Prüft alle fünf Farbfelder und liefert normalisierte Hexwerte. */
+function canvasPaletteLibraryColors(string $mode, array $input): array
+{
+    if (!isset(CANVAS_BASE_COLORS[$mode])) throw new InvalidArgumentException('Unknown palette mode');
+    $colors = [];
+    foreach (CANVAS_BASE_COLORS[$mode] as $field => $default) {
+        $color = canvasNormalizeBaseColor($input[$field] ?? null);
+        if (!$color) throw new InvalidArgumentException('Invalid palette color');
+        $colors[$field] = $color;
+    }
+    return $colors;
+}
+
+/** Liest eigene Paletten aus der Template-Konfiguration oder einer Sicherung. */
+function canvasReadColorPalettes(string $json): array
+{
+    $entries = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+    if (!is_array($entries) || !array_is_list($entries)) throw new InvalidArgumentException('Invalid palette library');
+    $palettes = [];
+    foreach ($entries as $entry) {
+        $id = $entry['id'] ?? null;
+        $mode = $entry['mode'] ?? null;
+        $name = $entry['name'] ?? null;
+        if (!is_string($id) || !preg_match('/^[a-f0-9]{32}$/D', $id) || isset($palettes[$id])
+            || !is_string($mode) || !is_string($name) || trim($name) === '' || utf8_strlen($name) > 80
+            || !is_array($entry['colors'] ?? null)) {
+            throw new InvalidArgumentException('Invalid palette entry');
+        }
+        $palettes[$id] = ['id' => $id, 'mode' => $mode, 'name' => trim($name),
+            'colors' => canvasPaletteLibraryColors($mode, $entry['colors'])];
+    }
+    return $palettes;
+}
+
 function canvasLayoutColorDefaults(string $mode, string $area = ''): array
 {
     $colors = [];

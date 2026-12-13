@@ -194,6 +194,67 @@ function setupCanvasPalette(form) {
     });
 }
 
+for (const library of document.querySelectorAll('[data-palette-library]')) {
+    const body = library.querySelector('tbody');
+    const filter = library.querySelector('[data-library-filter]');
+    const locale = document.documentElement.lang || undefined;
+    const collator = new Intl.Collator(locale, { numeric: true, sensitivity: 'base' });
+    filter.addEventListener('input', () => {
+        const query = filter.value.trim().toLocaleLowerCase(locale);
+        for (const row of body.rows) {
+            row.hidden = ![...row.cells].slice(0, 3).some(cell =>
+                cell.textContent.toLocaleLowerCase(locale).includes(query));
+        }
+        library.querySelector('[data-library-empty]').hidden = [...body.rows].some(row => !row.hidden);
+    });
+    const sorters = library.querySelectorAll('[data-library-sort]');
+    for (const button of sorters) {
+        button.addEventListener('click', () => {
+            const header = button.closest('th');
+            const descending = header.getAttribute('aria-sort') === 'ascending';
+            for (const sorter of sorters) {
+                sorter.closest('th').removeAttribute('aria-sort');
+                sorter.querySelector('span').textContent = '↕';
+            }
+            header.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+            button.querySelector('span').textContent = descending ? '↓' : '↑';
+            const index = Number(button.dataset.librarySort);
+            const rows = [...body.rows];
+            rows.sort((a, b) => (descending ? -1 : 1)
+                * collator.compare(a.cells[index].textContent.trim(), b.cells[index].textContent.trim()));
+            body.append(...rows);
+        });
+    }
+
+    const create = library.querySelector('#canvas-library-new');
+    const mode = create?.querySelector('[data-library-new-mode]');
+    const current = JSON.parse(library.dataset.currentColors);
+    const setColors = (colors) => {
+        for (const picker of create.querySelectorAll('[data-library-field]')) {
+            picker.value = colors[picker.dataset.libraryField];
+        }
+    };
+    mode?.addEventListener('change', () => setColors(current[mode.value]));
+    for (const button of library.querySelectorAll('[data-library-open]')) {
+        button.addEventListener('click', () => {
+            const dialog = document.getElementById(button.dataset.libraryOpen);
+            if (dialog === create) {
+                create.querySelector('form').reset();
+                setColors(current[mode.value]);
+            }
+            dialog.showModal();
+        });
+    }
+    for (const button of library.querySelectorAll('[data-library-copy]')) {
+        button.addEventListener('click', () => {
+            mode.value = button.dataset.libraryCopy;
+            create.querySelector('[data-library-name]').value = '';
+            setColors(JSON.parse(button.dataset.libraryColors));
+            create.showModal();
+        });
+    }
+}
+
 for (const form of document.querySelectorAll('[data-canvas-palette]')) {
     setupCanvasPalette(form);
     form.addEventListener('invalid', (event) => {

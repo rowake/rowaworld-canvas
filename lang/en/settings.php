@@ -5,6 +5,7 @@
  */
 
 $lang['widgets'] = 'Central widget instances';
+$lang['color_palette_library'] = 'Custom color palettes (JSON)';
 $lang['widget_templates'] = 'Custom widget templates';
 $lang['navigation_menus'] = 'Centrally managed navigation menus';
 $lang['footer_navigation_limit'] = 'Maximum number of navigation groups (0 = unlimited)';

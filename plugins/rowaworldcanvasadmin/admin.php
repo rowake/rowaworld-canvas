@@ -14,6 +14,8 @@ use dokuwiki\plugin\config\core\Loader;
 class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 {
     private ?array $profileImportReview = null;
+    private ?array $widgetFormRetry = null;
+    private ?string $widgetFormError = null;
     private ?array $backupPackageReview = null;
 
     private const TABS = [
@@ -242,6 +244,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     {
         global $ID, $INPUT;
 
+        $this->migratePageInfoWidgets();
         $tab = $INPUT->str('canvas_tab');
         if ($tab === 'profiles') {
             $this->handleDesignProfiles();
@@ -484,6 +487,17 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             }
             if ($tab === 'colors' || ($tab === 'elements' && $INPUT->post->bool('canvas_save_colors'))) {
                 $this->loadPaletteFunctions();
+                if ($tab === 'colors' && $INPUT->post->has('canvas_palette_library_action')) {
+                    $message = $this->saveColorPaletteLibrary($configuration,
+                        $INPUT->post->str('canvas_palette_library_action'), $INPUT->post->arr('canvas_library'));
+                    $saved = in_array($message, ['palette_library_saved', 'palette_library_applied'], true);
+                    msg($this->getLang($message), $saved ? 1 : -1);
+                    if ($saved) {
+                        send_redirect(wl($ID, ['do' => 'admin', 'page' => $this->getPluginName(), 'canvas_tab' => 'colors',
+                            'canvas_section' => 'library'], true, '&') . '#canvas-colors-library');
+                    }
+                    return;
+                }
                 $palette = $INPUT->post->str('canvas_palette_scope');
                 if ($tab === 'elements') {
                     $message = in_array($palette, self::MESSAGE_PALETTES, true)
@@ -589,6 +603,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 msg($this->getLang($message), $saved ? 1 : -1);
                 if ($saved) {
                     send_redirect(wl($ID, ['do' => 'admin', 'page' => $this->getPluginName(), 'canvas_tab' => 'elements', 'canvas_section' => 'widgets'], true, '&'));
+                } elseif ($INPUT->post->bool('canvas_widget_editor')) {
+                    $this->widgetFormRetry = $INPUT->post->arr('canvas_widget');
+                    $this->widgetFormError = $message;
                 }
                 return;
             }
@@ -743,6 +760,25 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 'typography' => 'typography_save_error',
                 default => 'sidebar_save_error',
             }), -1);
+        }
+    }
+
+    /** Speichert die bisher wirksamen Optionen beim ersten Aufruf der Canvas-Administration. */
+    private function migratePageInfoWidgets(): void
+    {
+        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        try {
+            $widgets = canvasReadWidgets();
+            $migrated = canvasMigrateWidgetPageInfo($widgets, canvasPageInfoOptionsFromConfig());
+            if ($migrated === $widgets) return;
+            $configuration = new Configuration();
+            $setting = $configuration->getSettings()[self::WIDGETS];
+            if ($configuration->isLocked() || $setting->isProtected()) return;
+            if ($setting->update(json_encode($migrated, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) && !$setting->hasError()) {
+                $this->saveTemplateConfiguration($configuration);
+            }
+        } catch (\Exception) {
+            msg($this->getLang('widgets_error'), -1);
         }
     }
 
@@ -1540,7 +1576,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 $modeLabel = $this->getLang('colors_mode_' . $mode);
                 $resetLabel = $this->getLang($isBase || $isSignal ? 'palette_reset' : ($inheritsNavigation ? 'palette_inherit_area' : 'palette_inherit'));
                 ?>
-                <fieldset class="d-grid gap-2" data-palette-mode>
+                <fieldset class="d-grid gap-2" data-palette-mode="<?= $mode ?>">
                     <legend class="h5"><?= hsc($modeLabel) ?></legend>
                     <?php foreach ($defaults as $name => $default): ?>
                         <?php
@@ -1696,6 +1732,269 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             <?php else: ?>
                 <p><?= hsc($this->getLang('colors_locked')) ?></p>
             <?php endif ?>
+        </form>
+        <?php
+    }
+
+    /** Speichert ausschließlich eigene Paletten. Die aktiven Grundfarben werden separat gespeichert. */
+    private function saveColorPaletteLibrary(Configuration $configuration, string $action, array $input): string
+    {
+        if ($action === 'apply') return $this->applyColorPalette($configuration, $input);
+
+        $setting = $configuration->getSettings()['tpl____rowaworld_canvas____color_palette_library'];
+        if ($configuration->isLocked() || $setting->isProtected()) return 'colors_locked';
+
+        $raw = (string) tpl_getConf('color_palette_library');
+        $revision = $input['revision'] ?? null;
+        if (!is_string($revision) || !hash_equals(hash('sha256', $raw), $revision)) return 'palette_library_stale';
+        try {
+            $palettes = canvasReadColorPalettes($raw);
+            $id = $input['id'] ?? '';
+            $mode = $input['mode'] ?? null;
+            if (!is_string($id) || !is_string($mode) || !isset(CANVAS_BASE_COLORS[$mode])
+                || ($id !== '' && ($palettes[$id]['mode'] ?? null) !== $mode)) {
+                return 'palette_library_invalid';
+            }
+            if ($action === 'delete' && $id !== '') {
+                unset($palettes[$id]);
+            } elseif ($action === 'save' && is_string($input['name'] ?? null) && is_array($input['colors'] ?? null)) {
+                $name = trim($input['name']);
+                if ($name === '' || utf8_strlen($name) > 80) return 'palette_library_invalid';
+                if ($id === '') $id = bin2hex(random_bytes(16));
+                $colors = canvasPaletteLibraryColors($mode, $input['colors']);
+                $palettes[$id] = compact('id', 'mode', 'name', 'colors');
+            } else {
+                return 'palette_library_invalid';
+            }
+            $json = json_encode(array_values($palettes), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        } catch (\InvalidArgumentException | \JsonException $exception) {
+            return 'palette_library_invalid';
+        }
+        if ($setting->update($json)) $this->saveTemplateConfiguration($configuration);
+        return $setting->hasError() ? 'palette_library_invalid' : 'palette_library_saved';
+    }
+
+    /** Übernimmt die gespeicherten Werte eines Modus über den vorhandenen Grundfarben-Dialog. */
+    private function applyColorPalette(Configuration $configuration, array $input): string
+    {
+        $mode = $input['mode'] ?? null;
+        $id = $input['id'] ?? null;
+        if (!is_string($mode) || !isset(CANVAS_BASE_COLORS[$mode]) || !is_string($id)) {
+            return 'palette_library_invalid';
+        }
+        $colors = canvasBuiltInPalettes($mode)[$id] ?? null;
+        if ($colors === null) {
+            $raw = (string) tpl_getConf('color_palette_library');
+            $revision = $input['revision'] ?? null;
+            if (!is_string($revision) || !hash_equals(hash('sha256', $raw), $revision)) return 'palette_library_stale';
+            try {
+                $entry = canvasReadColorPalettes($raw)[$id] ?? null;
+            } catch (\InvalidArgumentException | \JsonException $exception) {
+                return 'palette_library_invalid';
+            }
+            if (($entry['mode'] ?? null) !== $mode) return 'palette_library_invalid';
+            $colors = $entry['colors'];
+        }
+        $fields = [];
+        foreach ($colors as $field => $color) $fields["{$mode}_{$field}"] = $color;
+        $message = $this->savePalette($configuration, 'base', $fields);
+        return $message === 'palette_saved' ? 'palette_library_applied' : $message;
+    }
+
+    /** Zeigt die Paletten zusammen in einer sortierbaren Tabelle. */
+    private function showColorPaletteLibrary(string $url): void
+    {
+        $configuration = new Configuration();
+        $settings = $configuration->getSettings();
+        $locked = $configuration->isLocked()
+            || $settings['tpl____rowaworld_canvas____color_palette_library']->isProtected();
+        $raw = (string) tpl_getConf('color_palette_library');
+        try {
+            $custom = canvasReadColorPalettes($raw);
+        } catch (\InvalidArgumentException | \JsonException $exception) {
+            echo '<p role="alert">' . hsc($this->getLang('palette_library_invalid')) . '</p>';
+            $custom = [];
+            $locked = true;
+        }
+
+        $revision = hash('sha256', $raw);
+        $entries = [];
+        $canApply = [];
+        $current = [];
+        foreach (CANVAS_BASE_COLORS as $mode => $defaults) {
+            $canApply[$mode] = false;
+            foreach ($defaults as $field => $default) {
+                $key = "color_base_{$mode}_{$field}";
+                $current[$mode][$field] = canvasNormalizeBaseColor(tpl_getConf($key)) ?: $default;
+                if (!$configuration->isLocked() && !$settings['tpl____rowaworld_canvas____' . $key]->isProtected()) {
+                    $canApply[$mode] = true;
+                }
+            }
+            foreach (canvasBuiltInPalettes($mode) as $id => $colors) {
+                $entries[] = ['id' => $id, 'mode' => $mode, 'name' => $this->getLang('palette_library_' . $id),
+                    'colors' => $colors, 'builtin' => true];
+            }
+        }
+        foreach ($custom as $entry) $entries[] = $entry + ['builtin' => false];
+        ?>
+        <div data-palette-library data-current-colors="<?= hsc(json_encode($current)) ?>">
+            <p><?= hsc($this->getLang('palette_library_help')) ?></p>
+            <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
+                <label>
+                    <?= hsc($this->getLang('palette_library_filter')) ?>
+                    <input type="search" class="form-control" data-library-filter>
+                </label>
+                <?php if (!$locked): ?>
+                    <button type="button" class="btn btn-primary" data-library-open="canvas-library-new">
+                        <?= hsc($this->getLang('palette_library_create')) ?>
+                    </button>
+                <?php endif ?>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr>
+                        <?php foreach (['name', 'mode', 'origin'] as $index => $column): ?>
+                            <th scope="col"><button type="button" class="canvas-table-sort-button" data-library-sort="<?= $index ?>">
+                                <?= hsc($this->getLang('palette_library_' . $column)) ?> <span aria-hidden="true">↕</span>
+                            </button></th>
+                        <?php endforeach ?>
+                        <th scope="col"><?= hsc($this->getLang('palette_library_actions')) ?></th>
+                    </tr></thead>
+                    <tbody>
+                    <?php foreach ($entries as $index => $entry): ?>
+                        <tr>
+                            <th scope="row"><?= hsc($entry['name']) ?></th>
+                            <td><?= hsc($this->getLang('colors_mode_' . $entry['mode'])) ?></td>
+                            <td><span class="<?= $entry['builtin'] ? 'badge text-bg-secondary' : '' ?>">
+                                <?= hsc($this->getLang($entry['builtin'] ? 'palette_library_builtin' : 'palette_library_own')) ?>
+                            </span></td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-library-open="canvas-library-entry-<?= $index ?>">
+                                        <?= hsc($this->getLang('palette_library_details')) ?>
+                                    </button>
+                                    <?php if ($canApply[$entry['mode']]): ?>
+                                        <form method="post" action="<?= hsc($url) ?>">
+                                            <?php $this->showColorPaletteFormFields($entry, $revision) ?>
+                                            <button class="btn btn-sm btn-outline-primary" name="canvas_palette_library_action" value="apply">
+                                                <?= hsc($this->getLang('palette_library_apply')) ?>
+                                            </button>
+                                        </form>
+                                    <?php endif ?>
+                                    <?php if (!$locked): ?>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                data-library-copy="<?= hsc($entry['mode']) ?>"
+                                                data-library-colors="<?= hsc(json_encode($entry['colors'])) ?>">
+                                            <?= hsc($this->getLang('palette_library_copy')) ?>
+                                        </button>
+                                    <?php endif ?>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                    </tbody>
+                </table>
+            </div>
+            <p data-library-empty role="status" hidden><?= hsc($this->getLang('palette_library_empty')) ?></p>
+            <?php foreach ($entries as $index => $entry): ?>
+                <?php $dialog = 'canvas-library-entry-' . $index; ?>
+                <dialog class="canvas-palette-dialog rounded border p-3" id="<?= $dialog ?>" aria-labelledby="<?= $dialog ?>-title">
+                    <h3 class="h5" id="<?= $dialog ?>-title"><?= hsc($entry['name']) ?></h3>
+                    <p><?= hsc($this->getLang('colors_mode_' . $entry['mode'])) ?></p>
+                    <?php $this->showColorPaletteSample($entry['colors']) ?>
+                    <?php if (!$locked && !$entry['builtin']): ?>
+                        <?php $this->showColorPaletteEditor($url, $revision, $entry) ?>
+                    <?php endif ?>
+                    <?php $this->showColorPaletteCloseButton() ?>
+                </dialog>
+            <?php endforeach ?>
+            <?php if (!$locked): ?>
+                <dialog class="canvas-palette-dialog rounded border p-3" id="canvas-library-new" aria-labelledby="canvas-library-new-title">
+                    <h3 class="h5" id="canvas-library-new-title"><?= hsc($this->getLang('palette_library_create')) ?></h3>
+                    <?php $this->showColorPaletteEditor($url, $revision, ['id' => '', 'mode' => 'light', 'name' => '', 'colors' => $current['light']]) ?>
+                    <?php $this->showColorPaletteCloseButton() ?>
+                </dialog>
+            <?php endif ?>
+        </div>
+        <?php
+    }
+
+    private function showColorPaletteCloseButton(): void
+    {
+        ?>
+        <form method="dialog" class="mt-2">
+            <button class="btn btn-sm btn-outline-secondary"><?= hsc($this->getLang('palette_library_close')) ?></button>
+        </form>
+        <?php
+    }
+
+    private function showColorPaletteFormFields(array $entry, string $revision): void
+    {
+        formSecurityToken();
+        ?>
+        <input type="hidden" name="canvas_save_colors" value="1">
+        <input type="hidden" name="canvas_library[id]" value="<?= hsc($entry['id']) ?>">
+        <input type="hidden" name="canvas_library[revision]" value="<?= $revision ?>">
+        <?php if ($entry['id'] !== ''): ?>
+            <input type="hidden" name="canvas_library[mode]" value="<?= hsc($entry['mode']) ?>">
+        <?php endif ?>
+        <?php
+    }
+
+    private function showColorPaletteSample(array $colors): void
+    {
+        ?>
+        <div class="rounded border p-2 my-2" style="color:<?= $colors['text'] ?>;background-color:<?= $colors['background'] ?>;--bs-border-color:<?= $colors['border'] ?>">
+            <div class="d-flex flex-wrap gap-2 mb-1">
+                <?php foreach ($colors as $field => $color): ?>
+                    <span class="border rounded px-1 font-monospace" style="background-color:<?= $color ?>;color:<?= canvasBaseButtonUsesDarkInk(array_map('hexdec', str_split(substr($color, 1), 2))) ? '#000' : '#fff' ?>"
+                          title="<?= hsc($this->getLang('palette_' . $field)) ?>"><?= $color ?></span>
+                <?php endforeach ?>
+            </div>
+            <?= hsc($this->getLang('palette_library_sample')) ?>
+            <span class="text-decoration-underline" style="color:<?= $colors['primary'] ?>"><?= hsc($this->getLang('palette_library_link')) ?></span>
+        </div>
+        <?php
+    }
+
+    private function showColorPaletteEditor(string $url, string $revision, array $entry): void
+    {
+        ?>
+        <form method="post" action="<?= hsc($url) ?>" class="d-grid gap-2 mt-2">
+            <?php $this->showColorPaletteFormFields($entry, $revision) ?>
+            <?php if ($entry['id'] === ''): ?>
+                <label>
+                    <?= hsc($this->getLang('palette_library_mode')) ?>
+                    <select class="form-select" name="canvas_library[mode]" data-library-new-mode>
+                        <option value="light"><?= hsc($this->getLang('colors_mode_light')) ?></option>
+                        <option value="dark"><?= hsc($this->getLang('colors_mode_dark')) ?></option>
+                    </select>
+                </label>
+            <?php endif ?>
+            <label>
+                <?= hsc($this->getLang('palette_library_name')) ?>
+                <input type="text" name="canvas_library[name]" class="form-control" maxlength="80"
+                       required value="<?= hsc($entry['name']) ?>" data-library-name>
+            </label>
+            <div class="d-flex flex-wrap gap-2">
+                <?php foreach ($entry['colors'] as $field => $color): ?>
+                    <label class="d-grid gap-1">
+                        <?= hsc($this->getLang('palette_' . $field)) ?>
+                        <input type="color" class="form-control form-control-color" name="canvas_library[colors][<?= $field ?>]"
+                               value="<?= $color ?>" data-library-field="<?= $field ?>">
+                    </label>
+                <?php endforeach ?>
+            </div>
+            <div>
+                <button class="btn btn-sm btn-primary" name="canvas_palette_library_action" value="save">
+                    <?= hsc($this->getLang('palette_library_save')) ?>
+                </button>
+                <?php if ($entry['id'] !== ''): ?>
+                    <button class="btn btn-sm btn-outline-danger" name="canvas_palette_library_action" value="delete" formnovalidate>
+                        <?= hsc($this->getLang('palette_library_delete')) ?>
+                    </button>
+                <?php endif ?>
+            </div>
         </form>
         <?php
     }
@@ -1884,12 +2183,14 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 $text = $current['text'];
                 $css = $current['css'] ?? '';
                 $imageMetadata = $current;
+                $pageInfo = $current['page_info'] ?? canvasWidgetPageInfoDefaults();
             } else {
                 $input = $INPUT->post->arr('canvas_widget');
                 $name = trim(is_string($input['name'] ?? null) ? $input['name'] : '');
                 $text = trim(is_string($input['text'] ?? null) ? $input['text'] : '');
                 $css = $input['css'] ?? '';
                 $imageMetadata = $input;
+                $pageInfo = canvasWidgetPageInfoInput($input['page_info'] ?? null);
             }
         } else {
             if ($copy) return 'widgets_template_invalid';
@@ -1904,6 +2205,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             $text = $widget['text'];
             $css = $widget['css'] ?? '';
             $imageMetadata = $widget;
+            $pageInfo = $widget['page_info'] ?? canvasPageInfoOptionsFromConfig();
         }
         if ($type === 'page_info') $text = '';
         if ($name === '' || utf8_strlen($name) > 120 || ($type !== 'page_info' && $text === '') || utf8_strlen($text) > 4000) {
@@ -1911,7 +2213,10 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         }
         if ($type === 'links' && canvasWidgetLinks($text) === null) return 'widgets_links_invalid';
         $entry = compact('id', 'type', 'name', 'text');
-        if ($type === 'html') {
+        if ($type === 'page_info') {
+            if ($pageInfo === null) return 'widgets_template_invalid';
+            $entry['page_info'] = $pageInfo;
+        } elseif ($type === 'html') {
             if (!is_string($css) || canvasHtmlWidgetMarkup($text, $css) === null) return 'widgets_html_invalid';
             $entry['css'] = trim($css);
         } elseif ($type === 'image') {
@@ -1945,7 +2250,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $setting = $configuration->getSettings()[self::WIDGETS];
         if ($configuration->isLocked() || $setting->isProtected()) return 'widgets_locked';
 
-        $widgets = canvasReadWidgets();
+        $widgets = canvasMigrateWidgetPageInfo(canvasReadWidgets(), canvasPageInfoOptionsFromConfig());
         $changes = array_values(array_intersect(['sidebar', 'header', 'content', 'footer', 'inactive', 'archived'], array_keys($input)));
         if (array_key_exists('placement', $input)) {
             $area = $input['placement'];
@@ -2067,7 +2372,11 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             elseif ($text === '') return 'widgets_invalid';
             if ($type === 'links' && canvasWidgetLinks($text) === null) return 'widgets_links_invalid';
             $content = compact('name', 'text');
-            if ($type === 'html') {
+            if ($type === 'page_info') {
+                $pageInfo = canvasWidgetPageInfoInput($input['page_info'] ?? null);
+                if ($pageInfo === null) return 'widgets_invalid';
+                $content['page_info'] = $pageInfo;
+            } elseif ($type === 'html') {
                 $css = $input['css'] ?? '';
                 if (!is_string($css) || canvasHtmlWidgetMarkup($text, $css) === null) return 'widgets_html_invalid';
                 $content['css'] = trim($css);
@@ -3294,6 +3603,13 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 'name' => $this->getLang('widgets_type_page_info'),
                 'text' => '',
             ],
+            'standard-html' => [
+                'type' => 'html',
+                'name' => $this->getLang('widgets_type_html'),
+                'text' => '<h4>' . hsc($this->getLang('widgets_template_html_heading')) . '</h4>' . "\n"
+                    . '<p>' . hsc($this->getLang('widgets_template_standard_text')) . '</p>',
+                'css' => 'padding: 12px;',
+            ],
         ];
         ?>
         <section aria-label="<?= hsc($this->getLang('widgets_title')) ?>">
@@ -3398,10 +3714,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                     <span><?= hsc($this->getLang('widgets_manage')) ?></span>
                                 </summary>
                                 <?php if ($editable && !$archived): ?>
-                                <details class="mb-2">
-                                    <summary aria-label="<?= hsc($this->namedAction('widgets_edit', $widget['name'])) ?>"><?= hsc($this->getLang('widgets_edit')) ?></summary>
-                                    <?php $this->showWidgetForm($url, $widget) ?>
-                                </details>
+                                <a class="btn btn-outline-secondary mb-2"
+                                   href="<?= hsc($url . '&canvas_widget_edit=' . rawurlencode($widget['id']) . '#canvas-widget-editor') ?>"
+                                   aria-label="<?= hsc($this->namedAction('widgets_edit', $widget['name'])) ?>"><?= hsc($this->getLang('widgets_edit')) ?></a>
                                 <?php endif ?>
                                 <p data-widget-search-text><?= nl2br(hsc($widget['text'])) ?></p>
                                 <?php if (isset($widget['publish_comment'])): ?>
@@ -3540,66 +3855,75 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 <p><?= hsc($this->getLang('widgets_empty')) ?></p>
             <?php endif ?>
             <?php if ($editable || $templates || $templatesEditable): ?>
-            <details class="border rounded p-2 mb-2">
-                <summary><?= hsc($this->getLang('widgets_templates')) ?></summary>
-            <?php if ($editable): ?>
-                <section class="mt-3" aria-labelledby="canvas-widget-standard-templates">
-                    <h4 id="canvas-widget-standard-templates" class="h6"><?= hsc($this->getLang('widgets_template_standard_title')) ?></h4>
-                    <ul>
-                        <?php foreach ($standardTemplates as $id => $template): ?>
-                            <li>
-                                <a href="<?= hsc($url . '&canvas_widget_template=' . $id . '#canvas-widget-create') ?>"><?= hsc($template['name']) ?></a>
-                            </li>
-                        <?php endforeach ?>
-                    </ul>
-                </section>
-            <?php endif ?>
-            <?php if ($templates || $templatesEditable): ?>
-                <section class="mt-3" aria-labelledby="canvas-widget-templates">
-                    <h4 id="canvas-widget-templates" class="h6"><?= hsc($this->getLang('widgets_template_title')) ?></h4>
-                    <?php if ($templates): ?>
-                    <ul>
-                        <?php foreach ($templates as $template): ?>
-                            <li>
-                                <?php if ($editable): ?>
-                                    <a href="<?= hsc($url . '&canvas_widget_template=' . $template['id'] . '#canvas-widget-create') ?>"><?= hsc($template['name']) ?></a>
-                                <?php else: ?>
-                                    <?= hsc($template['name']) ?>
-                                <?php endif ?>
-                                · <?= hsc($this->getLang('widgets_type_' . $template['type'])) ?>
-                                <?php if ($templatesEditable): ?>
-                                    <details class="mt-1 mb-2">
-                                        <summary><?= hsc($this->getLang('widgets_template_edit')) ?></summary>
-                                        <?php $this->showWidgetForm($url, template: $template) ?>
-                                    </details>
-                                    <details class="mb-2">
-                                        <summary><?= hsc($this->getLang('widgets_template_copy')) ?></summary>
-                                        <form method="post" action="<?= hsc($url) ?>" class="mt-2">
-                                            <?php formSecurityToken() ?>
-                                            <input type="hidden" name="canvas_widget_template_id" value="<?= hsc($template['id']) ?>">
-                                            <input type="hidden" name="canvas_widget_template_revision" value="<?= hash('sha256', serialize($template)) ?>">
-                                            <input type="hidden" name="canvas_widget_template_copy" value="1">
-                                            <label class="form-label">
-                                                <?= hsc($this->getLang('widgets_template_copy_name')) ?>
-                                                <input class="form-control" name="canvas_widget_template_name" maxlength="120" required>
-                                            </label>
-                                            <button class="btn btn-outline-secondary" name="canvas_save_general" value="1">
-                                                <?= hsc($this->getLang('widgets_template_copy')) ?>
-                                            </button>
-                                        </form>
-                                    </details>
-                                <?php endif ?>
-                                <form method="post" action="<?= hsc($url) ?>" class="mb-2">
-                                    <?php formSecurityToken() ?>
-                                    <input type="hidden" name="canvas_widget_template_export" value="<?= hsc($template['id']) ?>">
-                                    <button class="btn btn-sm btn-outline-secondary" name="canvas_save_general" value="1">
-                                        <?= hsc($this->getLang('widgets_template_export')) ?>
-                                    </button>
-                                </form>
-                            </li>
-                        <?php endforeach ?>
-                    </ul>
-                    <?php endif ?>
+                <details class="border rounded p-2 mb-2" data-widget-templates>
+                    <summary><?= hsc($this->getLang('widgets_templates')) ?></summary>
+                    <?php $allTemplates = $templates + $standardTemplates; ?>
+                    <?php uasort($allTemplates, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name'])); ?>
+                    <label class="form-label mt-3">
+                        <?= hsc($this->getLang('widgets_templates_filter')) ?>
+                        <input type="search" class="form-control" data-widget-template-filter>
+                    </label>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead><tr>
+                                <?php foreach (['widgets_template_name', 'widgets_type', 'palette_library_origin'] as $column => $label): ?>
+                                    <th scope="col"<?= $column === 0 ? ' aria-sort="ascending"' : '' ?>>
+                                        <button type="button" class="btn btn-link p-0 text-start" data-widget-template-sort="<?= $column ?>">
+                                            <?= hsc($this->getLang($label)) ?> <span aria-hidden="true"><?= $column === 0 ? '↑' : '↕' ?></span>
+                                        </button>
+                                    </th>
+                                <?php endforeach ?>
+                                <th scope="col"><?= hsc($this->getLang('palette_library_actions')) ?></th>
+                            </tr></thead>
+                            <tbody>
+                                <?php foreach ($allTemplates as $id => $template): ?>
+                                    <tr>
+                                        <td><?= hsc($template['name']) ?></td>
+                                        <td><?= hsc($this->getLang('widgets_type_' . $template['type'])) ?></td>
+                                        <td><?= hsc($this->getLang(isset($standardTemplates[$id]) ? 'widgets_template_builtin' : 'widgets_template_own')) ?></td>
+                                        <td>
+                                            <?php if ($editable): ?>
+                                                <a class="btn btn-sm btn-outline-primary mb-2"
+                                                   href="<?= hsc($url . '&canvas_widget_template=' . rawurlencode($id) . '#canvas-widget-editor') ?>"><?= hsc($this->getLang('widgets_template_use')) ?></a>
+                                            <?php endif ?>
+                                            <?php if (isset($templates[$id])): ?>
+                                                <?php if ($templatesEditable): ?>
+                                                    <details class="mt-1 mb-2">
+                                                        <summary><?= hsc($this->getLang('widgets_template_edit')) ?></summary>
+                                                        <?php $this->showWidgetForm($url, template: $template) ?>
+                                                    </details>
+                                                    <details class="mb-2">
+                                                        <summary><?= hsc($this->getLang('widgets_template_copy')) ?></summary>
+                                                        <form method="post" action="<?= hsc($url) ?>" class="mt-2">
+                                                            <?php formSecurityToken() ?>
+                                                            <input type="hidden" name="canvas_widget_template_id" value="<?= hsc($template['id']) ?>">
+                                                            <input type="hidden" name="canvas_widget_template_revision" value="<?= hash('sha256', serialize($template)) ?>">
+                                                            <input type="hidden" name="canvas_widget_template_copy" value="1">
+                                                            <label class="form-label">
+                                                                <?= hsc($this->getLang('widgets_template_copy_name')) ?>
+                                                                <input class="form-control" name="canvas_widget_template_name" maxlength="120" required>
+                                                            </label>
+                                                            <button class="btn btn-outline-secondary" name="canvas_save_general" value="1">
+                                                                <?= hsc($this->getLang('widgets_template_copy')) ?>
+                                                            </button>
+                                                        </form>
+                                                    </details>
+                                                <?php endif ?>
+                                                <form method="post" action="<?= hsc($url) ?>" class="mb-2">
+                                                    <?php formSecurityToken() ?>
+                                                    <input type="hidden" name="canvas_widget_template_export" value="<?= hsc($template['id']) ?>">
+                                                    <button class="btn btn-sm btn-outline-secondary" name="canvas_save_general" value="1">
+                                                        <?= hsc($this->getLang('widgets_template_export')) ?>
+                                                    </button>
+                                                </form>
+                                            <?php endif ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach ?>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p role="status"<?= $allTemplates ? ' hidden' : '' ?> data-widget-template-empty><?= hsc($this->getLang('widgets_templates_no_results')) ?></p>
                     <?php if ($templatesEditable): ?>
                         <form method="post" enctype="multipart/form-data" action="<?= hsc($url) ?>" class="mb-3">
                             <?php formSecurityToken() ?>
@@ -3613,24 +3937,45 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                             </button>
                         </form>
                     <?php endif ?>
-                </section>
-            <?php endif ?>
-            </details>
+                </details>
             <?php endif ?>
             <?php if (!$editable): ?>
                 <p><?= hsc($this->getLang('widgets_locked')) ?></p>
             <?php else: ?>
-                <?php $template = ($templates + $standardTemplates)[$INPUT->get->str('canvas_widget_template')] ?? []; ?>
-                <details id="canvas-widget-create" class="border rounded p-2"<?= $template ? ' open' : '' ?>>
-                    <summary><?= hsc($this->getLang('widgets_new')) ?></summary>
-                    <?php $this->showWidgetForm($url, defaults: $template) ?>
-                </details>
+                <a class="btn btn-primary" id="canvas-widget-create"
+                   href="<?= hsc($url . '&canvas_widget_edit=new#canvas-widget-editor') ?>"><?= hsc($this->getLang('widgets_new')) ?></a>
+                <?php
+                $defaults = ($templates + $standardTemplates)[$INPUT->get->str('canvas_widget_template')] ?? [];
+                $editId = $this->widgetFormRetry !== null
+                    ? ($this->widgetFormRetry['id'] ?? 'new') : $INPUT->get->str('canvas_widget_edit');
+                $selectedWidget = null;
+                foreach ($widgets as $widget) {
+                    if ($widget['id'] === $editId && empty($widget['archived'])) {
+                        $selectedWidget = $widget;
+                        break;
+                    }
+                }
+                ?>
+                <?php if ($editId === 'new' || $defaults || $selectedWidget !== null): ?>
+                    <div id="canvas-widget-editor" data-widget-editor>
+                        <h4 id="canvas-widget-editor-title"><?= hsc($selectedWidget === null
+                            ? $this->getLang('widgets_new') : $this->namedAction('widgets_edit', $selectedWidget['name'])) ?></h4>
+                        <?php if ($this->widgetFormError !== null): ?>
+                            <p class="alert alert-danger" role="alert"><?= hsc($this->getLang($this->widgetFormError)) ?></p>
+                        <?php endif ?>
+                        <?php $this->showWidgetForm($url, $selectedWidget, $defaults, editor: true) ?>
+                        <a class="btn btn-outline-secondary mt-2" data-widget-editor-cancel
+                           href="<?= hsc($url) ?>"><?= hsc($this->getLang('widgets_editor_cancel')) ?></a>
+                    </div>
+                <?php endif ?>
             <?php endif ?>
         </section>
         <?php if ($widgets): ?>
             <?php $searchScript = DOKU_BASE . 'lib/plugins/rowaworldcanvasadmin/js/widget-search.js?v=' . filemtime(__DIR__ . '/js/widget-search.js'); ?>
             <script src="<?= hsc($searchScript) ?>" defer></script>
         <?php endif ?>
+        <?php $libraryScript = DOKU_BASE . 'lib/plugins/rowaworldcanvasadmin/js/widget-library.js?v=' . filemtime(__DIR__ . '/js/widget-library.js'); ?>
+        <script src="<?= hsc($libraryScript) ?>" defer></script>
         <?php $script = DOKU_BASE . 'lib/plugins/rowaworldcanvasadmin/js/widget-preview.js?v=' . filemtime(__DIR__ . '/js/widget-preview.js'); ?>
         <script src="<?= hsc($script) ?>" defer></script>
         <?php
@@ -3661,7 +4006,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                     <th scope="row"><?= hsc($this->getLang('widgets_' . $field)) ?></th>
                                     <?php foreach ([$earlier, $current] as $values): ?>
                                         <td class="text-break"><?= isset($values[$field]) && $values[$field] !== ''
-                                            ? nl2br(hsc($values[$field]))
+                                            ? nl2br(hsc($field === 'page_info'
+                                                ? json_encode($values[$field], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR)
+                                                : $values[$field]))
                                             : hsc($this->getLang('widgets_version_empty_field')) ?></td>
                                     <?php endforeach ?>
                                 </tr>
@@ -3676,10 +4023,22 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         <?php
     }
 
-    private function showWidgetForm(string $url, ?array $widget = null, array $defaults = [], ?array $template = null): void
+    private function showWidgetForm(string $url, ?array $widget = null, array $defaults = [], ?array $template = null, bool $editor = false): void
     {
         $fields = $template ?? $widget['draft'] ?? $widget ?? $defaults;
         $widgetType = $template['type'] ?? $widget['type'] ?? $defaults['type'] ?? 'text';
+        if ($editor && $this->widgetFormRetry !== null) {
+            $input = $this->widgetFormRetry;
+            $editableFields = ['name', 'text', 'alt', 'image_description', 'image_source', 'css', 'page', 'namespace', 'group', 'category'];
+            foreach ($editableFields as $key) {
+                if (is_string($input[$key] ?? null)) $fields[$key] = $input[$key];
+            }
+            if ($widget === null && in_array($input['type'] ?? null, CANVAS_WIDGET_TYPES, true)) $widgetType = $input['type'];
+            if (is_array($input['page_info'] ?? null)) {
+                $pageInfo = array_filter($input['page_info'], 'is_string');
+                $fields['page_info'] = $pageInfo + array_fill_keys(CANVAS_PAGE_INFO_TOGGLES, false) + canvasWidgetPageInfoDefaults();
+            }
+        }
         $formId = 'canvas-widget-' . ($template !== null ? 'template-' . $template['id'] : ($widget['id'] ?? 'new'));
         ?>
         <form method="post" action="<?= hsc($url) ?>" class="d-grid gap-2" data-widget-form
@@ -3689,6 +4048,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                   data-widget-footer-icon-src="<?= hsc(canvasNavigationIconUrl($widget['footer_icon'] ?? '')) ?>"
               <?php endif ?>>
             <?php formSecurityToken() ?>
+            <?php if ($editor): ?>
+                <input type="hidden" name="canvas_widget_editor" value="1">
+            <?php endif ?>
             <?php if ($template !== null): ?>
                 <input type="hidden" name="canvas_widget_template_id" value="<?= hsc($template['id']) ?>">
                 <input type="hidden" name="canvas_widget_template_revision" value="<?= hash('sha256', serialize($template)) ?>">
@@ -3717,6 +4079,37 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 <input type="hidden" name="canvas_widget[type]" value="<?= hsc($widgetType) ?>">
             <?php endif ?>
             <p class="form-text" data-widget-page-info-help<?= $widgetType === 'page_info' ? '' : ' hidden' ?>><?= hsc($this->getLang('widgets_page_info_help')) ?></p>
+            <fieldset data-widget-page-info-fields<?= $widgetType === 'page_info' ? '' : ' hidden disabled' ?>>
+                <?php $pageInfo = $fields['page_info'] ?? ($widgetType === 'page_info' && $widget !== null
+                    ? canvasPageInfoOptionsFromConfig() : canvasWidgetPageInfoDefaults()); ?>
+                <legend class="fs-6"><?= hsc($this->getLang('page_info_settings')) ?></legend>
+                <?php foreach (CANVAS_PAGE_INFO_TOGGLES as $key): ?>
+                    <label class="form-check">
+                        <input type="checkbox" class="form-check-input" name="canvas_widget[page_info][<?= hsc($key) ?>]"
+                               value="1" <?= $pageInfo[$key] ? 'checked' : '' ?>>
+                        <?= hsc($this->getLang($key)) ?>
+                    </label>
+                <?php endforeach ?>
+                <details class="mt-2">
+                    <summary><?= hsc($this->getLang('widgets_page_info_appearance')) ?></summary>
+                    <?php foreach (canvasFooterInfoFields() as $key => $choices): ?>
+                        <?php $label = preg_match('/^footer_info_(layout|align|mode)_(mobile|tablet|desktop)$/D', $key, $matches)
+                            ? $this->getLang('footer_info_' . $matches[1]) . ' · ' . $this->getLang('align_' . $matches[2])
+                            : $this->getLang($key); ?>
+                        <label class="form-label d-block">
+                            <?= hsc($label) ?>
+                            <select class="form-select w-auto" name="canvas_widget[page_info][<?= hsc($key) ?>]">
+                                <?php foreach ($choices as $choice): ?>
+                                    <?php $text = $key === 'footer_info_order'
+                                        ? implode(' → ', array_map(fn (string $item): string => $this->getLang('page_info_' . $item), explode('-', $choice)))
+                                        : $this->getLang('footer_info_' . $choice); ?>
+                                    <option value="<?= hsc($choice) ?>"<?= $pageInfo[$key] === $choice ? ' selected' : '' ?>><?= hsc($text) ?></option>
+                                <?php endforeach ?>
+                            </select>
+                        </label>
+                    <?php endforeach ?>
+                </details>
+            </fieldset>
             <label class="form-label" data-widget-text-field<?= $widgetType === 'page_info' ? ' hidden' : '' ?>>
                 <span id="<?= hsc($formId . '-text-label') ?>" data-widget-text-label<?= $widgetType === 'image' ? ' hidden' : '' ?>><?= hsc($this->getLang('widgets_text')) ?></span>
                 <span id="<?= hsc($formId . '-image-label') ?>" data-widget-image-label<?= $widgetType === 'image' ? '' : ' hidden' ?>><?= hsc($this->getLang('widgets_image_media')) ?></span>
@@ -3911,7 +4304,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             <?php endif ?>
             <label class="form-label">
                 <?= hsc($this->getLang('widgets_comment')) ?>
-                <textarea class="form-control" name="canvas_widget[publish_comment]" rows="2" maxlength="500"></textarea>
+                <textarea class="form-control" name="canvas_widget[publish_comment]" rows="2" maxlength="500"><?= hsc($editor && is_string($this->widgetFormRetry['publish_comment'] ?? null) ? $this->widgetFormRetry['publish_comment'] : '') ?></textarea>
                 <span class="form-text"><?= hsc($this->getLang('widgets_comment_help')) ?></span>
             </label>
             <input type="hidden" name="canvas_save_general" value="1">
@@ -8609,6 +9002,11 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 . (in_array($openSection, ['', 'mode'], true) ? ' open' : '') . '>';
             echo '<summary>' . hsc($this->getLang('colors_section_mode')) . '</summary><div class="canvas-settings-body">';
             $this->showColorMode($url . '&canvas_section=mode');
+            echo '</div></details>';
+            echo '<details id="canvas-colors-library" class="canvas-settings-section"'
+                . ($openSection === 'library' ? ' open' : '') . '>';
+            echo '<summary>' . hsc($this->getLang('palette_library_title')) . '</summary><div class="canvas-settings-body">';
+            $this->showColorPaletteLibrary($url . '&canvas_section=library');
             echo '</div></details>';
             $renderPalette('base');
             foreach ($sections as $group => $scopes) {

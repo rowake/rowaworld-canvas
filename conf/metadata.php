@@ -183,6 +183,7 @@ foreach (['mobile', 'tablet', 'desktop'] as $device) {
     $meta['layout_variant_' . $device] = ['multichoice', '_choices' => CANVAS_LAYOUT_VARIANTS];
 }
 $meta['layout_breakpoint_desktop'] = $meta['layout_breakpoint_tablet'];
+$meta['color_palette_library'] = ['string'];
 $meta['color_mode_default'] = ['multichoice', '_choices' => ['light', 'dark', 'auto']];
 $meta['color_mode_enabled_light'] = ['onoff'];
 $meta['color_mode_enabled_dark'] = ['onoff'];

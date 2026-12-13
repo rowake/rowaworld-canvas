@@ -79,6 +79,22 @@ function canvasFooterInfoFields(): array
     return $fields;
 }
 
+const CANVAS_PAGE_INFO_TOGGLES = ['page_info_name', 'page_info_modified', 'page_info_editor'];
+
+/** Liefert die vom Inhaltselement verwendeten Anzeigeoptionen. */
+function canvasPageInfoOptionsFromConfig(array $overrides = []): array
+{
+    $options = [];
+    foreach (CANVAS_PAGE_INFO_TOGGLES as $key) {
+        $options[$key] = (bool) ($overrides[$key] ?? tpl_getConf($key));
+    }
+    foreach (canvasFooterInfoFields() as $key => $choices) {
+        $value = $overrides[$key] ?? tpl_getConf($key);
+        $options[$key] = in_array($value, $choices, true) ? $value : $choices[0];
+    }
+    return $options;
+}
+
 /**
  * Bereitet den Seitennamen, das Änderungsdatum und den Bearbeiter für die HTML-Ausgabe vor.
  *
@@ -100,17 +116,18 @@ function canvasFooterInfoEntries(string $name, array $info, array $labels): arra
  * Gibt die aktivierten Seiteninformationen als Text, Symbol oder beides aus.
  *
  * @param array<string, string> $entries Bereits maskierte HTML-Fragmente je Angabe.
- * @param bool $preview Verwendet die Vorschauoptionen für die Darstellung.
+ * @param bool $preview Markiert die Ausgabe für die Live-Vorschau.
+ * @param array|null $options Anzeigeoptionen eines Widgets. Ohne Vorgabe gelten die Einstellungen des Inhaltselements.
  */
-function canvasRenderFooterInfo(array $entries, bool $preview = false): void
+function canvasRenderFooterInfo(array $entries, bool $preview = false, ?array $options = null): void
 {
-    $entries = array_filter($entries, static fn (string $key): bool => (bool) tpl_getConf('page_info_' . $key), ARRAY_FILTER_USE_KEY);
+    $options ??= canvasPageInfoOptionsFromConfig();
+    $entries = array_filter($entries, static fn (string $key): bool => $options['page_info_' . $key], ARRAY_FILTER_USE_KEY);
     if (!$entries) return;
 
     $settings = [];
-    foreach (canvasFooterInfoFields() as $key => $choices) {
-        $value = tpl_getConf($key);
-        $settings[substr($key, strlen('footer_info_'))] = in_array($value, $choices, true) ? $value : $choices[0];
+    foreach (array_keys(canvasFooterInfoFields()) as $key) {
+        $settings[substr($key, strlen('footer_info_'))] = $options[$key];
     }
     ?>
     <div class="canvas-footer-page-info" data-info-separator="<?= hsc($settings['separator']) ?>"

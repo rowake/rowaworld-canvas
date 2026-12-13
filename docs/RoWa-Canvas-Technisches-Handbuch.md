@@ -45,7 +45,7 @@ Vor einem Update Konfiguration und Wiki-Daten einschließlich des Template-Berei
 
 ## PHP und CSS im Template
 
-DokuWiki ruft `main.php` für die Seitenausgabe auf. Das Template liest die Einstellungen mit `tpl_getConf()` und verwendet den vorhandenen DokuWiki-Seitenkontext. Die Layoutbereiche und Geräteklassen sind in `php/layout-breakpoints.php` definiert. `php/widgets.php` prüft Widget-Formate und rendert ihre Inhalte. Das Widget **Seiteninformationen** übergibt den aktuellen Seitentitel und die DokuWiki-Metadaten an `php/footer-layout.php`. Dort gelten dieselben Einstellungen für Name, Änderungsdatum und Bearbeiter wie im Fußbereich. Der Widget-Zweig gibt diese Daten nur beim Anzeigen einer vorhandenen, lesbaren Seite aus.
+DokuWiki ruft `main.php` für die Seitenausgabe auf. Das Template liest die Einstellungen mit `tpl_getConf()` und verwendet den vorhandenen DokuWiki-Seitenkontext. Die Layoutbereiche und Geräteklassen sind in `php/layout-breakpoints.php` definiert. `php/widgets.php` prüft Widget-Formate und rendert ihre Inhalte. Das Widget **Seiteninformationen** übergibt den aktuellen Seitentitel und die DokuWiki-Metadaten an `php/footer-layout.php`. Für die Ausgabe übergibt das Widget seine eigenen Anzeigeoptionen. Beim ersten Aufruf der Canvas-Administration nach dem Update werden bei bestehenden Widgets die bisher wirksamen Optionen einmalig gespeichert. Der Widget-Zweig gibt diese Daten nur beim Anzeigen einer vorhandenen, lesbaren Seite aus.
 
 | Stylesheet | Zuständigkeit |
 | --- | --- |

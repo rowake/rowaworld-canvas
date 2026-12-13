@@ -154,6 +154,8 @@ document.querySelectorAll('[data-widget-form]').forEach((form) => {
         else text.removeAttribute('aria-describedby');
         text.rows = isImage ? 1 : 4;
         form.querySelector('[data-widget-page-info-help]').hidden = !isPageInfo;
+        const pageInfoFields = form.querySelector('[data-widget-page-info-fields]');
+        pageInfoFields.hidden = pageInfoFields.disabled = !isPageInfo;
         textField.hidden = isLinks || isPageInfo;
         text.disabled = isPageInfo;
         text.required = !isLinks && !isPageInfo;

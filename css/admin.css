@@ -361,6 +361,21 @@
     display: block;
 }
 
+[data-canvas-admin-content] :is(.canvas-palette-dialog, .canvas-widget-dialog) {
+    width: min(var(--canvas-dialog-width, 36rem), calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+}
+
+[data-canvas-admin-content] .canvas-widget-dialog {
+    --canvas-dialog-width: 64rem;
+}
+
+[data-canvas-admin-content] :is(.canvas-palette-dialog, .canvas-widget-dialog)::backdrop {
+    background-color: rgb(0 0 0 / 55%);
+}
+
 [data-canvas-admin-content] .canvas-palette-modes {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));

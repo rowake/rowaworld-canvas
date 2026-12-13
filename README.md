@@ -1,6 +1,30 @@
 # RoWaWorld Canvas für DokuWiki
 
-`rowaworld_canvas` stellt das Wiki-Layout und die Gestaltungselemente bereit. Das getrennte Plugin `rowaworldcanvasadmin` ergänzt die Template-Konfiguration und die Canvas-Wiki-Syntax. Beide gehören zum Paketstand `1.0.3`.
+`rowaworld_canvas` stellt das Wiki-Layout und die Gestaltungselemente bereit. Das getrennte Plugin `rowaworldcanvasadmin` ergänzt die Template-Konfiguration und die Canvas-Wiki-Syntax. Beide gehören zum Paketstand `1.1.0`.
+
+## Seitenlayout auf Desktop und Smartphone
+
+In RoWa Canvas Admin legst du fest, in welchen Bereichen Suche, Navigationsmenüs und Widgets erscheinen und auf welchen Geräten sie sichtbar sind. Im [DokuWiki-Forum](https://forum.dokuwiki.org/d/26343-rowa-canvas-a-configurable-page-layout-for-dokuwiki) kannst du Fragen stellen und Feedback zum Seitenlayout geben.
+
+**Desktop** · Das Inhaltsverzeichnis steht in der Seitenleiste neben dem Artikel.
+
+![Desktop-Ansicht der Wiki-Seite mit geöffneter Seitenleiste](docs/rowa-canvas-desktop.jpg)
+
+**Smartphone** · Der Artikel nutzt eine Spalte. Die Seitenleiste lässt sich per Schaltfläche öffnen.
+
+![Smartphone-Ansicht derselben Wiki-Seite mit eingeklappter Seitenleiste](docs/rowa-canvas-smartphone.jpg)
+
+## RoWa Canvas Admin
+
+Der [Forumsbeitrag zu RoWa Canvas Admin](https://forum.dokuwiki.org/d/26344-rowa-canvas-admin-manage-widgets-and-sidebar-content-in-dokuwiki) zeigt, wie du Widgets verwaltest und die Seitenleiste einrichtest.
+
+**Inhaltselemente → Widget-Bibliothek** · Widgets anlegen, filtern und über die Checkbox „Aktiv“ ein- oder ausschalten.
+
+![Widget-Bibliothek mit Filtern, Widget-Typen und Aktiv-Checkboxen](docs/rowa-canvas-admin-widget-library.png)
+
+**Seitenlayout → Seitenleiste** · Inhaltselemente zuordnen, sortieren und ihre Sichtbarkeit je Geräteklasse einstellen.
+
+![Seitenleisten-Konfiguration mit Reihenfolge und Sichtbarkeit je Geräteklasse](docs/rowa-canvas-admin-sidebar.png)
 
 ## Installation im Test-Wiki
 

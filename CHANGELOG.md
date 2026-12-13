@@ -1,5 +1,18 @@
 # Änderungsübersicht
 
+## 1.1.0 – 13.12.2026
+
+- Die Widget-Bibliothek öffnet zum Anlegen und Bearbeiten von Widgets einen Dialog. Vorlagen stehen in einer sortierbaren Tabelle mit Filter. „HTML und CSS“ ist als Vorlage mit einem kurzen Beispiel enthalten.
+- Die Farbpaletten-Bibliothek enthält mitgelieferte Paletten für Hell und Dunkel. Eigene Paletten lassen sich je Farbmodus verwalten und direkt anwenden.
+- Widgets für Seiteninformationen speichern ihre Anzeigeoptionen pro Widget. Bestehende Widgets übernehmen einmalig ihre bisher wirksamen Optionen.
+- Das Logo im Kopfbereich ist mit der Wiki-Startseite verlinkt. Die DokuWiki-Schaltfläche zur Abschnittsbearbeitung berücksichtigt den hellen und dunklen Farbmodus.
+- Der Import älterer Sicherungen und Designprofile wurde für den aktuellen Template-Stand korrigiert.
+
+## 1.0.6 – 11.12.2026
+
+- Die native DokuWiki-Schaltfläche zur Abschnittsbearbeitung erhält eine einheitliche Gestaltung für den hellen und dunklen Farbmodus.
+- Die Schaltfläche berücksichtigt die Bootstrap-Farbvariablen und bietet eine sichtbare Hervorhebung bei Maus- und Tastaturbedienung.
+
 ## 1.0.5 – 11.12.2026
 
 - Das neue Paketdatum ermöglicht die Aktualisierung über den DokuWiki-Erweiterungsmanager.

@@ -4,16 +4,13 @@
 
 In der Fußzeile kann unter jeder Wiki-Seite stehen, wie sie heißt, wer sie bearbeitet hat und wann sie zuletzt geändert wurde. Das Widget **Seiteninformationen** liest diese Angaben aus der gerade geöffneten Seite. Du legst es einmal an und kannst es für viele Seiten verwenden.
 
-===== 1. Angaben auswählen =====
+===== 1. Widget anlegen oder öffnen =====
 
-  - Melde dich als Administrator an und öffne **Admin → Template-Konfiguration (rowaworldcanvas)**.
-  - Öffne **Inhaltselemente → Seiteninformationen**.
-  - Blende **Seitenname**, **Letzte Bearbeitung** und **Letzter Bearbeiter** ein. Für eine kürzere Fußzeile kannst du einzelne Angaben ausblenden.
-  - In **Darstellung im Fußbereich** stellst du bei Bedarf Reihenfolge, Ausrichtung, Trennzeichen und Symbole ein. Speichere deine Änderungen.
+Melde dich als Administrator an und öffne **Admin → Template-Konfiguration (rowaworldcanvas)**. Öffne **Inhaltselemente → Widget-Bibliothek**. Ein vorhandenes Widget **Seiteninformationen** bearbeitest du unter **Verwalten**. Für ein neues Widget wählst du die Vorlage **Seiteninformationen**.
 
-===== 2. Widget anlegen =====
+===== 2. Angaben im Widget auswählen =====
 
-Öffne **Inhaltselemente → Widget-Bibliothek**. Wenn bereits ein aktives Widget **Seiteninformationen** vorhanden ist, verwende es. Sonst wählst du unter **Standardvorlagen** die Vorlage **Seiteninformationen** und klickst auf **Widget anlegen**. Das Widget braucht keinen eingegebenen Ausgabetext.
+Setze im Widget die Häkchen für **Seitenname**, **Letzte Bearbeitung** und **Letzter Bearbeiter**. Für eine kürzere Fußzeile kannst du einzelne Angaben ausblenden. Unter **Darstellung** stellst du Reihenfolge, Trennzeichen sowie Anordnung, Ausrichtung und Text oder Symbole je Gerät ein. Speichere das Widget oder klicke auf **Widget anlegen**.
 
 {{canvas_handbuch:admin:benutzung:widget_bibliothek.png?800|Widget-Bibliothek mit gesetztem Häkchen in der Spalte Aktiv für Seiteninformationen}}
 
@@ -39,19 +36,21 @@ Lege eine Wiki-Testseite an und kopiere dieses Beispiel in den Editor. Nach dem 
 Auf dieser Seite prüfe ich die Seiteninformationen.
 </code>
 
-Das folgende PHP-Beispiel zeigt die drei zugehörigen Schalter aus der DokuWiki-Konfiguration. Du kannst damit eine vorhandene ''conf/local.php'' lesen und die Werte zuordnen. Für das Einrichten des Widgets genügen die Schritte in der Oberfläche.
+Dieser Ausschnitt zeigt die Auswahl in den gespeicherten Anzeigeoptionen eines Widgets, das nur das Änderungsdatum ausgibt.
 
-<code php>
-$conf['tpl']['rowaworldcanvas']['page_info_name'] = 1;
-$conf['tpl']['rowaworldcanvas']['page_info_modified'] = 1;
-$conf['tpl']['rowaworldcanvas']['page_info_editor'] = 1;
+<code json>
+{
+  "page_info_name": false,
+  "page_info_modified": true,
+  "page_info_editor": false
+}
 </code>
 
 ===== Wenn die Angaben fehlen =====
 
   * **Die Fußzeile fehlt.** Prüfe zuerst die Gerätesichtbarkeit des gesamten Fußbereichs und dann die Sichtbarkeit der gewählten Spalte.
   * **Die Spalte ist da, das Widget fehlt.** Prüfe die Zuordnung und das Häkchen **Aktiv** in der Widget-Bibliothek. Ein Filter im Widget kann die Ausgabe auf bestimmte Seiten begrenzen.
-  * **Eine einzelne Angabe fehlt.** Prüfe den jeweiligen Schalter unter **Inhaltselemente → Seiteninformationen**. Das Änderungsdatum setzt voraus, dass die Seite gespeichert wurde.
+  * **Eine einzelne Angabe fehlt.** Prüfe das jeweilige Häkchen direkt im Widget. Das Änderungsdatum setzt voraus, dass die Seite gespeichert wurde.
   * **Die Angaben erscheinen doppelt.** Prüfe, ob in der Fußzeile zusätzlich das eingebaute Element **Seiteninformationen** zugeordnet ist. Entferne bei Bedarf eine der beiden Zuordnungen.
 
 [[canvas_handbuch:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

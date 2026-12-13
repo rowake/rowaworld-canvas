@@ -35,6 +35,8 @@ function canvasRestoreRecord(string $json, ?array $allowed = null): array
     $currentVersion = canvasBackupTemplateVersion();
     // Diese Versionen verwenden dasselbe Sicherungsformat und kompatible Einstellungen.
     $compatibleVersions = match ($currentVersion) {
+        '1.1.0' => ['1.1.0', '1.0.6', '1.0.5', '1.0.4', '1.0.3', '1.0.2'],
+        '1.0.6' => ['1.0.6', '1.0.5', '1.0.4', '1.0.3', '1.0.2'],
         '1.0.5' => ['1.0.5', '1.0.4', '1.0.3', '1.0.2'],
         '1.0.4' => ['1.0.4', '1.0.3', '1.0.2'],
         '1.0.3' => ['1.0.3', '1.0.2'],
@@ -183,6 +185,14 @@ function canvasRestoreValidateChanges(array $changes, bool $requireResources = t
         }
     }
     if (isset($changes['widgets'])) canvasReadWidgets((string) $changes['widgets'], validateContent: true);
+    if (isset($changes['color_palette_library'])) {
+        require_once __DIR__ . '/base-colors.php';
+        try {
+            canvasReadColorPalettes((string) $changes['color_palette_library']);
+        } catch (JsonException $exception) {
+            throw new InvalidArgumentException('Invalid palette library', 0, $exception);
+        }
+    }
     if (isset($changes['widget_templates'])) canvasReadWidgetTemplates((string) $changes['widget_templates']);
     if (isset($changes['navigation_menus'])) canvasReadNavigationMenus((string) $changes['navigation_menus']);
     foreach (array_keys(CANVAS_SIDEBAR_ASSIGNED_DEFAULTS) as $option) {
@@ -324,6 +334,15 @@ function canvasApplyRestoreRecord(
     if (!$changes && $registry === null) return false;
     if ($changes && $configuration->isLocked()) throw new RuntimeException('Configuration is read-only');
     canvasRestoreValidateChanges($changes);
+
+    // Old backups store widget display options in the global page information settings.
+    if (isset($changes['widgets'])) {
+        $widgets = canvasReadWidgets((string) $changes['widgets'], validateContent: true);
+        $migrated = canvasMigrateWidgetPageInfo($widgets, canvasPageInfoOptionsFromConfig($changes));
+        if ($migrated !== $widgets) {
+            $changes['widgets'] = json_encode($migrated, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        }
+    }
 
     $settings = $configuration->getSettings() + $configuration->getUndefined();
     foreach ($changes as $key => $value) {

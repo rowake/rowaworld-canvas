@@ -10,6 +10,53 @@ const CANVAS_WIDGET_TYPES = ['text', 'links', 'html', 'image', 'page_info'];
 require_once __DIR__ . '/widget-html.php';
 require_once __DIR__ . '/widget-image.php';
 require_once __DIR__ . '/navigation-menus.php';
+require_once __DIR__ . '/footer-layout.php';
+
+/** Liefert die eigenständigen Standardwerte für neue Widgets. */
+function canvasWidgetPageInfoDefaults(): array
+{
+    return array_fill_keys(CANVAS_PAGE_INFO_TOGGLES, true)
+        + array_map(static fn (array $choices): string => $choices[0], canvasFooterInfoFields());
+}
+
+/** Prüft die vollständige Auswahl und Darstellung der Seiteninformationen. */
+function canvasWidgetPageInfoValid(mixed $options): bool
+{
+    if (!is_array($options) || count($options) !== count(canvasWidgetPageInfoDefaults())) return false;
+    foreach (CANVAS_PAGE_INFO_TOGGLES as $key) {
+        if (!is_bool($options[$key] ?? null)) return false;
+    }
+    foreach (canvasFooterInfoFields() as $key => $choices) {
+        if (!in_array($options[$key] ?? null, $choices, true)) return false;
+    }
+    return true;
+}
+
+/** Wandelt die Checkbox-Werte des Widget-Formulars in gespeicherte Booleans um. */
+function canvasWidgetPageInfoInput(mixed $input): ?array
+{
+    if (!is_array($input)) return null;
+    foreach (CANVAS_PAGE_INFO_TOGGLES as $key) {
+        if (array_key_exists($key, $input) && $input[$key] !== '1') return null;
+        $input[$key] = isset($input[$key]);
+    }
+    return canvasWidgetPageInfoValid($input) ? $input : null;
+}
+
+/** Übernimmt die bisher wirksamen Optionen für alte Widgets und ihre gespeicherten Stände. */
+function canvasMigrateWidgetPageInfo(array $widgets, array $options): array
+{
+    foreach ($widgets as &$widget) {
+        if ($widget['type'] !== 'page_info') continue;
+        $widget['page_info'] ??= $options;
+        if (isset($widget['draft'])) $widget['draft']['page_info'] ??= $options;
+        if (isset($widget['versions'])) {
+            foreach ($widget['versions'] as &$version) $version['page_info'] ??= $options;
+            unset($version);
+        }
+    }
+    return $widgets;
+}
 
 /**
  * Liest Widget-Vorlagen und ordnet sie nach ihrer Kennung.
@@ -50,6 +97,10 @@ function canvasWidgetTemplateFields(array $template): array
         $image = canvasWidgetImageFields($text, $template);
         if ($image === null) throw new UnexpectedValueException('Invalid image widget template');
         return compact('type', 'name') + $image;
+    }
+    if ($type === 'page_info' && array_key_exists('page_info', $template)) {
+        if (!canvasWidgetPageInfoValid($template['page_info'])) throw new UnexpectedValueException('Invalid page information options');
+        return compact('type', 'name', 'text') + ['page_info' => $template['page_info']];
     }
     return compact('type', 'name', 'text') + ($type === 'html' ? ['css' => $template['css'] ?? ''] : []);
 }
@@ -104,6 +155,12 @@ function canvasReadWidgets(?string $json = null, bool $validateContent = false):
                 throw new \UnexpectedValueException('Invalid widget version');
             }
         }
+        foreach ([$widget, $widget['draft'] ?? $widget, ...$versions] as $entry) {
+            if (array_key_exists('page_info', $entry)
+                && ($widget['type'] !== 'page_info' || !canvasWidgetPageInfoValid($entry['page_info']))) {
+                throw new UnexpectedValueException('Invalid page information options');
+            }
+        }
         if ($validateContent && $widget['type'] !== 'text') {
             foreach ([$widget, $widget['draft'] ?? $widget, ...$versions] as $entry) {
                 $valid = match ($widget['type']) {
@@ -122,7 +179,7 @@ function canvasReadWidgets(?string $json = null, bool $validateContent = false):
 function canvasTextWidgetFields(array $widget): array
 {
     return array_intersect_key($widget, array_flip([
-        'name', 'text', 'css', ...array_keys(CANVAS_WIDGET_IMAGE_TEXT_LIMITS),
+        'name', 'text', 'css', 'page_info', ...array_keys(CANVAS_WIDGET_IMAGE_TEXT_LIMITS),
         'footer_icon', 'footer_hidden_devices', 'page', 'namespace', 'group', 'category',
     ]));
 }
@@ -335,8 +392,8 @@ function canvasRenderWidgetContent(array $widget): void
     if ($widget['type'] === 'page_info') {
         global $ACT, $ID, $INFO, $lang;
         if ($ACT !== 'show' || empty($INFO['exists']) || auth_quickaclcheck($ID) < AUTH_READ) return;
-        require_once __DIR__ . '/footer-layout.php';
-        canvasRenderFooterInfo(canvasFooterInfoEntries(p_get_first_heading($ID) ?: $ID, $INFO, $lang));
+        canvasRenderFooterInfo(canvasFooterInfoEntries(p_get_first_heading($ID) ?: $ID, $INFO, $lang),
+            options: $widget['page_info'] ?? canvasPageInfoOptionsFromConfig());
         return;
     }
     ?>

@@ -386,7 +386,10 @@ $renderAreaElements = static function (string $area, ?string $only = null) use (
         }
         echo '<div class="d-print-none ' . hsc($classes) . '" data-canvas-area-element="' . hsc($key) . '">';
         if ($key === 'logo') {
-            echo '<img class="canvas-area-logo img-fluid" src="' . hsc($areaElementValues[$key]) . '" alt="' . hsc($conf['title']) . '">';
+            $logo = '<img class="canvas-area-logo img-fluid" src="' . hsc($areaElementValues[$key]) . '" alt="' . hsc($conf['title']) . '">';
+            if ($area === 'header') {
+                tpl_link(wl($conf['start']), $logo);
+            }
         } elseif ($key === 'tagline' && $area === 'header') {
             $url = trim((string) tpl_getConf('footer_tagline_url'));
             echo '<div data-canvas-header-tagline>';
