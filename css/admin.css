@@ -6,6 +6,18 @@
     --canvas-admin-link: var(--bs-link-color);
 }
 
+[data-canvas-admin] #user__manager > .import_users {
+    clear: both;
+}
+
+[data-canvas-admin] #user__manager ul.notes {
+    padding-inline-start: 1.4em;
+}
+
+[data-canvas-admin] #user__manager ul.notes > li > span.li {
+    display: block;
+}
+
 [data-canvas-admin] :is(a, button, input, select, textarea, summary):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;

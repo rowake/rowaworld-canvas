@@ -1,66 +1,73 @@
-# Änderungsübersicht
+# Changelog
 
-## 1.1.1 – 14.12.2026
+## 1.1.2 - 2026-12-22
 
-- Verbessert die Textkontraste der WRAP-Varianten `help`, `todo`, `download`, `hi`, `lo`, `em`, `safety` und `button` in den betroffenen Farbmodi.
+- Restored spacing between the icon and text in RoWaWorld's WRAP info boxes.
+- Moved the CSV bulk import below both user forms and aligned wrapped lines in the form notes.
+- Made the Media Manager file picker visible in both color modes and added a keyboard focus indicator.
+- Kept upload error messages visible for failed uploads only.
+- Restored distinct thumbnail and list layouts in the Media Manager.
 
-## 1.1.0 – 13.12.2026
+## 1.1.1 - 2026-12-14
 
-- Die Widget-Bibliothek öffnet zum Anlegen und Bearbeiten von Widgets einen Dialog. Vorlagen stehen in einer sortierbaren Tabelle mit Filter. „HTML und CSS“ ist als Vorlage mit einem kurzen Beispiel enthalten.
-- Die Farbpaletten-Bibliothek enthält mitgelieferte Paletten für Hell und Dunkel. Eigene Paletten lassen sich je Farbmodus verwalten und direkt anwenden.
-- Widgets für Seiteninformationen speichern ihre Anzeigeoptionen pro Widget. Bestehende Widgets übernehmen einmalig ihre bisher wirksamen Optionen.
-- Das Logo im Kopfbereich ist mit der Wiki-Startseite verlinkt. Die DokuWiki-Schaltfläche zur Abschnittsbearbeitung berücksichtigt den hellen und dunklen Farbmodus.
-- Der Import älterer Sicherungen und Designprofile wurde für den aktuellen Template-Stand korrigiert.
+- Improved text contrast for the WRAP variants `help`, `todo`, `download`, `hi`, `lo`, `em`, `safety`, and `button` in the affected color modes.
 
-## 1.0.6 – 11.12.2026
+## 1.1.0 - 2026-12-13
 
-- Die native DokuWiki-Schaltfläche zur Abschnittsbearbeitung erhält eine einheitliche Gestaltung für den hellen und dunklen Farbmodus.
-- Die Schaltfläche berücksichtigt die Bootstrap-Farbvariablen und bietet eine sichtbare Hervorhebung bei Maus- und Tastaturbedienung.
+- The widget library opens a dialog for creating and editing widgets. Templates are listed in a sortable, filterable table. The "HTML and CSS" template includes a short example.
+- The color palette library includes built-in palettes for light and dark mode. Custom palettes can be managed separately for each mode and applied directly.
+- Page Information widgets store display options individually. Existing widgets inherit their previously effective settings once.
+- The header logo links to the wiki home page. DokuWiki's section edit button adapts to light and dark mode.
+- Fixed the import of older backups and design profiles for the current template version.
 
-## 1.0.5 – 11.12.2026
+## 1.0.6 - 2026-12-11
 
-- Das neue Paketdatum ermöglicht die Aktualisierung über den DokuWiki-Erweiterungsmanager.
+- DokuWiki's native section edit button has consistent styling in light and dark mode.
+- The button uses Bootstrap color variables and has visible hover and keyboard focus states.
 
-## 1.0.4 – 10.12.2026
+## 1.0.5 - 2026-12-11
 
-- Die allgemeine DokuWiki-Konfiguration zeigt die Standardwerte für Grundschrift und Ersatzschrift korrekt an.
-- Sicherungen aus 1.0.2 und 1.0.3 sowie exportierte Designprofile aus 1.0.3 bleiben importierbar.
+- The updated package date enables updates through the DokuWiki Extension Manager.
 
-## 1.0.3 – 10.12.2026
+## 1.0.4 - 2026-12-10
 
-- Die Tabs folgen dem Einrichtungsablauf. Die Geräteoptionen des bisherigen Tabs **Layout** stehen unter **Layoutbereiche**. Farben und Typografie folgen den sechs Layoutbereichen.
-- Slogan, Copyright und Suche lassen sich in übersichtlicheren Karten bearbeiten. Der Medien-Manager-Link in der Logo-Karte verwendet die DokuWiki-Adresse.
-- Das Widget **Seiteninformationen** zeigt Angaben zur geöffneten Wiki-Seite. Widgets lassen sich direkt in der Liste aktivieren und deaktivieren.
-- Die Erweiterungsverwaltung und die Symbole im Fußbereich berücksichtigen den Farbmodus. Der ZIP-Export wird nur bei Sicherungen mit verfügbaren Ressourcen angeboten.
+- The main DokuWiki configuration correctly displays the default values for the base and fallback fonts.
+- Backups from 1.0.2 and 1.0.3 and design profiles exported from 1.0.3 can still be imported.
 
-## 1.0.2 – 09.12.2026
+## 1.0.3 - 2026-12-10
 
-- Die Template-Konfiguration trennt die Eigenschaften der Inhaltselemente, die Gestaltung der Layoutbereiche und die Zuordnung im Seitenlayout.
-- Die Bereichskarten im Seitenlayout bündeln Zuordnung, Reihenfolge und Gerätesichtbarkeit. Das Inhaltsverzeichnis erscheint je nach Zuordnung als Overlay unter dem Infobereich, oberhalb des Inhalts oder in der Seitenleiste.
-- Die Fußzeile unterstützt eine bis fünf benennbare Spalten. Inhalte werden direkt einer Spalte zugeordnet und lassen sich zwischen Spalten verschieben. Beim Verkleinern belegter Spalten ist eine Zielspalte erforderlich. Eine Vorschau zeigt die Fußzeile für drei Gerätebreiten.
-- Das Admin-Benutzerhandbuch beschreibt die neuen Karten und die Übernahme des bisherigen Fußzeilenaufbaus.
+- The tabs follow the setup workflow. Device settings from the former **Layout** tab are now under **Layout Areas**. Color and typography settings are organized by the six layout areas.
+- Clearer cards make it easier to edit the tagline, copyright, and search settings. The Media Manager link in the logo card uses the DokuWiki URL.
+- The **Page Information** widget shows details about the current wiki page. Widgets can be enabled and disabled directly in the list.
+- The Extension Manager and footer icons adapt to the selected color mode. ZIP export is available for backups whose resources are available.
 
-## 1.0.1 – 09.12.2026
+## 1.0.2 - 2026-12-09
 
-- Die Template-Konfiguration gliedert die neun Reiter in aufklappbare Karten. Tabellen erleichtern den Vergleich von Einstellungen, und Farbpaletten zeigen Hell und Dunkel bei ausreichender Breite nebeneinander.
-- Die Widget-Bibliothek, die Seitenleistenmodule, die Designprofile und die Sicherungsliste zeigen die wichtigsten Informationen und Aktionen zuerst. Detailfelder lassen sich bei Bedarf öffnen.
-- Der Layout-Tab und das Admin-Benutzerhandbuch erläutern die geräteabhängigen Varianten für Seitenleiste und Fußbereich sowie die Ausrichtung des Inhaltsblocks.
-- Die Administration und der Medien-Manager berücksichtigen den gewählten Farbmodus. Das Inhaltsverzeichnis und der Profilvergleich wurden auf bessere Lesbarkeit abgestimmt.
+- The template configuration separates content element settings, layout area styling, and placement within the page layout.
+- The area cards in the page layout group placement, order, and visibility by device. Depending on its placement, the table of contents appears as an overlay below the information area, above the content, or in the sidebar.
+- The footer supports one to five named columns. Content can be assigned directly to a column and moved between columns. Reducing the number of columns requires a destination for content in the columns being removed. A preview shows the footer at three device widths.
+- The admin user guide describes the new cards and how the previous footer layout is carried over.
 
-## Entwicklung seit der Basis 21246dd
+## 1.0.1 - 2026-12-09
 
-- Der Fußbereich erscheint nur auf Geräten mit ausgabefähigen Inhalten. Die primäre native Seitenaktion zum Bearbeiten oder Anlegen erscheint einmal. Die Quelltextaktion für lesende Benutzer bleibt bei den Seitenwerkzeugen.
-- Wiki-Fehleransichten für HTTP 403 und 404 mit Startseitenlink und kontextabhängiger Rücknavigation. Statische Apache-Fehlerseiten für HTTP 403, 404 und 500 können je Installation eingebunden werden.
+- The template configuration organizes its nine tabs into collapsible cards. Tables make it easier to compare settings. Light and dark palettes appear side by side when there is enough room.
+- The widget library, sidebar modules, design profiles, and backup list show the most important information and actions first. Detailed fields can be expanded as needed.
+- The Layout tab and admin user guide explain the device-specific sidebar and footer layouts and the alignment of the content block.
+- The admin interface and Media Manager adapt to the selected color mode. The table of contents and design profile comparison are easier to read.
 
-- Native Wiki-Unterstreichungen sind in Bildschirm und Druck sichtbar. Bootstrap-Karten verwenden im Druck dunklen Text auf weißem Hintergrund.
-- Die Bestätigung für externe Medien lässt sich mit Escape schließen. Der Fokus kehrt zur Schaltfläche für die Freigabe zurück.
-- Das Startseiten-Symbol hat im Breadcrumb-Pfad und Seitenverlauf einen eindeutigen zugänglichen Namen. Die Sicherungsliste benennt Anwenden und Zurücksetzen als Filteraktionen.
-- Bei geräteweise ausgeblendeter Seitenleiste bleiben die nativen Kontolinks für Anmeldung, Abmeldung und Administration im Kopf erreichbar.
-- Statusmeldungen der Galerie, Designprofile und Sicherungen wurden im lokalen Wiki mit der Windows-Sprachausgabe geprüft.
-- Die Darstellungsprüfung in Hell und Dunkel umfasst Hinweisboxen, Bilder und Galerien, Anleitungen, Quellcode, Tabellen, Links und Multimedia.
-- Rechtegeprüfte Dateiverweise können Größe und Format anzeigen. Die Gestaltung enthält erweiterte Wiki-Blöcke für Bilder, Anleitungen, Tabellen und externe Medien mit Zwei-Klick-Freigabe.
-- Die neun Konfigurationsreiter verwenden die gemeinsame Vorlage für Formularrückmeldungen. Die technischen Installationsprüfungen decken Template und Admin-Plugin getrennt ab.
+## Development since commit 21246dd
 
-## 0.1.0 – Entwicklungsbasis vom 30.11.2026
+- The footer appears only on devices where it has content to display. The primary native action for editing or creating a page appears once. Users with read-only access can still view the page source from the page tools.
+- Wiki error views for HTTP 403 and 404 provide a link to the home page and context-specific navigation back. Static Apache error pages for HTTP 403, 404, and 500 can be configured per installation.
+- Native wiki underlining is visible on screen and in print. Bootstrap cards use dark text on a white background when printed.
+- The external media confirmation can be dismissed with Escape. Focus returns to the button that enables the media.
+- The home icon has an unambiguous accessible name in breadcrumbs and the page trail. The backup list labels the filter actions Apply and Reset.
+- When the sidebar is hidden for a device, the native login, logout, and administration links remain available in the header.
+- Gallery, design profile, and backup status messages were checked in the local wiki with Windows Narrator.
+- Visual checks in light and dark mode cover notice boxes, images and galleries, instructions, source code, tables, links, and multimedia.
+- File links can display file size and format subject to access permissions. Extended wiki blocks support images, instructions, tables, and external media with two-click activation.
+- All nine configuration tabs use a shared template for form feedback. Technical installation checks cover the template and admin plugin separately.
 
-Technischer Name und erste Versionsangabe laut `template.info.txt`. Die Veröffentlichungsentscheidung wird getrennt von der technischen Paketprüfung geführt.
+## 0.1.0 - Development baseline from 2026-11-30
+
+The technical name and initial version are recorded in `template.info.txt`. The release decision is tracked separately from technical package validation.
