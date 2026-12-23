@@ -1,0 +1,78 @@
+====== CSS selectors for configuration settings ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:css_selektoren|Deutsch]]
+
+The tables below map RoWa Canvas Admin settings to their CSS targets. The selectors are simplified for custom styling. Depending on the setting, RoWa Canvas can narrow the scope further. For example, heading typography applies to page content outside widgets and the table of contents.
+
+^ Configuration area ^ CSS selector ^ Target element ^
+| General | ''%%[data-canvas-page-content] a.mediafile%%'' | File links in the page content |
+| Layout areas / Colors | ''%%#dokuwiki__top%%'' | Entire wiki page |
+| Layout areas / Colors | ''%%[data-canvas-layout-color="header"]%%'' | Header |
+| Layout areas / Colors | ''%%[data-canvas-layout-color="headnav"]%%'' | Header navigation |
+| Layout areas / Colors | ''%%[data-canvas-layout-color="info"]%%'' | Information area |
+| Layout areas / Colors | ''%%[data-canvas-layout-color="navigation"]%%'' | Breadcrumb area when it is not sticky |
+| Layout areas / Colors | ''%%[data-canvas-layout-color="sidebar"]%%'' | Sidebar |
+| Layout areas / Colors | ''%%[data-canvas-layout-color="content"]%%'' | Content area |
+| Layout areas / Colors | ''%%[data-canvas-layout-color="footer"]%%'' | Footer |
+| Navigation / Typography | ''%%#canvas-head-navigation%%'' | Header navigation |
+| Navigation / Typography | ''%%[data-canvas-navigation-menu] ul%%'' | Link lists in configured navigation menus |
+| Navigation / Typography | ''%%#canvas-breadcrumbs .breadcrumb%%'' | Breadcrumb navigation |
+| Content elements / Typography | ''%%[data-canvas-header-title]%%'' | Wiki title in the header |
+| Content elements / Typography | ''%%[data-canvas-header-tagline]%%'' | Tagline in the header |
+| Content elements / Colors | ''%%#qsearch__in%%'' | Search field |
+| Content elements / Page layout | ''%%[data-canvas-widget-id]%%'' | Widgets displayed in layout areas |
+| Typography | ''%%#rowaworld-canvas-sidebar%%'' | Sidebar typography |
+| Typography | ''%%#dokuwiki__footer%%'' | Footer typography |
+| Colors / Typography | ''%%[data-canvas-page-content]%%'' | Content of a displayed wiki page |
+| Colors / Typography | ''%%[data-canvas-page-content] :is(h1,h2,h3,h4,h5,h6)%%'' | Headings at levels 1 through 6 |
+| Typography | ''%%[data-canvas-page-content] a:is(.wikilink1,.wikilink2,.urlextern,.interwiki,.mail,.mediafile)%%'' | Internal links, external links, and other links including file links |
+| Colors / Typography | ''%%[data-canvas-page-content] :is(button,input[type=button],input[type=submit],input[type=reset],a.btn)%%'' | Buttons in the page content |
+| Colors / Typography | ''%%[data-canvas-page-content] table.inline th%%'' | Header cells in wiki tables |
+| Colors / Typography | ''%%[data-canvas-page-content] table.inline td%%'' | Data cells in wiki tables |
+| Colors / Typography | ''%%[data-canvas-page-content] :is(ul,ol)%%'' | Bulleted and numbered lists |
+| Colors | ''%%[data-canvas-page-content] :is(ul,ol) li::marker%%'' | Bullet markers and list numbers |
+| Colors / Typography | ''%%[data-canvas-page-content] blockquote%%'' | Block quotations |
+| Colors / Typography | ''%%[data-canvas-page-content] figcaption%%'' | Image captions |
+| Colors / Typography | ''%%[data-canvas-page-content] pre:is(.code,.file):not(.console-output)%%'' | Source code and file blocks |
+| Colors / Typography | ''%%[data-canvas-page-content] pre.console-output%%'' | Console output |
+| Typography | ''%%[data-canvas-page-content] code:not(pre *)%%'' | Monospace text within a paragraph |
+| Colors / Typography | ''%%[data-canvas-page-content] :is(.alert,div.plugin_wrap:is(.wrap_info,.wrap_tip,.wrap_important,.wrap_alert,.wrap_question,.wrap_recommendation,.wrap_canvas-success,.wrap_canvas-example,.wrap_canvas-experience,.wrap_canvas-notice))%%'' | Messages and supported WRAP notices |
+| Colors | ''%%[data-canvas-page-content] .card%%'' | Cards |
+| Colors | ''%%[data-canvas-page-content] :is(.border,.border-top,.border-end,.border-bottom,.border-start):not(.card)%%'' | Elements with border classes outside the card rule |
+| Typography | ''%%[data-canvas-form-content] form%%'' | Forms in the content area |
+| Colors / Typography | ''%%[data-canvas-form-content] :is(input,textarea,select)%%'' | Input fields and selection lists. Configuration distinguishes between field types. |
+| Colors | ''%%html[data-bs-theme="light"], html[data-bs-theme="dark"]%%'' | Active light or dark color mode. Put the appropriate selector before your target selector. |
+
+===== CSS examples =====
+
+Add one example at a time to the end of conf/userstyle.css in the test wiki, then reload the affected page. If an existing rule gives the same property a higher priority, adjust that rule.
+
+==== Add space above tables ====
+
+Open a wiki page with a table and check that there is more space above it.
+
+<code css>
+[data-canvas-page-content] table.inline {
+    margin-block-start: 1.5rem;
+}
+</code>
+
+==== Make inline code readable in light mode ====
+
+On a wiki page with %%''(PDF, 20 KB)''%%, check that the file size uses the surrounding text color.
+
+<code css>
+html[data-bs-theme="light"] [data-canvas-page-content] code:not(pre *) {
+    color: inherit;
+}
+</code>
+
+==== Increase letter spacing in the wiki title ====
+
+With the wiki title visible, check that the letters have slightly more space between them.
+
+<code css>
+[data-canvas-header-title] {
+    letter-spacing: 0.04em;
+}
+</code>

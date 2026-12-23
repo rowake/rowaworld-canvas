@@ -1,0 +1,56 @@
+====== Navigation ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:navigation|Deutsch]]
+
+As an administrator, open **Admin → Template configuration → Navigation**. The tab provides shortcuts to navigation menus, the table of contents, and header navigation. Select the panel for your task, then edit and save the settings on the destination tab.
+
+^ Panel on the Navigation tab ^ Destination ^
+| **Navigation menus** | [[canvas_handbuch:en:admin:user:content_elements|Content elements]] → **Navigation menus**. Create menus and edit their links. |
+| **Table of contents** | **Content elements → Table of contents**. Choose the heading levels, minimum number of headings, and behavior. |
+| **Assign menus to header navigation** | [[canvas_handbuch:en:admin:user:page_layout|Page layout]] → **Header navigation**. Assign menus and set their order and device visibility. |
+| **Header navigation visibility** | [[canvas_handbuch:en:admin:user:layout_areas|Layout areas]] → **Header navigation**. Choose which devices show the entire area. |
+
+===== Example - Create a header navigation menu =====
+
+{{canvas_handbuch:en:admin:user:navigation_einstieg.png?1000|The four Navigation cards for menus, table of contents, header navigation assignments, and visibility}}
+
+  - On the **Navigation** tab, click **Navigation menus**. Enter **Handbook navigation** as the **Menu name** and click **Create menu**.
+  - Expand the menu and check that it is **Active**. In the form below the existing entries, enter **Handbooks** as the **Link text**. Select **Wiki page** as the **Link type**, then paste this page ID into the destination field:
+
+<code text>
+canvas_handbuch:de:start
+</code>
+
+  - Leave **Parent entry** set to **Top level** and click **Add entry**.
+  - Add a second entry called **External help**. Select **External link** and enter a complete HTTP or HTTPS address. Replace this placeholder with the actual address of the help page:
+
+<code text>
+https://example.org/hilfe
+</code>
+
+The JSON below illustrates the same two entries. Use the menu form to create and edit them.
+
+<code json>
+[
+  {
+    "id": "handbuch-navigation",
+    "title": "Handbook navigation",
+    "active": true,
+    "entries": [
+      { "id": "handbuecher", "label": "Handbooks", "type": "wiki", "target": "canvas_handbuch:de:start" },
+      { "id": "hilfe", "label": "External help", "type": "external", "target": "https://example.org/hilfe" }
+    ]
+  }
+]
+</code>
+
+===== Assign and test the menu =====
+
+  - On the **Navigation** tab, click **Assign menus to header navigation**. Under **Add content element**, select **Handbook navigation** and click **Add**.
+  - For this example, show the menu on **Desktop** and **Tablet**. Clear the **Phone** checkbox and click **Save visibility** in the menu's row.
+  - Under **Navigation → Header navigation visibility**, check that the entire area is visible on desktop and tablet. Click **Save layout** if you change these settings.
+  - Open a wiki page and check the menu at different window widths. The **Handbooks** link should open the overview. Readers need permission to view the linked wiki pages.
+
+You can assign the same menu to the sidebar or a footer column. See [[canvas_handbuch:en:admin:user:footer_navigation_menu|Create a navigation menu and assign it to the footer]] for the footer workflow. For a table of contents example, see [[canvas_handbuch:en:admin:user:content_elements|Content elements]].
+
+{{canvas_handbuch:en:admin:user:navigation_kopfnavigation.png?970|Handbook navigation assigned to the header navigation, with Desktop and Tablet checked and Smartphone unchecked}}

@@ -1,0 +1,54 @@
+====== Show page information in the footer ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:seiteninformationen_fusszeile|Deutsch]]
+
+The **Page information** widget can show the current wiki page's name, who last edited it, and when it was last modified. Set up the widget once and reuse it across pages.
+
+===== 1. Create or open the widget =====
+
+Sign in as an administrator and open **Admin → Template configuration → Content elements → Widget library**. Use **Manage** to edit an existing **Page information** widget. To create one, select the **Page information** template.
+
+===== 2. Choose which details to display =====
+
+In the widget, select **Page name**, **Last modified**, and **Last editor**. Clear any detail you want to omit. In the display settings, choose the order, separator, layout, alignment, and whether to show text, icons, or both for each device. Save the widget or click **Create widget** for a new one.
+
+Check **Active** in the widget library to make the widget available for display. In this example, **Page information** is active and the sample text widget is inactive.
+
+{{canvas_handbuch:en:admin:user:widget_bibliothek.png?970|The Widget library with Page information active and Sample notice inactive}}
+
+===== 3. Assign the widget to a footer column =====
+
+  - Under **Layout areas → Footer**, check that the footer is visible on the devices you want to support. Under **Footer columns**, you can name a column **About this page**, for example.
+  - Open **Page layout → Footer** and expand the desired column.
+  - Under **Add content element**, select the **Page information** widget and click **Add**.
+  - Check the **Desktop**, **Tablet**, and **Phone** options in the widget's row. Click **Save visibility** if you change them.
+  - Open a regular wiki page and scroll to the footer. Open a second page and check that the widget shows that page's name.
+
+{{canvas_handbuch:en:admin:user:seiteninformationen_fusszeile.png?1000|The footer in Dark mode showing the wiki page title, last modified date, and last editor}}
+
+===== Try it out =====
+
+Create a wiki test page and paste this example into the editor. After saving, check the footer for the page title and the new modification date.
+
+<code text>
+====== Footer test ======
+
+This page is for testing the page information widget.
+</code>
+
+The following excerpt shows the saved display options for a widget that displays only the modification date.
+
+<code json>
+{
+  "page_info_name": false,
+  "page_info_modified": true,
+  "page_info_editor": false
+}
+</code>
+
+===== Troubleshooting =====
+
+  * **The footer is missing.** Check device visibility for the whole footer, then for the selected column.
+  * **The column is visible, but the widget is missing.** Check the assignment and the **Active** checkbox in the widget library. A widget filter can limit the output to certain pages.
+  * **One detail is missing.** Check the corresponding option in the widget. The modification date is available after the page has been saved.
+  * **The details appear twice.** Check whether the built-in **Page information** element is also assigned to the footer. Remove one of the assignments if needed.

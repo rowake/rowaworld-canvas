@@ -1,0 +1,45 @@
+====== Hide the footer on selected pages, in namespaces, or for user groups ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:fusszeile_ausblendregeln|Deutsch]]
+
+Visibility rules can hide the entire footer in the regular page view. Device settings and content assignments are preserved. A single matching rule is enough to hide the footer.
+
+===== 1. Open the visibility settings =====
+
+  - As an administrator, open **Admin → Template configuration → Layout areas → Footer**.
+  - Expand **Behavior and visibility**. Leave the footer visible and select the device classes you want to support. See [[canvas_handbuch:en:admin:user:footer_device_visibility|Set footer visibility on desktops, tablets, and phones]].
+  - Enter exceptions in the three visibility rule fields below the device options. Separate multiple entries in the same field with commas. Leave a field blank if you do not need that type of exception.
+
+{{canvas_handbuch:en:admin:user:fusszeile_ausblendregeln_einstellungen.png?928|Footer settings showing rules for individual pages, namespaces, and user groups}}
+
+===== 2. Enter the rules you need =====
+
+**Individual pages.** Under **Hide the footer on these pages**, enter complete page IDs including namespaces. This example hides the footer on exactly the two listed pages.
+
+<code text>
+canvas_handbuch:en:admin:user:footer_columns, handbuch:druckansicht
+</code>
+
+**Entire namespaces.** Under **Hide the footer in these namespaces**, enter each namespace without a trailing colon. A rule for ''entwuerfe'' also matches ''entwuerfe:2026:notiz''. The rule ''intern:archiv'' applies to that branch of ''intern'', including its nested namespaces.
+
+<code text>
+entwuerfe, intern:archiv
+</code>
+
+**User groups.** Under **Hide the footer for these user groups**, enter DokuWiki group names. The footer is hidden for a reader who belongs to at least one of the listed groups. Replace the sample names with groups from your wiki.
+
+<code text>
+gastredaktion, praktikanten
+</code>
+
+The three kinds of rules apply independently. On a page in the ''entwuerfe'' namespace, the footer is hidden even for readers outside the two example groups. For a member of ''gastredaktion'', the footer is also hidden on regular articles outside the listed namespaces.
+
+===== 3. Save and check the result =====
+
+Click **Save display** under **Behavior and visibility**. Open an affected wiki page and a comparison page that matches none of the rules. To test a group rule, check the page using an account that belongs to the group and another account outside the listed groups.
+
+With the page rule above, the footer disappears on **Set up a footer with multiple columns**. It remains visible on the handbook overview as long as no other rule applies and the footer has visible content.
+
+{{canvas_handbuch:en:admin:user:fusszeile_ausblendregeln_vergleich.png?1000|Top: the handbook overview with a visible footer. Bottom: the footer columns guide with the footer hidden by a page rule.}}
+
+To remove an exception, delete its entry from the corresponding field and save again. If the footer is still hidden, check the other fields because more than one rule can match. These rules control footer display. DokuWiki access control governs permissions for wiki pages.

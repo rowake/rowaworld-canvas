@@ -1,0 +1,78 @@
+====== Install and update the admin plugin ======
+
+[[canvas_handbuch:en:admin:technical:start|Technical Guide]] · [[canvas_handbuch:de:admin:technik:plugin_installieren_aktualisieren|Deutsch]]
+
+**RoWa Canvas Admin** is the administration plugin for the **RoWa Canvas** template. Install the template and plugin from matching release packages. The public template is installed under ''lib/tpl/rowaworldcanvas/'' and the plugin under ''lib/plugins/rowaworldcanvasadmin/''.
+
+===== Dependencies =====
+
+^ Component ^ When you need it ^
+| **RoWa Canvas** (''rowaworldcanvas'') | Install and activate the matching template before using Canvas administration. The plugin loads PHP files from the template. Use both components from the same release. |
+| **DokuWiki Configuration Manager** (''config'') | Canvas administration uses its PHP classes to read and save settings. The plugin comes with a standard DokuWiki installation. |
+| **DokuWiki Extension Manager** (''extension'') | Use it to install through **Extension Manager**. If it is unavailable, you can unpack the package on the server as described in step 3. |
+
+Bootstrap is bundled with the template. Normal operation requires no additional third-party plugin or template. Wiki pages that use syntax from another plugin, such as Markdown or inclusion of wiki pages, still require that plugin.
+
+RoWa Canvas provides the page layout. RoWa Canvas Admin adds the configuration interface, Canvas wiki syntax, and features such as serving uploaded fonts. Keep the plugin enabled if you use these features.
+
+Some features have additional server requirements: PHP ZIP support for resource packages and OpenType Sanitizer for font validation. See [[canvas_handbuch:en:admin:technical:troubleshooting|Troubleshooting]] for the corresponding checks.
+
+===== 1. Prepare the installation =====
+
+  - Have ''rowaworldcanvas.zip'' and ''rowaworldcanvasadmin.zip'' ready. You need a DokuWiki administrator account and the bundled Configuration Manager plugin.
+  - Before an update, back up your wiki configuration, data, and existing template and plugin directories. If the admin plugin is already running, you can also create a full template configuration backup under [[canvas_handbuch:en:admin:user:backups|Backups]].
+  - Update the matching template and plugin in the same maintenance window. Profiles, backups, and resource files are stored in the wiki data directory. Keep that data when replacing the program files.
+
+===== 2. Install the ZIP in Extension Manager =====
+
+  - In DokuWiki, open **Admin → Extension Manager → Manual Install**.
+  - Under **Upload Extension**, select ''rowaworldcanvasadmin.zip''. To update the same extension, enable **Overwrite existing files** after backing it up. Click **Install**.
+  - Under **Installed Plugins**, check that the plugin is installed and enabled. If the matching template is missing, install ''rowaworldcanvas.zip'' as well. Activate **RoWa Canvas** in the template settings under **Admin → Configuration Settings**.
+
+{{canvas_handbuch:en:technical:template_installation_upload.png?950|Manual Install in Extension Manager with the extension upload form and the overwrite option selected for an update}}
+
+===== 3. Alternative - Unpack the ZIP on the server =====
+
+If the web server cannot install extensions, unpack the ZIP in a separate working directory. This example uses PowerShell. First change to the directory containing the downloaded ZIP, then adjust the wiki path if needed.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$archive = (Resolve-Path -LiteralPath '.\rowaworldcanvasadmin.zip').Path
+$staging = Join-Path ([IO.Path]::GetTempPath()) ('canvas-admin-' + [guid]::NewGuid())
+Expand-Archive -LiteralPath $archive -DestinationPath $staging
+
+$source = Join-Path $staging 'rowaworldcanvasadmin'
+$pluginDirectory = Join-Path $wiki 'lib/plugins'
+$target = Join-Path $pluginDirectory 'rowaworldcanvasadmin'
+if (!(Test-Path -LiteralPath (Join-Path $source 'plugin.info.txt') -PathType Leaf)) {
+    throw 'The ZIP does not contain a complete admin plugin directory.'
+}
+if (!(Test-Path -LiteralPath $pluginDirectory -PathType Container)) {
+    throw 'The plugin directory for the specified wiki is missing.'
+}
+if (Test-Path -LiteralPath $target) {
+    throw 'Back up the old plugin directory outside the wiki before updating.'
+}
+Copy-Item -LiteralPath $source -Destination $target -Recurse -ErrorAction Stop
+</code>
+
+For a manual update, back up the existing plugin directory, move it from ''lib/plugins/'' to the backup location, and then run the copy step. The metadata file should be at ''lib/plugins/rowaworldcanvasadmin/plugin.info.txt''. An extra directory named ''rowaworldcanvasadmin'' in that path means the plugin is nested one level too deep.
+
+===== 4. Check the version and administration interface =====
+
+For a server installation, check the version lines for both components. The public packages store their metadata in the following files:
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$pluginInfo = Join-Path $wiki 'lib/plugins/rowaworldcanvasadmin/plugin.info.txt'
+$templateInfo = Join-Path $wiki 'lib/tpl/rowaworldcanvas/template.info.txt'
+Select-String -LiteralPath $pluginInfo, $templateInfo -Pattern '^version\s+'
+</code>
+
+Open **Admin → Template configuration**. Check that the nine tabs are visible and that tabs such as **General** and **Backups** open. If the configuration entry is missing, check that the plugin is enabled, the correct template is active, and your account has administrator permissions. If a manual update fails, restore the backed-up plugin directory to its original location. If you also updated the template, restore its corresponding version.
+
+{{canvas_handbuch:en:admin:technical:plugin_installation_admin.png?972|The Template configuration screen showing all nine RoWa Canvas Admin tabs}}
+
+===== 5. Import the wiki handbooks =====
+
+The ZIP files contain the wiki handbooks under ''docs/wiki''. To install the wiki pages and images, follow ''docs/wiki/INSTALLATION.txt'' in the template package. The import script creates missing pages and images and reports existing pages that differ so you can review local edits when updating.

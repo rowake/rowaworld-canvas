@@ -1,0 +1,65 @@
+====== Layout areas ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:layoutbereiche|Deutsch]]
+
+As an administrator, open **Admin → Template configuration → Layout areas** to set the width, spacing, and visibility of the wiki page and its areas. To add a menu or widget to an area, use [[canvas_handbuch:en:admin:user:page_layout|Page layout]].
+
+===== Settings overview =====
+
+{{canvas_handbuch:en:admin:user:layoutbereiche_uebersicht.png?1000|The seven panels on the Layout areas tab}}
+
+^ Panel ^ What you can configure ^
+| Entire page | Device breakpoints and the overall layout width, with optional widths for individual device classes. |
+| Header | Visibility and spacing of the area that contains the wiki title, logo, and other assigned elements. |
+| Header navigation | Visibility of the menu bar between the header and the information area. |
+| Information area | Visibility and spacing. Success and error messages still appear above the content when needed. |
+| Content area | Article width, alignment, and spacing. The device settings under **Additional content** control supplementary elements. The wiki article remains visible. |
+| Sidebar | Visibility, position, width, spacing, and behavior when scrolling, expanding, or collapsing. |
+| Footer | Spacing, behavior, rules for hiding the footer, and the number and device visibility of its columns. |
+
+===== Example 1 - Set device breakpoints and overall width =====
+
+  - Open **Entire page → Device breakpoints**. Enter whole pixel values from **320** to **2560**. The desktop breakpoint must be higher than the tablet breakpoint.
+  - For this example, keep **Tablet starts at (px)** at **768** and **Desktop starts at (px)** at **992**. The layout follows the browser window width. Narrowing the window on a desktop computer can switch the wiki to the tablet or phone layout.
+  - Use **Global overall width in pixels (0 for full width)** to limit the width of the entire page layout. Under **Overall width by device**, you can use the global setting, choose full width, or set a custom maximum width for each device class.
+
+This PHP example illustrates how the default breakpoints classify a browser window. Change the actual values in the configuration interface.
+
+{{canvas_handbuch:en:admin:user:layoutbereiche_gesamte_seite.png?970|The Entire page panel showing the standard 768 and 992 pixel breakpoints and a 1200 pixel overall width}}
+
+<code php>
+$windowWidth = 820;
+$tabletStartsAt = 768;
+$desktopStartsAt = 992;
+
+if ($windowWidth >= $desktopStartsAt) {
+    $device = 'Desktop';
+} elseif ($windowWidth >= $tabletStartsAt) {
+    $device = 'Tablet';
+} else {
+    $device = 'Phone';
+}
+// At 820 pixels, the result is "Tablet".
+</code>
+
+===== Example 2 - Center a narrower article =====
+
+  - Open **Content area**. Turn off full content width. Under **Content width by device → Desktop**, select **Custom maximum width** and enter **800 px**.
+  - Set **Content block alignment by device → Desktop** to **Center**. This positions the entire block. The text within the article keeps its current alignment.
+  - Expand **Content spacing by device** if needed. Horizontal padding adds space between the content and the block edges. Vertical margins add space between the block and the areas above and below it.
+  - Select a sample width in **Content width preview** and click **Save layout**. Open a wiki page in a wide browser window to check the result. If less space is available, the block stays within the available width.
+
+<code text>
+Entire page  → Global overall width              1200 px
+Content area → Full content width               Off
+Content area → Content width by device: Desktop Custom maximum width, 800 px
+Content area → Content block alignment: Desktop Center
+</code>
+
+{{canvas_handbuch:en:admin:user:layoutbereiche_inhaltsbereich.png?970|The Content area panel showing centered alignment and a desktop content width limited to 800 pixels}}
+
+===== Check the sidebar and footer =====
+
+Under **Sidebar → Sidebar position by device**, set **Desktop** to **Right**, for example. To use the position from the general sidebar settings, select the option to inherit it. Click **Save layout**. If the sidebar should appear on a particular device, also check its visibility and device mode.
+
+The **Footer** has separate save buttons for behavior and columns. Use the footer settings to configure multiple columns, adjust visibility by device, or hide the footer for selected pages, namespaces, and user groups.

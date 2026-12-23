@@ -1,0 +1,85 @@
+====== Structure text, notices, and instructions ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:texte_hinweise_anleitungen_gliedern|Deutsch]]
+
+Instructions for issuing equipment should be easy to scan. Use headings for topics, paragraphs for explanations, and numbered steps for actions that must happen in order.
+
+===== 1. Structure text with DokuWiki markup =====
+
+Paste the following markup into a test page. Equals signs mark headings, and blank lines separate paragraphs. Two asterisks on each side make a short passage bold. Two single quotes on each side mark the filename as inline code. A greater-than sign at the start of a line creates a quotation.
+
+<code text>
+====== Issue a loan device ======
+
+===== Preparation =====
+
+**Check the inventory number.** The checks are listed in ''checkliste.txt''.
+
+> Return by Friday.
+
+===== Handover =====
+
+  - Set out the device and its accessories.
+  - Record receipt on the handover form.
+</code>
+
+Put two spaces before the hyphen to start a numbered list. Use an asterisk for items that can appear in any order. DokuWiki can use headings to build a [[canvas_handbuch:en:user:create_table_of_contents|table of contents]].
+
+===== 2. Make tips and warnings stand out =====
+
+With **WRAP** installed, you can format notices as boxes. RoWa Canvas uses different colors and icons for different types. Include a visible label such as **Tip**, **Warning**, or **Done** so readers can understand the notice without relying on color.
+
+<code text>
+<WRAP tip>
+**Tip**
+
+Check the device and its accessories together at the collection desk.
+</WRAP>
+
+<WRAP alert>
+**Warning**
+
+Get approval before issuing a device with visible damage.
+</WRAP>
+
+<WRAP canvas-success>
+**Done**
+
+The device and accessories have been recorded on the handover form.
+</WRAP>
+</code>
+
+^ Box ^ When to use it ^
+| ''info'' and ''tip'' | Background information and practical advice |
+| ''important'' and ''alert'' | Important notices, warnings, and errors |
+| ''canvas-success'' | Confirmation that a task is complete |
+| ''canvas-example'', ''canvas-experience'', and ''canvas-notice'' | Examples, lessons learned, and other notices |
+
+The RoWa Canvas template includes the additional styling for these WRAP boxes. If WRAP is unavailable, use a regular paragraph with a bold label.
+
+{{canvas_handbuch:en:user:gliederung_hinweise.png?1000|Tip, Warning, and Done notice boxes in Light mode}}
+
+===== 3. Use Canvas steps for longer instructions =====
+
+A numbered list works well for short actions. With **RoWa Canvas Admin**, use a Canvas step list when a step needs several paragraphs or an image. The ''canvassteps'' element wraps the entire list. Each ''canvasstep'' and ''/canvasstep'' pair creates one numbered step.
+
+<code text>
+<canvassteps>
+<canvasstep>
+**Identify the device**
+
+Find the inventory number on the case and compare it with the handover form.
+</canvasstep>
+<canvasstep>
+**Record the handover**
+
+Enter the date and the recipient's name on the form.
+
+File the form in the equipment handover folder.
+</canvasstep>
+</canvassteps>
+</code>
+
+Open **Preview** and check that both steps are numbered and that the second step's two paragraphs appear under the same number. If the wiki offers **Light** and **Dark** modes, check the page in both.
+
+{{canvas_handbuch:en:user:gliederung_schritte.png?1000|Two numbered Canvas steps in Dark mode with both paragraphs grouped under step two}}

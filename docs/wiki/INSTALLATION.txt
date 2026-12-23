@@ -17,6 +17,9 @@ Alternativ lassen sich die Inhalte von pages nach data/pages und media
 nach data/media kopieren. Behalte dabei den Ordner canvas_handbuch bei
 und überspringe vorhandene Dateien.
 
-Öffne danach im Wiki canvas_handbuch:start.
+Öffne danach im Wiki canvas_handbuch:start zur Sprachauswahl.
+Die deutschen Seiten liegen unter canvas_handbuch:de, die englischen
+unter canvas_handbuch:en. Medien können von beiden Sprachfassungen
+verwendet werden und behalten ihre bisherigen Medien-IDs.
 Falls dein Wiki andere Datenpfade verwendet, kopiere die Dateien manuell
 in die konfigurierten Verzeichnisse für Seiten und Medien.

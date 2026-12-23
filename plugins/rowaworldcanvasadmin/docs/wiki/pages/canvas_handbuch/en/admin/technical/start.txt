@@ -1,0 +1,8 @@
+====== RoWa Canvas Admin - Technical Guide ======
+
+[[canvas_handbuch:en:start|Manuals]] · [[canvas_handbuch:de:admin:technik:start|Deutsch]]
+
+  * [[canvas_handbuch:en:admin:technical:install_update_plugin|Install and update the admin plugin]]
+  * [[canvas_handbuch:en:admin:technical:configuration_files_backups|Configuration, files, and backups]]
+  * [[canvas_handbuch:en:admin:technical:troubleshooting|Troubleshooting]]
+  * [[canvas_handbuch:en:admin:technical:php_admin_workflow|PHP workflow and administration styling]]

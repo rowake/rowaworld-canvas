@@ -1,0 +1,71 @@
+====== Typography ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:typografie|Deutsch]]
+
+As an administrator, open **Admin → Template configuration → Typography** to set the font family, size, and spacing for your wiki. Start with the base font, then adjust individual areas or elements as needed.
+
+===== Settings overview =====
+
+^ Panel ^ What you can configure ^
+| Base font | Choose the font family and fallback font, and review the preview. The **Base typography** panel includes settings for size, weight, spacing, and text alignment, with optional values by device. |
+| Headings | Set the font and spacing for each heading level from **H1 through H6**. You can also add a rule below a heading. |
+| Typography in layout areas | Set the typography for the header, header navigation, information area, content area, sidebar, and footer. The header has separate settings for the wiki title and tagline. |
+| Typography for page elements | Set the typography for elements such as menu links, article links, buttons, tables, lists, quotations, forms, code, notices, and captions. |
+| Check and manage custom fonts | Validate and store your own font files and manage the available font faces. |
+
+===== 1. Choose a font family and fallback font =====
+
+Open **Base font** and select **Source Sans 3 (bundled)**, for example. You can leave **Fallback font** set to **Automatic** or choose a specific fallback. The fallback is used if the selected font is unavailable or lacks a character.
+
+Compare regular, bold, and italic text in the preview, then click **Save base font**.
+
+{{canvas_handbuch:en:admin:user:typografie_grundschrift.png?970|Source Sans 3 selected as the base font with automatic fallback and a text preview}}
+
+===== 2. Adjust the size and spacing of body text =====
+
+Under **Base font**, expand **Base typography**. In **Base values**, try **1.05** for the base font size on wide screens, **400** for font weight, **1.65** for line height, and **1.2** for paragraph spacing. A line height of 1.65 is 1.65 times the font size. The ''rem'' unit is relative to the browser's root element font size.
+
+This CSS example shows how the values work together. In the template configuration, enter only the numbers in the corresponding fields.
+
+<code css>
+.example-text {
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.example-text p {
+    margin-block-end: 1.2rem;
+}
+</code>
+
+To try a fixed font size on phones, open **Values by device** and enter **0.95** for **Phone font size (rem)**. Empty device fields use the base values. Without a font size override for the device, the base font size scales with the browser window width.
+
+Click **Save base typography** and compare the wiki page in a narrow and a wide browser window. **Use defaults** fills the form with its default values. Save again to apply them.
+
+{{canvas_handbuch:en:admin:user:typografie_grundtypografie.png?928|Base typography with example values for font size, line height, and paragraph spacing and a separate font size for phones}}
+
+===== 3. Check headings on a wiki page =====
+
+Open **Headings**. For this example, enter **2.2** for the H1 **Font size (rem)** and **1.6** for H2. Leave the other settings at **Default** or blank to use the defaults for each level. Check the preview and click **Save headings**.
+
+{{canvas_handbuch:en:admin:user:typografie_ueberschriften.png?970|H1 and H2 previews with font sizes of 2.2 and 1.6 rem}}
+
+Use the following DokuWiki markup on a test page to compare headings, body text, and inline code.
+
+<code text>
+====== Check wiki typography ======
+
+This paragraph contains **bold** and //italic// text.
+
+===== Subheading =====
+
+This paragraph shows the space after the heading.
+The value ''1.65'' appears as inline code.
+</code>
+
+To change the appearance of an individual area or element, open **Typography in layout areas** or **Typography for page elements** and save in the relevant panel. For example, you can set a different font for menu links or code while the other content still uses the base font.
+
+===== Use a custom font file =====
+
+Open **Check and manage custom fonts**. Select a WOFF2, WOFF, or TTF file up to 8 MiB and click **Check file**. To use **Store checked font**, provide a font name and license information and make sure the file passes the decoding check. You can then select the font under **Base font** or another typography setting. Add other faces from the same font family to provide bold or italic styles.

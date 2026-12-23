@@ -1,0 +1,63 @@
+====== Check print and HTML output ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:ausdruck_html_ausgabe_pruefen|Deutsch]]
+
+Compare a short inspection guide in three views. Read and edit it in the wiki, check the printed version in print preview, and use the HTML export to reuse the rendered content.
+
+===== 1. Prepare a test page =====
+
+Create a page such as ''pruefanleitung''. Upload a suitable sketch to the ''beispiele'' media namespace or replace the media ID with an existing image. The example uses standard DokuWiki markup.
+
+<code text>
+====== Loan equipment inspection guide ======
+
+===== Procedure =====
+
+  - Record the inventory number on the inspection form.
+  - Check the accessories against the checklist.
+
+{{:beispiele:pruefplatz.png?360&nolink|Sketch with the checklist on the left and the loan device on the right}}
+
+===== Inspection checklist =====
+
+^ Item ^ Result ^
+| Device | Present |
+| Charger | Present |
+</code>
+
+Save the page and check that both steps, the image, and both table rows are visible in the reading view.
+
+{{canvas_handbuch:en:user:ausdruck_html_browser.png?1000|The inspection guide in the Canvas reading view, showing the sidebar, numbered steps, sketch, and checklist}}
+
+===== 2. Check the print version =====
+
+Choose **Print page** in the page tools or open the browser's print preview. Check image legibility, table width, and page breaks. For a multi-page document, check where headings and their content fall across page breaks. Then select a printer or use **Save as PDF** if your browser offers it.
+
+RoWa Canvas uses a light A4 print layout with its own page margins. It hides navigation and controls such as the sidebar and edit buttons. Depending on the wiki settings, the logo, last modified date, source URL, or copyright notice can appear in the print header or below the article. Set the browser's own headers and footers separately in the print dialog.
+
+{{canvas_handbuch:en:user:ausdruck_html_pdf.png?800|Canvas print layout for the inspection guide, with the print header, numbered steps, sketch, and checklist}}
+
+===== 3. Open the HTML export =====
+
+If HTML export is allowed in the wiki, open the page URL with the ''do=export_xhtml'' parameter. In this example, ''pruefanleitung'' is the page ID. Replace the address and page ID with those for your wiki.
+
+<code text>
+http://rowaworld.local/doku.php?id=pruefanleitung&do=export_xhtml
+</code>
+
+DokuWiki returns a complete HTML document. If you only need the rendered page content as an HTML fragment, use ''do=export_xhtmlbody''.
+
+<code text>
+http://rowaworld.local/doku.php?id=pruefanleitung&do=export_xhtmlbody
+</code>
+
+The export includes DokuWiki content such as headings, lists, images, and tables. The Canvas page layout and interactive features, including the table filter, image dialog, and color mode switch, are available in the regular browser view. A standard DokuWiki table of contents can appear in the full export. Use the print view for the Canvas print header. Images in the exported HTML may still reference files in the original wiki. Check that the intended audience can access those files.
+
+{{canvas_handbuch:en:user:ausdruck_html_export.png?1000|The same inspection guide in DokuWiki’s HTML export, with its heading, numbered steps, sketch, and checklist}}
+
+^ What you want to do ^ Output to use ^
+| Read a wiki page and use the Canvas tools | Regular reading view |
+| Print on paper or save a PDF with the Canvas print layout | Browser print preview |
+| Reuse the rendered article as an HTML document or fragment | DokuWiki HTML export |
+
+For more examples of printing tables, see [[canvas_handbuch:en:user:screen_and_print_layout|Screen and print layout]].

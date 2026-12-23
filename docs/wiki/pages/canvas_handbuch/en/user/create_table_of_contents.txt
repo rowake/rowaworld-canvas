@@ -1,0 +1,60 @@
+====== Create a page with a table of contents ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:seite_mit_inhaltsverzeichnis|Deutsch]]
+
+A table of contents lets you jump straight to the section you need on a long page. DokuWiki builds it from the headings. RoWa Canvas styles and positions it according to the wiki configuration.
+
+===== 1. Write the page headings =====
+
+Open a test page for editing and paste the following DokuWiki markup. Use six equals signs on each side for the page title, five for main sections, and four for subsections. In this example, **Accessories** is one level below **Preparation**.
+
+<code text>
+====== Equipment handover ======
+
+Use this guide to issue and take back a loan device.
+
+===== Preparation =====
+
+Check which device is scheduled for handover.
+
+==== Accessories ====
+
+Set out the charger and bag.
+
+===== Handover =====
+
+Record who received the device.
+
+===== Return =====
+
+Check the returned accessories against the handover form.
+</code>
+
+Choose short, distinct headings. Place each subsection under the relevant main section. Bold text at the beginning of a paragraph does not create a table of contents entry.
+
+===== 2. Check the table of contents and try a link =====
+
+Check the heading structure in **Preview**, then save the page and open it in the regular reading view. Find the **Table of contents** and choose **Accessories**. The link should take you to that heading. To share the section directly, copy its link from the table of contents.
+
+{{canvas_handbuch:en:user:inhaltsverzeichnis_seitenleiste.png?1050|The equipment handover page with the desktop sidebar table of contents and the nested Accessories heading}}
+
+===== 3. Check the layout on a narrow screen =====
+
+RoWa Canvas can place the table of contents **in the sidebar**, **above the article**, or **in an expandable overlay below the information area**. Placement and visibility can differ across desktops, tablets, and phones.
+
+If you see a **Table of contents** button, open it and choose a section. If highlighting is enabled, Canvas marks the current section as you scroll. Depending on the settings, links can scroll smoothly, and a table of contents above the article can stay visible while scrolling.
+
+{{canvas_handbuch:en:user:inhaltsverzeichnis_overlay.png?375|The table of contents open below the information area on a phone-width screen}}
+
+===== If the table of contents is missing =====
+
+  - Check that the sections use DokuWiki heading markup.
+  - DokuWiki counts only the configured heading levels. If there are too few eligible headings, the table of contents stays hidden. Ask the wiki administrator to check the minimum number of headings and the included heading levels if needed.
+  - Check whether the table of contents appears in another layout area or is hidden at the current window width.
+  - Look for the following directive in the source. It hides the table of contents for the entire page. Use it when appropriate, for example on a short overview page.
+
+<code text>
+~~NOTOC~~
+</code>
+
+To learn about direct section links and returning to a parent page, see [[canvas_handbuch:en:user:navigate_the_wiki|Navigate the wiki]].

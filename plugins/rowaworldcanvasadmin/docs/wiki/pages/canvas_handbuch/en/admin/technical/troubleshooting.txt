@@ -1,0 +1,72 @@
+====== Troubleshooting ======
+
+[[canvas_handbuch:en:admin:technical:start|Technical Guide]] · [[canvas_handbuch:de:admin:technik:fehler_eingrenzen|Deutsch]]
+
+Start with the message you see and the most recent change. Record the affected tab, the wiki page ID, and the template and plugin versions. For display problems, also note the color mode, browser window width, and user group so you can reproduce the issue.
+
+===== Common causes =====
+
+^ Symptom ^ What to check first ^
+| **Template configuration** is missing or only displays a notice. | Administrator permissions, whether the plugin is enabled, and which template is active. |
+| A field is disabled or its value cannot be saved. | Protected DokuWiki configuration, the form response, and write permissions where relevant. |
+| **ZIP with resources** is unavailable, or an import fails. | PHP ZIP support in the web server, available resources, and the format and template versions in the file. |
+| A custom font cannot be stored. | File format, size, license information, and font decoding in the web server. |
+| A widget, gallery, or image comparison is empty. | Widget ID, publication status, assignment, visibility rules, and media read permissions. |
+
+===== 1. The admin entry is missing or a field is read-only =====
+
+Sign in as an administrator. Under **Admin → Extension Manager → Installed Plugins**, check that the admin plugin is enabled. Under **Admin → Configuration Settings**, check that the matching template is active. An old direct link may still open the plugin when its configuration does not match the currently active template.
+
+This PowerShell example checks the expected metadata files and prints their version lines. Adjust the wiki path before running it.
+
+{{canvas_handbuch:en:admin:technical:fehler_template_inaktiv.png?1000|The Template configuration notice shown when the active template is not RoWa Canvas}}
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$files = @(
+    (Join-Path $wiki 'lib/plugins/rowaworldcanvasadmin/plugin.info.txt')
+    (Join-Path $wiki 'lib/tpl/rowaworldcanvas/template.info.txt')
+)
+foreach ($file in $files) {
+    if (Test-Path -LiteralPath $file -PathType Leaf) {
+        Select-String -LiteralPath $file -Pattern '^version\s+'
+    } else {
+        Write-Warning "File not found: $file"
+    }
+}
+</code>
+
+If only one field is read-only, check whether it is set in ''conf/local.protected.php'' or another protected configuration file. If several forms fail to save, read the message in the admin interface and check whether the PHP web process can write to the active local configuration file and its directory. See [[canvas_handbuch:en:admin:technical:configuration_files_backups|Configuration, files, and backups]] for file locations.
+
+===== 2. Check ZIP availability or an import failure =====
+
+If a backup has no available logos or fonts, **Download JSON** is still available. The backup list shows a message explaining that there are no resources for ZIP export.
+
+{{canvas_handbuch:en:admin:technical:fehler_zip_ressourcen.png?940|A saved backup with Download JSON available and a notice that there are no logos or fonts for ZIP export}}
+
+If ZIP features are unavailable across the interface, check whether the ZIP extension is loaded in the PHP instance used by the web server. These PowerShell commands check PHP on the command line. The web server may use a different PHP configuration.
+
+<code powershell>
+php --ini
+php -m | Select-String -Pattern '^zip$'
+</code>
+
+If a backup is reported as incompatible, you can inspect its JSON header without printing the saved settings. Run the following command from the directory containing the sample file.
+
+<code powershell>
+Get-Content -LiteralPath './sample-color-backup.json' -Raw |
+    ConvertFrom-Json |
+    Select-Object format_version, template, template_version
+</code>
+
+RoWa Canvas **1.0.3** also accepts backups from **1.0.2** in format **1**. Import keeps the original version value. [[canvas_handbuch:en:admin:user:design_profiles|Design profiles]] have their own import rules. Use a compatible export and keep its version field intact. For an import example, see [[canvas_handbuch:en:admin:user:backups|Backups]].
+
+===== 3. Check font imports and missing content =====
+
+Under **Check and manage custom fonts**, start by checking the file format, file size, font name, and license information. If the interface displays **The configured decoding check is unavailable.**, check ''ROWAWORLD_OTS_BINARY'' in the PHP web process environment. Its value must point to an executable OpenType Sanitizer binary. The PHP process also needs ''proc_open'' and access to its temporary directory.
+
+{{canvas_handbuch:en:admin:technical:fehler_schriftpruefung.png?950|Typography settings showing the decoding check unavailable message after checking a font file}}
+
+If a widget or media item is missing, check the **Widget library** and then **Page layout**. Compare the widget ID in the wiki markup with the actual widget ID. Check publication status, assignment, device visibility, and page, namespace, and group filters. Open the media item using the account that experiences the issue to check whether that account can read it.
+
+If the interface shows a generic error, look up the recorded time in the DokuWiki error log or the PHP web server error log. With the default data paths, DokuWiki error logs are under ''data/log/error/''. When asking for help, include the affected action, the versions, and the relevant message. Remove personal data, credentials, and security tokens from any excerpts.

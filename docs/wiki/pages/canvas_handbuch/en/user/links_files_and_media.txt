@@ -1,0 +1,57 @@
+====== Links, file references, and media ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:links_dateiverweise_medien|Deutsch]]
+
+A service page can link to another wiki page, an external website, or a file. You can also play supported audio and video formats directly in the article.
+
+===== 1. Link to wiki pages and external websites =====
+
+Put the destination and descriptive link text in double square brackets, separated by a vertical bar. The first example uses a wiki page ID and the second uses a web address. Replace both destinations with the ones you want to use.
+
+<code text>
+[[service:kontakt|Contact the service team]]
+[[https://example.org/handbuch|Open the external handbook]]
+</code>
+
+RoWa Canvas shows links to missing wiki pages with a dashed underline and marks external HTTP and HTTPS links with an icon. Try both links after saving. The wiki administrator can configure whether links open in a new tab.
+
+===== 2. Link to a local file =====
+
+Upload the PDF in the Media Manager. If it is in the ''beispiele'' namespace, the following markup references the media ID ''beispiele:abholschein.pdf''. The leading colon makes the path independent of the current page's namespace. The text after the vertical bar becomes the link label.
+
+<code text>
+{{:beispiele:abholschein.pdf|Open the collection slip}}
+</code>
+
+Depending on the browser, the file opens directly or downloads. If the administrator enabled Canvas file details, the link can also show the file format and size. DokuWiki checks media permissions. Test restricted links with an account that should be able to access the file.
+
+{{:canvas_handbuch:en:user:links_dateiverweise.png?800&nolink|Internal link, external link, and PDF link with file details}}
+
+===== 3. Embed audio and video =====
+
+Upload the files in the Media Manager and replace the media IDs in these examples. Supported formats display a player. Use the preview to see how the browser presents the media.
+
+<code text>
+{{:beispiele:kurzhinweis.wav|Short collection instructions}}
+{{:beispiele:geraet-erstellen.mp4|Setup video}}
+</code>
+
+Provide a transcript for important audio. For instructional videos, captions or a short description of the steps help readers who cannot hear the audio.
+
+{{:canvas_handbuch:en:user:medien_lokal_audio.png?800&nolink|Embedded audio player and transcript}}
+
+===== 4. Ask before loading external media =====
+
+With RoWa Canvas Admin enabled and the matching template active, Canvas initially shows a placeholder with the provider's name for supported external media. Click **Show consent options** to open the prompt. Canvas contacts the external provider for that media item only after you click **Load external media**. **Cancel** closes the prompt and keeps the media blocked.
+
+{{:canvas_handbuch:en:user:medien_extern_freigabe.png?800&nolink|Consent options before loading external media from example.org}}
+
+The first example uses a direct image URL. The second uses Canvas markup for an external video. Replace the placeholder image URL with the address of the actual image file. The ''canvasvideo'' markup supports common YouTube and Vimeo URLs.
+
+<code text>
+{{https://example.org/bilder/arbeitsplatz.png?nolink|Workstation image from an external provider}}
+
+<canvasvideo>https://vimeo.com/76979871|Example video showing how to use the equipment</canvasvideo>
+</code>
+
+Use a link if readers only need to open a file. For images with alternative text or visible descriptions, see [[canvas_handbuch:en:user:add_image_with_description|Add an image with a description]].

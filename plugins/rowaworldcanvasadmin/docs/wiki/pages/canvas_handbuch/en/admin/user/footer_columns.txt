@@ -1,0 +1,39 @@
+====== Set up a footer with multiple columns ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:fusszeile_spalten|Deutsch]]
+
+In this example, the footer has two columns. **About this page** shows page information. **Quick links** contains links and appears on tablets and desktops. On phones, only the first column is visible.
+
+===== 1. Create the columns =====
+
+  - As an administrator, open **Admin → Template configuration → Layout areas → Footer**.
+  - Under **Behavior and visibility**, check that the footer is enabled for the device classes you want to support.
+  - Open **Footer columns**, set **Number of columns** to **2**, and save. You can then name both columns.
+  - Enter **About this page** and **Quick links** as the column names. Clear the **Phone** checkbox for **Quick links** and save the column settings.
+
+{{canvas_handbuch:en:admin:user:fusszeile_spalten.png?928|Two footer columns named About this page and Quick links, with Phone unchecked for Quick links}}
+
+===== 2. Assign content =====
+
+  - Open **Page layout → Footer**. Expand **About this page** and add the **Page information** widget. See [[canvas_handbuch:en:admin:user:footer_page_information|Show page information in the footer]] for instructions on creating it.
+  - Expand **Quick links** and add a navigation menu or a link list widget.
+  - If a column contains several elements, use the arrows in the table to reorder them. To move an element to another column, select a destination and click **Move**.
+
+{{canvas_handbuch:en:admin:user:fusszeile_zuordnung.png?928|The Page information widget assigned to the first footer column, with all three device options checked}}
+
+===== Link list widget example =====
+
+In the **Widget library**, choose **Link list**. Each line contains the link text, a vertical bar, and the destination. Paste these lines into the text field if the wiki pages exist:
+
+<code text>
+Home | wiki:start
+RoWa Canvas handbooks | wiki:canvas_handbuch:de:start
+</code>
+
+The ''wiki:'' prefix marks an internal link. For the home page, put your wiki's home page ID after the prefix. This example uses ''start''.
+
+===== 3. Check the layout =====
+
+Open a regular wiki page and check the footer in both a wide and a narrow browser window. When two columns are visible on phones, they stack vertically.
+
+If an element is missing, check its device visibility at all three levels: the **footer**, the **column**, and the **content element**. If you later remove a column that contains elements, select a remaining column to receive them.

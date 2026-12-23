@@ -1,0 +1,8 @@
+====== RoWa Canvas - Technical Guide ======
+
+[[canvas_handbuch:en:start|Manuals]] · [[canvas_handbuch:de:technik:start|Deutsch]]
+
+  * [[canvas_handbuch:en:technical:install_update_template|Install and update the template]]
+  * [[canvas_handbuch:en:technical:configuration_files_and_settings|Configuration, files, and settings]]
+  * [[canvas_handbuch:en:technical:php_workflow_and_css_structure|PHP workflow and CSS structure]]
+  * [[canvas_handbuch:en:technical:troubleshooting|Troubleshooting]]

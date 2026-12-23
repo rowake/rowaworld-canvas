@@ -1,0 +1,47 @@
+====== Create a navigation menu and assign it to the footer ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:navigationsmenue_fusszeile|Deutsch]]
+
+In this example, you create a **Quick links** menu with links to the home page and the RoWa Canvas handbooks, then assign it to a footer column. Later edits to the menu update its links wherever it is assigned.
+
+===== 1. Create a menu =====
+
+  - Sign in as an administrator and open **Admin → Template configuration → Content elements → Navigation menus**.
+  - Enter **Quick links** as the **Menu name** and click **Create menu**.
+  - Expand the new menu and check that it is **Active**.
+
+===== 2. Add links =====
+
+  - In the form below the existing menu entries, enter the text that readers will click in **Link text**.
+  - Set **Link type** to **Wiki page**. Enter the page ID and click **Add entry**.
+  - Repeat for the second link. Leave **Parent entry** set to **Top level** for both links.
+
+==== Example destinations ====
+
+Enter the page ID for an internal wiki page. For the link labeled **RoWa Canvas handbooks**, use:
+
+<code text>
+canvas_handbuch:de:start
+</code>
+
+For the link labeled **Home**, use ''start'' in a default installation. If your wiki uses a different home page ID, enter that ID.
+
+For a web address, select **External link** and enter the full URL. For example:
+
+<code text>
+https://example.org/hilfe
+</code>
+
+{{canvas_handbuch:en:admin:user:navigationsmenue_eintrag.png?897|The Add entry form with the RoWa Canvas handbooks link text and its wiki page ID}}
+
+===== 3. Assign the menu to a footer column =====
+
+  - Open **Page layout → Footer** and expand the desired column, such as **Quick links**. If you have not set up any columns, follow [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]].
+  - Under **Add content element**, select the **Quick links** navigation menu and click **Add**.
+  - Check the device visibility settings in the menu's row. If you change any checkboxes, click **Save visibility**.
+
+{{canvas_handbuch:en:admin:user:navigationsmenue_zuordnung.png?928|Handbook navigation assigned to the Quick links footer column and enabled for all three device classes}}
+
+===== 4. Check the result =====
+
+Open a regular wiki page, scroll to the footer, and try both links. If the menu is missing, check that it is active and that the **footer**, **column**, and **menu** are all visible for the device you are testing. Readers need permission to open the linked wiki pages.

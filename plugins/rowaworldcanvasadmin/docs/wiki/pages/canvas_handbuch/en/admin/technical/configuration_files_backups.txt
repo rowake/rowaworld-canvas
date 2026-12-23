@@ -1,0 +1,65 @@
+====== Configuration, files, and backups ======
+
+[[canvas_handbuch:en:admin:technical:start|Technical Guide]] · [[canvas_handbuch:de:admin:technik:konfiguration_dateien_sicherungen|Deutsch]]
+
+RoWa Canvas Admin saves template settings through DokuWiki's configuration manager. Design profiles, backups, and imported resources are stored in the wiki's metadata directory. For a migration or a full recovery, you need both the wiki configuration and its data.
+
+===== 1. Where are settings stored? =====
+
+Paths in the table are relative to the DokuWiki installation directory and assume the default data locations. A custom configuration cascade or metadata directory can change the actual paths.
+
+^ File or directory ^ Contents ^
+| ''conf/local.php'' | Saved local DokuWiki and template settings. The public RoWa Canvas template uses the ''rowaworldcanvas'' key under ''tpl''. |
+| ''conf/local.protected.php'' | Protected DokuWiki settings. Template values set here are read-only in the admin interface. |
+| ''lib/tpl/rowaworldcanvas/conf/default.php'' | Bundled default values. |
+| ''lib/tpl/rowaworldcanvas/conf/metadata.php'' | Types and other constraints for configuration fields. |
+| ''data/meta/rowaworldcanvas/design-profiles.php'' | Saved design profiles and custom design templates. |
+| ''data/meta/rowaworldcanvas/backups/'' | Locally stored template backups. |
+| ''data/meta/rowaworldcanvas/logos/'' and ''data/meta/rowaworldcanvas/fonts/'' | Logos and custom fonts stored by Canvas. |
+| ''data/pages/'' and ''data/media/'' | Wiki pages and regular wiki media, including media referenced by widgets or profile preview images. |
+
+A saved color value in ''conf/local.php'' might look like this. For routine changes, use **Colors → Base colors** so the plugin validates your input when you save.
+
+<code php>
+$conf['tpl']['rowaworldcanvas']['color_base_light_background'] = '#F4F7FB';
+</code>
+
+The following PowerShell example lists existing files and directories without displaying configuration values. Adjust the wiki path and, if necessary, the metadata path. The resource directories are created when first used.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$meta = Join-Path $wiki 'data/meta/rowaworldcanvas'
+$paths = @(
+    (Join-Path $wiki 'conf/local.php')
+    (Join-Path $wiki 'conf/local.protected.php')
+    (Join-Path $meta 'design-profiles.php')
+    (Join-Path $meta 'backups')
+    (Join-Path $meta 'logos')
+    (Join-Path $meta 'fonts')
+)
+foreach ($path in $paths) {
+    if (Test-Path -LiteralPath $path) {
+        Get-Item -LiteralPath $path | Select-Object FullName, LastWriteTime
+    }
+}
+</code>
+
+===== 2. Use design profiles and backups =====
+
+A **design profile** stores selected design settings. Under **Design profiles → Design profile scope**, you can see which settings are included and which local resources are referenced. A **full template backup** captures the template configuration and the collection of design profiles and custom templates. It is useful before changing menus, widgets, or layout assignments.
+
+{{canvas_handbuch:en:admin:technical:konfiguration_profilumfang.png?972|Design profile scope showing the included setting groups and the local resources section}}
+
+Manage local backups on the **Backups** tab. Use **Download JSON** to keep a copy outside the wiki. JSON contains settings and resource references. A ZIP export can also include selected logos and fonts when they are available. Back up wiki pages, regular wiki media, and user accounts as part of your DokuWiki backup. When migrating, save the active configuration and data directories together so referenced media remain available.
+
+===== 3. Automatic backups and restoration =====
+
+Under **Backups → Automatic backup**, you can enable backups before saving template settings and set the maximum number to retain. If the limit is exceeded, the oldest eligible automatic backups are removed. Manual, imported, and protected backups are excluded from this cleanup.
+
+{{canvas_handbuch:en:admin:technical:konfiguration_sicherungspolitik.png?972|Automatic backup enabled before saving template settings, with a retention limit of ten}}
+
+Before restoring, open **Review restore**. The preview shows differences and protected values. Select the sections you want to restore. The template creates a backup before applying the changes. If the configuration has changed since you opened the preview, open it again before restoring.
+
+{{canvas_handbuch:en:admin:technical:konfiguration_geschuetzter_wert.png?970|The restore preview lists the light background color under Changed settings and the maximum content width under Protected settings}}
+
+Version **1.0.3** supports restoring backups from **1.0.2** in backup format 1. For a practical guide with an importable JSON example, see [[canvas_handbuch:en:admin:user:backups|Backups]] in the Admin User Guide.

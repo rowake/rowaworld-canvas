@@ -1,0 +1,42 @@
+====== General ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:allgemein|Deutsch]]
+
+The **General** tab controls which details appear beside local file links and what is included when a wiki page is printed. As an administrator, open **Admin → Template configuration → General**.
+
+===== Show the file format and size =====
+
+  - Open **File links**.
+  - Choose whether to show or hide **Show file format on local file links** and **Show file size on local file links**.
+  - Click **Save settings**, then open a wiki page that contains a file link.
+
+{{canvas_handbuch:en:admin:user:allgemein_dateiverweise.png?970|The File links panel with both the file format and file size set to Visible}}
+
+Upload a PDF in the Media Manager to try this out. Replace the media ID in the following DokuWiki example with the ID of your file.
+
+<code text>
+{{:handbuch:abholschein.pdf|Collection slip}}
+</code>
+
+When both options are enabled, you might see **Collection slip** followed by ''(PDF, 20 KB)''. The size depends on the file. RoWa Canvas adds these details to links to existing local files that the reader can access. External links and files the reader cannot access are displayed without these details.
+
+===== Configure the print view =====
+
+  - Open **Print view**.
+  - Choose whether to include **Logo in print**, **Last modified date in print**, and **Source URL in print**. The logo option requires an available wiki logo.
+  - For the last modified date, source URL, and copyright notice, choose **In the print header** or **Below the page content**.
+  - To add a custom notice, enter it in **Custom print copyright text**, then click **Save print options**.
+
+{{canvas_handbuch:en:admin:user:allgemein_druckansicht.png?970|The Print view panel with the source URL in the print header and the copyright notice below the page content}}
+
+<code text>
+© Example Editorial Team
+</code>
+
+If you leave the field blank, the print view uses the copyright text from the footer. If there is no footer copyright text, it displays the copyright symbol and the wiki title.
+
+Open a regular wiki page and choose **Print page** from the page tools, or open your browser's print preview. Check that the selected details appear where you expect them. **Use default values** fills the form with the defaults. Click **Save print options** to apply them.
+
+===== Open the widget library =====
+
+The **Widget library** link below the settings takes you directly to the library on the [[canvas_handbuch:en:admin:user:content_elements|Content elements]] tab.

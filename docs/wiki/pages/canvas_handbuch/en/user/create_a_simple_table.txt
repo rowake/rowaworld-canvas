@@ -1,0 +1,46 @@
+====== Create a simple table ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:eine_einfache_tabelle_schreiben|Deutsch]]
+
+A table makes similar entries easy to compare. In this example, a workshop records a task, the team responsible, and the status on each row.
+
+===== 1. Add column headings and rows =====
+
+Open a test page for editing and paste this DokuWiki markup. This table works with standard DokuWiki.
+
+<code text>
+^ Task ^ Team ^ Status ^
+| Check the accessories | Technical | Done |
+| Confirm the appointment | Service | Open |
+| Record the handover | Service | Done |
+</code>
+
+Use ''^'' before, between, and after the column headings. Use ''|'' for data cells. Each row has three cells in this example. Keep the table rows together without blank lines. If a value is missing, enter ''-'' in the cell. Select **Preview**, check that each value is under the right heading, and save the page.
+
+{{canvas_handbuch:en:user:tabelle_einfach.png?1000|A DokuWiki table with three columns and three workshop tasks}}
+
+===== 2. Read wide tables on narrow screens =====
+
+Narrow the browser window. If the table is wider than the article, RoWa Canvas lets you scroll horizontally within the table. On a phone, swipe across the table. On a desktop, press Tab to focus the scrollable area, then use the arrow keys. Short headings and concise entries make tables easier to read without scrolling.
+
+{{canvas_handbuch:en:user:tabelle_schmal.png?375|A wider workshop inventory table in a horizontally scrollable area on a phone-width screen}}
+
+===== 3. Add sorting, a filter, and a table caption =====
+
+If **WRAP** is enabled, wrap the table as shown below. The visible caption uses ''canvascaption'', which requires **RoWa Canvas Admin**. Omit the caption line if that plugin is unavailable.
+
+<code text>
+<WRAP canvas-table-sort canvas-table-filter>
+<canvascaption>Equipment handover checklist</canvascaption>
+^ Task ^ Position ^ Team ^ Status ^
+| Check the accessories | 10 | Technical | Done |
+| Confirm the appointment | 2 | Service | Open |
+| Record the handover | 1 | Service | Done |
+</WRAP>
+</code>
+
+Click **Position** to sort by number. In ascending order, the values appear as 1, 2, and 10. Click again to reverse the order. Enter ''Service'' in the filter field. Canvas displays the two rows that contain that text. Clear the filter to show all rows again.
+
+{{canvas_handbuch:en:user:tabelle_sortiert_gefiltert.png?1000|The captioned table sorted by Position and filtered to the two Service rows}}
+
+For sorting, use exactly one header row and the same number of separate cells in every row. Merged cells can prevent sorting. Sorting and filtering change the current view. The printed table also includes rows hidden by the on-screen filter. See [[canvas_handbuch:en:user:screen_and_print_layout|Screen and print layout]].

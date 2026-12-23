@@ -1,0 +1,70 @@
+====== PHP workflow and administration styling ======
+
+[[canvas_handbuch:en:admin:technical:start|Technical Guide]] · [[canvas_handbuch:de:admin:technik:php_ablauf_administration|Deutsch]]
+
+This chapter follows a setting from the administration interface to the rendered wiki page. The example uses **General → File links**, where you choose whether the format and size appear beside a local file link.
+
+===== 1. Which files handle each task? =====
+
+^ File ^ Role ^
+| ''lib/plugins/rowaworldcanvasadmin/admin.php'' | ''html()'' builds the tabs and forms. ''handle()'' processes submitted forms. |
+| ''lib/plugins/rowaworldcanvasadmin/action.php'' | Registers handlers for DokuWiki events, including the handler that processes file links when wiki content is rendered. |
+| ''lib/plugins/rowaworldcanvasadmin/lang/de/lang.php'' and ''lang/en/lang.php'' | Interface labels, help text, and messages. |
+| ''lib/plugins/rowaworldcanvasadmin/js/'' | Browser features such as previews and the widget's **Active** checkbox. |
+| ''lib/tpl/rowaworldcanvas/main.php'' and ''css/admin.css'' | Load the admin styles and scope the CSS rules to the intended area. |
+| ''lib/tpl/rowaworldcanvas/php/'' | Shared PHP functions for features such as file links, widgets, and backups. |
+
+These paths refer to the public installation packages. See [[canvas_handbuch:en:admin:technical:configuration_files_backups|Configuration, files, and backups]] for the location of saved settings.
+
+===== 2. Example - Save file link settings =====
+
+  - When you open **General**, ''html()'' renders the relevant panels. ''showPageInfoSettings()'' reads the saved values and displays the file format and size controls. Protected fields are disabled.
+  - Clicking **Save settings** submits the form values by POST to ''handle()''. The form includes a DokuWiki security token. PHP checks administrator permissions and the token before processing any changes.
+  - ''saveNavigationFields()'' checks the allowed fields and values. The format and size switches accept **0** and **1**. Protected values are skipped.
+  - If a value changes, DokuWiki's configuration manager saves it. If automatic backups before saving are enabled, a backup is created first. After a successful save, PHP redirects back to **File links**.
+
+These excerpts show what to look for in ''admin.php''. The helper outputs the security token field. The save button supplies the action name.
+
+{{canvas_handbuch:en:admin:technical:php_admin_dateiverweise.png?1000|The File links panel with an editable file format setting and a protected file size setting}}
+
+<code php>
+formSecurityToken();
+</code>
+
+<code html>
+<button class="btn btn-primary" name="canvas_save_page_info" value="1">
+    Save settings
+</button>
+</code>
+
+On a regular wiki page, ''action.php'' handles the ''TPL_CONTENT_DISPLAY'' event and calls ''canvasRenderFileLinks()'' from ''php/file-links.php''. The function reads the saved switches and adds format or size only for existing local files that the reader can access. Checking these two steps helps determine whether a problem occurs when saving or when rendering the page.
+
+===== 3. Scope CSS rules to the administration interface =====
+
+''main.php'' loads ''css/admin.css'' in the admin view. The ''data-canvas-admin'' attribute marks general admin content. The RoWa Canvas configuration also sets ''data-canvas-admin-content'', which you can use to scope rules to its settings panels. This shortened example shows the pattern:
+
+<code css>
+[data-canvas-admin-content] .canvas-settings-section {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--canvas-admin-surface);
+}
+</code>
+
+The variables follow the active Bootstrap color scheme. Check visual changes in **Light** and **Dark** modes and at narrow window widths. Put interface labels in the language files so both languages describe the same controls.
+
+===== 4. Example - The Active checkbox for a widget =====
+
+In the **Widget library**, JavaScript handles changes to the **Active** checkbox. The script ''js/widget-search.js'' uses the same POST form as the activation action under **Manage**. The stored form value is called ''inactive'', so a checked **Active** checkbox sends ''0''.
+
+{{canvas_handbuch:en:admin:technical:php_admin_widgetaktiv.png?1000|The Widget library in Dark mode with Workshop notice active and Seasonal notice inactive}}
+
+<code javascript>
+activity.addEventListener('change', () => {
+    form.elements.namedItem('canvas_widget[inactive]').value =
+        activity.checked ? '0' : '1';
+    form.requestSubmit(submit);
+});
+</code>
+
+The checkbox submits the form. Server-side PHP determines whether the change is permitted and saves it when appropriate. If the display stays the same after a click, first check the message in the admin interface and the response to the form submission.

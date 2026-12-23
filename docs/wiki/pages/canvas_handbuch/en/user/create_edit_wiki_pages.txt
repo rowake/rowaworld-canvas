@@ -1,0 +1,81 @@
+====== Create and edit wiki pages ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:wiki_seiten_erstellen_bearbeiten|Deutsch]]
+
+In this chapter, you create a page for an equipment handover, preview it, and save it. The first example uses standard DokuWiki markup.
+
+===== 1. Create a page =====
+
+  - Open an existing overview page where you want to link to the new page. Choose **Edit this page** if it is available.
+  - Add the following link and save the overview page. Use a different namespace if ''werkstatt'' is already reserved for other content in your wiki.
+  - Open the **Equipment handover** link. If the destination page does not exist and you have permission to create it, choose **Create this page**.
+
+<code text>
+[[werkstatt:geraeteuebergabe|Equipment handover]]
+</code>
+
+''werkstatt'' is the namespace, ''geraeteuebergabe'' is the page within it, and **Equipment handover** is the link text. A new page may show a **404 – Page not found** notice. If the page already exists, the link opens the existing article.
+
+{{canvas_handbuch:en:user:wiki_seite_erstellen.png?950|RoWa Canvas shows Create this page when the example page does not exist}}
+
+===== 2. Add markup and check the preview =====
+
+Paste the following markup into the editor. The equals signs mark the page title and section headings. Two spaces followed by an asterisk start a list item.
+
+<code text>
+====== Equipment handover ======
+
+Use this checklist before issuing a loan device.
+
+===== Preparation =====
+
+  * Check the inventory number
+  * Set out the charger and bag
+
+===== Handover =====
+
+  * Check the accessories together
+  * Record who received the device
+
+===== Return =====
+
+Record the return date and storage location.
+</code>
+
+Choose **Preview** to check the headings, spacing, and lists before saving. Under **Edit summary**, describe what you changed, for example ''Added a handover checklist'', then click **Save**.
+
+{{canvas_handbuch:en:user:wiki_seite_editor.png?950|English DokuWiki editor with the equipment handover example and the Save and Preview buttons}}
+
+===== 3. Edit an existing page =====
+
+Open the article and choose **Edit this page**. If DokuWiki shows an **Edit** button for a section, use it to open that section directly. Preview the changes, then save them with a short summary. To open earlier revisions, choose **Old revisions** in the page tools if it is available.
+
+If a button is missing, sign in if necessary and check whether you have permission to create or edit pages in that namespace. DokuWiki controls permissions. The location of the tools depends on the Canvas configuration.
+
+===== What RoWa Canvas provides =====
+
+^ Feature ^ How to use it ^
+| **Edit action in the page layout** | RoWa Canvas can place the action for creating or editing a page above the article. |
+| **Table of contents in different locations** | When there are enough headings, you can jump straight to a section. Depending on the configuration, the table of contents appears in the sidebar, above the article, or as an expandable overlay below the information area. |
+| **Layout for narrow windows** | Check tables, images, and navigation at phone widths. Depending on the configuration, you can open the sidebar with a button. |
+| **Color mode and print view** | If the color mode switch is available, check the article in **Light** and **Dark** modes. Use **Print page** in the page tools or the browser's print preview to review the printed output. |
+| **Canvas step lists** | With RoWa Canvas Admin, you can present detailed instructions as numbered steps. |
+
+If RoWa Canvas Admin is active, replace the simple list under **Handover** with the following markup. In the preview, both steps should be numbered.
+
+<code text>
+<canvassteps>
+<canvasstep>
+**Check the accessories**
+
+Check the charger and bag against the handover form.
+</canvasstep>
+<canvasstep>
+**Record who received the device**
+
+Write down who received the equipment.
+</canvasstep>
+</canvassteps>
+</code>
+
+{{canvas_handbuch:en:user:wiki_seite_ergebnis.png?1050|The finished equipment handover page with a table of contents and numbered Canvas steps}}

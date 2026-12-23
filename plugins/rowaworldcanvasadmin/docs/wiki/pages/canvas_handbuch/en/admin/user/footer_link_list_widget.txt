@@ -1,0 +1,43 @@
+====== Create a link list widget and assign it to the footer ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:linklisten_widget_fusszeile|Deutsch]]
+
+Use a link list widget to offer a short list of useful links in the footer. This example creates a **Quick links** widget with links to the RoWa Canvas handbooks and an external help page.
+
+===== 1. Create a link list =====
+
+  - As an administrator, open **Admin → Template configuration → Content elements → Widget library**.
+  - Open **New widget**. Enter **Quick links** as the **Name** and choose **Link list** as the **Widget type**.
+  - Enter **RoWa Canvas handbooks** as the **Label** for the first link. Select **Wiki page** as the **Target type** and enter ''canvas_handbuch:de:start'' in **Wiki page ID**.
+  - Click **Add link** to add another row. Enter **External help** as the label, select **Web address**, and enter a complete HTTP or HTTPS address.
+  - Click **Create widget**, then check that **Active** is selected for the widget in the library.
+
+==== Example destinations ====
+
+Enter the page ID in **Wiki page ID**:
+
+<code text>
+canvas_handbuch:de:start
+</code>
+
+In **HTTP or HTTPS address**, enter the full URL. Replace the placeholder below with the URL of your help page:
+
+<code text>
+https://example.org/hilfe
+</code>
+
+{{canvas_handbuch:en:admin:user:linklisten_widget_anlegen.png?1000|The Quick links widget editor with an internal wiki page ID and an external HTTPS address}}
+
+===== 2. Add the link list to the footer =====
+
+  - Open **Page layout → Footer** and expand the desired column. To create a column, see [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]].
+  - Under **Add content element**, select the **Quick links** widget and click **Add**. It appears in the table as **Widget – Link list**.
+  - Check the **Desktop**, **Tablet**, and **Phone** options. Click **Save visibility** if you make changes.
+
+{{canvas_handbuch:en:admin:user:linklisten_widget_zuordnung.png?928|The Quick links widget assigned to the footer and enabled for desktop, tablet, and phone}}
+
+===== 3. Check the links =====
+
+Open a regular wiki page, scroll to the footer, and try the links. If the entire list is missing, check that the widget is active and that the footer, column, and widget are all visible on the device you are testing. If only an internal link is missing, check that the destination page exists and that the intended readers can access it.
+
+To update the links later, open **Manage → Edit widget**, make your changes, and click **Publish changes**. To maintain a shared navigation menu across layout areas, see [[canvas_handbuch:en:admin:user:footer_navigation_menu|Create a navigation menu and assign it to the footer]].

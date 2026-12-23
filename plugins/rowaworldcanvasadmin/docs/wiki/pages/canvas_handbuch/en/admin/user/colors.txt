@@ -1,0 +1,60 @@
+====== Colors ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:farben|Deutsch]]
+
+As an administrator, open **Admin → Template configuration → Colors**. Start with the color mode and base colors. To adjust a single area, such as the footer, open its layout color panel.
+
+===== Settings overview =====
+
+^ Panel ^ What you can configure ^
+| Color mode | Choose the available modes, the default mode, and whether readers can switch modes. |
+| Base colors | Set primary, secondary, text, background, and border colors for light and dark modes. |
+| Layout area colors | Set colors for the header, header navigation, information area, content area, sidebar, and footer. |
+| Signal colors | Set colors for information, success, warning, and error messages. Use the preview to check how well text and icons stand out against each background. |
+| Element colors | Set colors for individual elements such as links, tables, buttons, input fields, and code blocks. |
+
+===== 1. Set the color mode =====
+
+Open **Color mode**. Under **Available color modes**, enable the modes you want to offer. **Automatic** follows the browser or operating system color preference. Keep at least one mode enabled and select an enabled mode as the **Default color mode**.
+
+Use **Allow personal color mode** to let readers choose their own mode. **Show the color mode switch** adds a selector to wiki pages when personal choice is enabled and at least two modes are available. Click **Save color mode**, then open a regular wiki page and check that it offers the expected options.
+
+{{canvas_handbuch:en:admin:user:farben_farbmodus.png?970|All three color modes available with Light selected as the wiki default}}
+
+===== 2. Set base colors for light and dark modes =====
+
+Open **Base colors** and use the color picker or enter a value in ''#RRGGBB'' format. Choose a background and text color for **Light** and **Dark**. To try the following example, copy the color values into the corresponding fields.
+
+<code css>
+/* Light */
+.example-light {
+    background-color: #F4F7FB;
+    color: #243247;
+}
+
+/* Dark */
+.example-dark {
+    background-color: #18212B;
+    color: #EAF0F6;
+}
+</code>
+
+The CSS property ''background-color'' corresponds to **Background color**, and ''color'' corresponds to **Text color**. An empty field uses the Bootstrap default. Use the reset control next to a field to restore its default. Check the sample text in both previews and click **Save base colors**.
+
+{{canvas_handbuch:en:admin:user:farben_grundfarben.png?970|Light and dark base colors with the example background and text colors and previews}}
+
+===== 3. Give the footer its own colors =====
+
+Open **Layout area colors → Footer layout colors**. Enter the following values in **Background color** and **Link color**. Leave the other fields blank to inherit the base colors for the respective mode.
+
+<code text>
+              Background    Link
+Light         #E8EEF6        #174A87
+Dark          #101820        #9BC4FF
+</code>
+
+Click **Save footer colors** and check that the footer text, links, and icons are easy to see in both modes. **Inherit base color** clears the selected field. Save again to apply the inherited color.
+
+{{canvas_handbuch:en:admin:user:farben_fussbereich.png?928|Footer background and link colors for light and dark modes}}
+
+In the **Header navigation layout colors** and **Info area layout colors** panels, an empty field uses the previous shared navigation color if one is set. Otherwise, it uses the base color for the current mode.

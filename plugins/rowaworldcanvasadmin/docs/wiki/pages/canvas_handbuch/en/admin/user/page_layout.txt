@@ -1,0 +1,59 @@
+====== Page layout ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:seitenlayout|Deutsch]]
+
+As an administrator, open **Admin → Template configuration → Page layout**. Each panel shows the content elements assigned to that area. Manage text, menus, and widgets under [[canvas_handbuch:en:admin:user:content_elements|Content elements]]. To control the visibility of entire areas or set the number of footer columns, use [[canvas_handbuch:en:admin:user:layout_areas|Layout areas]].
+
+===== Layout areas at a glance =====
+
+^ Area ^ Typical task ^
+| Header | Arrange the wiki title, logo, search, or a widget. |
+| Header navigation | Add a navigation menu and set its visibility by device. |
+| Information area | Set device visibility for the page path and recently visited pages. A table of contents assigned here opens as an overlay below the information area. Messages appear above the content when needed. |
+| Content area | Arrange supplementary elements below the wiki article. A table of contents assigned here appears above the content. The article has a fixed position. |
+| Sidebar | Arrange modules such as the page index, tools, menus, and table of contents. Search, logo, tagline, and copyright appear at the top when assigned. |
+| Footer | Assign content elements to a specific column and arrange them within that column. |
+
+===== Example 1 - Add a notice to the header =====
+
+Under **Content elements → Widget library**, create an active text widget called **Editorial notice**. You can paste this text into the widget:
+
+<code text>
+Questions about a wiki page? Send the editors a link.
+</code>
+
+  - Open **Page layout → Header**. Under **Add content element**, select **Editorial notice** and click **Add**.
+  - Set **Header arrangement** to **Vertical** to stack the elements and click **Save arrangement**. With **Horizontal**, the elements appear side by side where space permits.
+  - Use the arrows to move the widget to the desired position. Clicking an arrow saves the new order for all devices.
+  - To show the notice only on desktops, leave only **Desktop** checked in its row and click **Save visibility**.
+
+Click **Remove** to remove the assignment. The widget remains in the library. If a widget is missing from the list of available elements, check whether it is active and published.
+
+{{canvas_handbuch:en:admin:user:seitenlayout_kopfbereich.png?970|The header assignment table with vertical arrangement and the Editorial notice widget visible on desktop only}}
+
+===== Example 2 - Open the table of contents below the information area =====
+
+First, enable the table of contents under **Content elements → Table of contents**. Open **Page layout → Information area** and select **Table of contents** under **Add content element**. If it is already listed in the assignment table, you can edit its device visibility there.
+
+{{canvas_handbuch:en:admin:user:seitenlayout_infobereich.png?970|The information area with fixed success and error messages and the table of contents assigned as an overlay}}
+
+Check the result on a page with several headings. The second example in [[canvas_handbuch:en:admin:user:content_elements|Content elements]] provides test markup you can copy. Assigning the table of contents to the **Content area** places it above the article. In the **Sidebar**, you can position it among the movable modules. When you change its location, check the assignment for every device class where it should appear.
+
+===== Example 3 - Assign content to a footer column =====
+
+Under **Layout areas → Footer**, configure at least one column. Open **Page layout → Footer** and expand the desired column. Select **Copyright** under **Add content element** and click **Add**. If there are multiple columns, you can choose a destination column for an existing item and click **Move**.
+
+This JSON example illustrates what an assignment to the second column can look like for desktop and tablet. Set the values in the configuration interface.
+
+<code json>
+{
+  "count": 2,
+  "managed": true,
+  "assignments": { "copyright": 2 },
+  "visibility": { "copyright": ["desktop", "tablet"] }
+}
+</code>
+
+The copyright appears when both the footer and its column are visible on the device. See [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]] and [[canvas_handbuch:en:admin:user:footer_device_visibility|Set footer visibility on desktops, tablets, and phones]] for the related settings.
+
+{{canvas_handbuch:en:admin:user:seitenlayout_fussbereich.png?928|Footer column 2 showing the Copyright assignment for desktop and tablet and the destination column selector}}

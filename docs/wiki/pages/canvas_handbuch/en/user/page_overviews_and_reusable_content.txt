@@ -1,0 +1,65 @@
+====== Page overviews and reusable content ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:seitenuebersichten_wiederverwendbare_inhalte|Deutsch]]
+
+A service overview helps readers find frequently used pages. When a notice or contact information appears in several places, keep a single copy that you can update centrally.
+
+===== 1. Link to topics with short descriptions =====
+
+Create a page such as ''service:start''. Use one heading per topic. Give each link a label that explains its destination and add a short description if needed. Replace the page IDs with existing destinations in your wiki.
+
+<code text>
+====== Service overview ======
+
+===== Equipment =====
+
+[[service:geraete:uebersicht|Open equipment management]]
+
+Find information about issuing equipment, returns, and accessories.
+
+===== Help =====
+
+[[service:hilfe|Get help with equipment handover]]
+
+Find out what to do if an accessory is missing or a device is faulty.
+</code>
+
+The example uses standard DokuWiki links. Create missing destination pages if needed and check the links in the reading view. Depending on the Canvas configuration, the same topics may also appear in a menu or on an included wiki page in the sidebar.
+
+{{:canvas_handbuch:en:user:seitenuebersicht_service.png?800&nolink|Service overview with topic links in the article and sidebar}}
+
+===== 2. Show contact information on several pages =====
+
+Put the contact information on the ''service:kontakt'' wiki page so the person responsible can maintain it in one place.
+
+<code text>
+====== Service contact ======
+
+**Workshop service team**
+
+If you have questions about collecting equipment, ask the team at the collection desk.
+</code>
+
+If the **Include plugin** is installed, add this line where the contact information should appear. Use the same markup on as many pages as needed. Update the contact text on the source page.
+
+<code text>
+{{page>service:kontakt}}
+</code>
+
+If Include is unavailable, or readers only need to open the contact information on demand, use ''[[service:kontakt|Open the service contact page]]''. Check the inclusion with an account that represents your intended readers. The source page's DokuWiki read permissions also apply when the page is included.
+
+{{:canvas_handbuch:en:user:seitenuebersicht_kontakt.png?800&nolink|Help page with the centrally maintained service contact included}}
+
+===== 3. Place reusable content in the Canvas layout =====
+
+^ Where should the content appear? ^ What to use ^
+| In an article as a starting point for a topic | Use a standard wiki link with descriptive link text. |
+| In several articles | Maintain the text on one wiki page and embed it with Include. |
+| In the Canvas sidebar | If configured, use **Included wiki page**. DokuWiki can use the nearest sidebar page in the namespace hierarchy. |
+| In the header, sidebar, content area, or footer | An administrator can create a **widget** in RoWa Canvas Admin and assign it to the relevant area. In the footer, assign it to a column. |
+
+Use a **text widget** for a short service notice or a **link list widget** for commonly used forms. An administrator can filter visibility by page, namespace, or user group and set device visibility when assigning the widget.
+
+{{:canvas_handbuch:en:user:seitenuebersicht_widget.png?800&nolink|Reusable service notice displayed as a text widget in the footer}}
+
+For step-by-step instructions, see [[canvas_handbuch:en:admin:user:footer_text_widget|Create a text widget and assign it to the footer]].

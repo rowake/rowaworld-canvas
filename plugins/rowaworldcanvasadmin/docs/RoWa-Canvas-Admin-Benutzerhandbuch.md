@@ -255,9 +255,87 @@ Eine unterstützte YouTube- oder Vimeo-Adresse und einen aussagekräftigen Titel
 
 Das Benutzerhandbuch für die Wiki-Oberfläche liegt im Paket RoWa Canvas. [Technisches Handbuch zu RoWa Canvas Admin](RoWa-Canvas-Admin-Technisches-Handbuch.md)
 
+## CSS-Selektoren der Konfiguration
+
+Die Tabelle ordnet die CSS-Ziele den Einstellungen von RoWa Canvas Admin zu. Die Selektoren sind für eigene Anpassungen lesbar zusammengefasst. Je nach Einstellung grenzt RoWa Canvas das Ziel zusätzlich ein, etwa bei der Typografie von Überschriften auf den Seiteninhalt außerhalb von Widgets und Inhaltsverzeichnis.
+
+| Konfigurationsbereich | CSS-Selektor | Angesprochenes Element |
+| --- | --- | --- |
+| Allgemein | `[data-canvas-page-content] a.mediafile` | Dateiverweise im Seiteninhalt |
+| Layoutbereiche / Farben | `#dokuwiki__top` | Gesamte Wiki-Seite |
+| Layoutbereiche / Farben | `[data-canvas-layout-color="header"]` | Kopfbereich |
+| Layoutbereiche / Farben | `[data-canvas-layout-color="headnav"]` | Kopfnavigation |
+| Layoutbereiche / Farben | `[data-canvas-layout-color="info"]` | Infobereich |
+| Layoutbereiche / Farben | `[data-canvas-layout-color="navigation"]` | Seitenpfad (wenn nicht fixiert) |
+| Layoutbereiche / Farben | `[data-canvas-layout-color="sidebar"]` | Seitenleiste |
+| Layoutbereiche / Farben | `[data-canvas-layout-color="content"]` | Inhaltsbereich |
+| Layoutbereiche / Farben | `[data-canvas-layout-color="footer"]` | Fußbereich |
+| Navigation / Typografie | `#canvas-head-navigation` | Kopfnavigation |
+| Navigation / Typografie | `[data-canvas-navigation-menu] ul` | Linklisten der konfigurierten Navigationsmenüs |
+| Navigation / Typografie | `#canvas-breadcrumbs .breadcrumb` | Brotkrumennavigation |
+| Inhaltselemente / Typografie | `[data-canvas-header-title]` | Wiki-Titel im Kopfbereich |
+| Inhaltselemente / Typografie | `[data-canvas-header-tagline]` | Slogan im Kopfbereich |
+| Inhaltselemente / Farben | `#qsearch__in` | Suchfeld |
+| Inhaltselemente / Seitenlayout | `[data-canvas-widget-id]` | Ausgegebene Widgets in den Layoutbereichen |
+| Typografie | `#rowaworld-canvas-sidebar` | Schrift im Seitenleistenbereich |
+| Typografie | `#dokuwiki__footer` | Schrift im Fußbereich |
+| Farben / Typografie | `[data-canvas-page-content]` | Inhalt einer angezeigten Wiki-Seite |
+| Farben / Typografie | `[data-canvas-page-content] :is(h1,h2,h3,h4,h5,h6)` | Überschriften der Ebenen 1 bis 6 |
+| Typografie | `[data-canvas-page-content] a:is(.wikilink1,.wikilink2,.urlextern,.interwiki,.mail,.mediafile)` | Interne, externe und weitere Dateiverweise oder Links |
+| Farben / Typografie | `[data-canvas-page-content] :is(button,input[type=button],input[type=submit],input[type=reset],a.btn)` | Schaltflächen im Seiteninhalt |
+| Farben / Typografie | `[data-canvas-page-content] table.inline th` | Kopfzellen von Wiki-Tabellen |
+| Farben / Typografie | `[data-canvas-page-content] table.inline td` | Datenzellen von Wiki-Tabellen |
+| Farben / Typografie | `[data-canvas-page-content] :is(ul,ol)` | Unnummerierte und nummerierte Listen |
+| Farben | `[data-canvas-page-content] :is(ul,ol) li::marker` | Aufzählungszeichen und Listennummern |
+| Farben / Typografie | `[data-canvas-page-content] blockquote` | Zitatblöcke |
+| Farben / Typografie | `[data-canvas-page-content] figcaption` | Bildbeschriftungen |
+| Farben / Typografie | `[data-canvas-page-content] pre:is(.code,.file):not(.console-output)` | Quellcode- und Dateiblöcke |
+| Farben / Typografie | `[data-canvas-page-content] pre.console-output` | Konsolenausgaben |
+| Typografie | `[data-canvas-page-content] code:not(pre *)` | Festbreitenschrift im Fließtext |
+| Farben / Typografie | `[data-canvas-page-content] :is(.alert,div.plugin_wrap:is(.wrap_info,.wrap_tip,.wrap_important,.wrap_alert,.wrap_question,.wrap_recommendation,.wrap_canvas-success,.wrap_canvas-example,.wrap_canvas-experience,.wrap_canvas-notice))` | Meldungen und unterstützte WRAP-Hinweise |
+| Farben | `[data-canvas-page-content] .card` | Karten |
+| Farben | `[data-canvas-page-content] :is(.border,.border-top,.border-end,.border-bottom,.border-start):not(.card)` | Elemente mit Rahmenklassen außerhalb der Kartenregel |
+| Typografie | `[data-canvas-form-content] form` | Formulare im Inhaltsbereich |
+| Farben / Typografie | `[data-canvas-form-content] :is(input,textarea,select)` | Eingabefelder und Auswahllisten. Die Konfiguration unterscheidet nach Feldtyp. |
+| Farben | `html[data-bs-theme="light"], html[data-bs-theme="dark"]` | Aktiver heller oder dunkler Farbmodus. Vor einen Zielselektor setzen. |
+
+### Kopierbare CSS-Beispiele
+
+Füge die Beispiele einzeln am Ende von conf/userstyle.css im Testwiki ein und lade die betroffene Seite neu. Wenn eine bestehende Regel dieselbe Eigenschaft mit höherer Priorität setzt, passe diese Regel an.
+
+#### Abstand über Tabellen
+
+Auf einer Wiki-Seite mit Tabelle prüfen, ob der Abstand oberhalb der Tabelle zunimmt.
+
+```css
+[data-canvas-page-content] table.inline {
+    margin-block-start: 1.5rem;
+}
+```
+
+#### Festbreitenschrift im Hellmodus
+
+Auf einer Wiki-Seite mit dem Beispiel ''(PDF, 20 KB)'' prüfen, ob die Dateigröße die Farbe des umgebenden Textes übernimmt.
+
+```css
+html[data-bs-theme="light"] [data-canvas-page-content] code:not(pre *) {
+    color: inherit;
+}
+```
+
+#### Wiki-Titel hervorheben
+
+Bei eingeblendetem Wiki-Titel prüfen, ob die Buchstaben im Kopfbereich etwas weiter auseinanderstehen.
+
+```css
+[data-canvas-header-title] {
+    letter-spacing: 0.04em;
+}
+```
+
 ## Vollständiger Einstellungsnachschlag
 
-Die folgenden Tabellen enthalten alle 751 gespeicherten Template-Einstellungen des geprüften Pakets. Der Schlüssel dient der Zuordnung zu einer Sicherung oder DokuWiki-Konfiguration. Der Standardwert gilt für eine frische Konfiguration. „Leer“ bezeichnet einen leeren Paketstandard. Je nach Einstellung kann das eine Vererbung, einen leeren Text oder eine noch nicht gewählte Ressource bedeuten. Ein Gedankenstrich in der letzten Spalte bedeutet, dass der Eintrag keine fest hinterlegte Auswahlliste oder Zahlenbreite in den Metadaten hat. Zusätzliche Regeln und Anzeigeoptionen können sich aus dem jeweiligen Formular ergeben.
+Die folgenden Tabellen enthalten alle 792 gespeicherten Template-Einstellungen des geprüften Pakets. Der Schlüssel dient der Zuordnung zu einer Sicherung oder DokuWiki-Konfiguration. Der Standardwert gilt für eine frische Konfiguration. „Leer“ bezeichnet einen leeren Paketstandard. Je nach Einstellung kann das eine Vererbung, einen leeren Text oder eine noch nicht gewählte Ressource bedeuten. Ein Gedankenstrich in der letzten Spalte bedeutet, dass der Eintrag keine fest hinterlegte Auswahlliste oder Zahlenbreite in den Metadaten hat. Zusätzliche Regeln und Anzeigeoptionen können sich aus dem jeweiligen Formular ergeben.
 
 Die Tabellen gruppieren die Schlüssel nach ihrem Anwendungsbereich. Einzelne gespeicherte Werte werden von einem gemeinsamen Bedienfeld verwaltet, beispielsweise die Reihenfolge von Widgets oder die Kennung eines aktiven Profils. Mit der Dokumentsuche lässt sich ein bestimmter Schlüssel direkt finden.
 
@@ -284,6 +362,9 @@ Die Tabellen gruppieren die Schlüssel nach ihrem Anwendungsbereich. Einzelne ge
 
 | Schlüssel | Bedeutung | Paketstandard | Auswahl oder Bereich |
 | --- | --- | --- | --- |
+| `media_logo` | Medien-ID des über den Medien-Manager ausgewählten Logos. | Leer | Verwaltet über das zugehörige Bedienfeld |
+| `page_areas` | Sichtbarkeit und Inhaltselemente der Seitenbereiche (JSON) | Leer | Verwaltet über das zugehörige Bedienfeld |
+| `header_show_signed_in_user` | Anmeldenamen im Kopfbereich anzeigen | Ein | Ein / Aus |
 | `content_align_desktop` | Inhaltsbereich auf dem Desktop ausrichten | `center` | Links / Mittig / Rechts |
 | `content_align_mobile` | Inhaltsbereich auf Smartphones ausrichten | `center` | Links / Mittig / Rechts |
 | `content_align_tablet` | Inhaltsbereich auf Tablets ausrichten | `center` | Links / Mittig / Rechts |
@@ -379,6 +460,27 @@ Die Tabellen gruppieren die Schlüssel nach ihrem Anwendungsbereich. Einzelne ge
 
 | Schlüssel | Bedeutung | Paketstandard | Auswahl oder Bereich |
 | --- | --- | --- | --- |
+| `color_palette_library` | Eigene Farbpaletten (JSON) | Leere Liste | Verwaltet über das zugehörige Bedienfeld |
+| `color_headnav_light_background` | Hintergrundfarbe (Kopfnavigation, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_light_text` | Textfarbe (Kopfnavigation, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_light_border` | Rahmenfarbe (Kopfnavigation, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_light_link` | Linkfarbe (Kopfnavigation, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_light_hover` | Hover-Farbe (Kopfnavigation, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_dark_background` | Hintergrundfarbe (Kopfnavigation, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_dark_text` | Textfarbe (Kopfnavigation, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_dark_border` | Rahmenfarbe (Kopfnavigation, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_dark_link` | Linkfarbe (Kopfnavigation, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_headnav_dark_hover` | Hover-Farbe (Kopfnavigation, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_light_background` | Hintergrundfarbe (Infobereich, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_light_text` | Textfarbe (Infobereich, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_light_border` | Rahmenfarbe (Infobereich, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_light_link` | Linkfarbe (Infobereich, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_light_hover` | Hover-Farbe (Infobereich, Hell, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_dark_background` | Hintergrundfarbe (Infobereich, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_dark_text` | Textfarbe (Infobereich, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_dark_border` | Rahmenfarbe (Infobereich, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_dark_link` | Linkfarbe (Infobereich, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
+| `color_info_dark_hover` | Hover-Farbe (Infobereich, Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
 | `color_base_dark_background` | Hintergrundfarbe (Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
 | `color_base_dark_border` | Rahmenfarbe (Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
 | `color_base_dark_primary` | Primärfarbe (Dunkel, #RRGGBB) | Leer | Hexfarbe (#RRGGBB), ggf. leer |
@@ -596,6 +698,22 @@ Die Tabellen gruppieren die Schlüssel nach ihrem Anwendungsbereich. Einzelne ge
 
 | Schlüssel | Bedeutung | Paketstandard | Auswahl oder Bereich |
 | --- | --- | --- | --- |
+| `headnav_font_family` | Schriftfamilie der Kopfnavigation | Leer | — |
+| `headnav_font_size` | Schriftgröße der Kopfnavigation (rem) | Leer | — |
+| `headnav_font_weight` | Schriftgewicht der Kopfnavigation | Leer | Leer / `100` / `200` / `300` / `400` / `500` / `600` / `700` / `800` / `900` |
+| `headnav_font_style` | Schriftstil der Kopfnavigation | Leer | Leer / `normal` / `italic` |
+| `headnav_font_line_height` | Zeilenhöhe der Kopfnavigation (Faktor) | Leer | — |
+| `headnav_font_letter_spacing` | Zeichenabstand der Kopfnavigation (em) | Leer | — |
+| `headnav_font_align` | Ausrichtung der Kopfnavigation | Leer | Leer / `start` / `center` / `end` / `justify` |
+| `headnav_font_transform` | Schreibweise der Kopfnavigation | Leer | Leer / `none` / `uppercase` / `lowercase` / `capitalize` |
+| `info_font_family` | Schriftfamilie des Infobereichs | Leer | — |
+| `info_font_size` | Schriftgröße des Infobereichs (rem) | Leer | — |
+| `info_font_weight` | Schriftgewicht des Infobereichs | Leer | Leer / `100` / `200` / `300` / `400` / `500` / `600` / `700` / `800` / `900` |
+| `info_font_style` | Schriftstil des Infobereichs | Leer | Leer / `normal` / `italic` |
+| `info_font_line_height` | Zeilenhöhe des Infobereichs (Faktor) | Leer | — |
+| `info_font_letter_spacing` | Zeichenabstand des Infobereichs (em) | Leer | — |
+| `info_font_align` | Ausrichtung des Infobereichs | Leer | Leer / `start` / `center` / `end` / `justify` |
+| `info_font_transform` | Schreibweise des Infobereichs | Leer | Leer / `none` / `uppercase` / `lowercase` / `capitalize` |
 | `breadcrumb_font_align` | Ausrichtung des Breadcrumbs | Leer | `` / `start` / `center` / `end` / `justify` |
 | `breadcrumb_font_family` | Schriftfamilie des Breadcrumbs | Leer | — |
 | `breadcrumb_font_letter_spacing` | Zeichenabstand des Breadcrumbs (em) | Leer | — |
@@ -972,6 +1090,7 @@ Die Tabellen gruppieren die Schlüssel nach ihrem Anwendungsbereich. Einzelne ge
 
 | Schlüssel | Bedeutung | Paketstandard | Auswahl oder Bereich |
 | --- | --- | --- | --- |
+| `footer_columns` | Spaltenkonfiguration der Fußzeile (JSON) | Leer | Verwaltet über das zugehörige Bedienfeld |
 | `footer_area_align_desktop` | Bereichsausrichtung (desktop) | `auto` | `auto` / `start` / `center` / `end` |
 | `footer_area_align_mobile` | Bereichsausrichtung (mobile) | `auto` | `auto` / `start` / `center` / `end` |
 | `footer_area_align_tablet` | Bereichsausrichtung (tablet) | `auto` | `auto` / `start` / `center` / `end` |

@@ -1,0 +1,55 @@
+====== Before publishing a wiki page ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:vor_der_veroeffentlichung|Deutsch]]
+
+Before sharing a page, check it the way your readers will see it. If guests can read the page, clicking **Save** can make the changes visible immediately. For substantial drafts, use a namespace with appropriate DokuWiki access permissions.
+
+===== 1. Check the preview with a short example =====
+
+Paste the markup into a test page and replace the link and image with existing destinations. The text after the vertical bar identifies the link destination or describes the image.
+
+<code text>
+====== Return a loan device ======
+
+===== Procedure =====
+
+  - Return the device and accessories to the collection desk.
+  - Ask for the return to be confirmed on the form.
+
+===== Return location =====
+
+{{:beispiele:rueckgabe.png?300&nolink|Sign with a right-pointing arrow toward the return desk}}
+
+Follow the arrow to the desk.
+
+===== Help =====
+
+[[service:kontakt|Contact the workshop service team]]
+</code>
+
+Choose **Preview** in the editor. Read the headings, steps, and captions. Check that the image appears and that the visible text conveys the essential information. Preview leaves the page unsaved.
+
+{{canvas_handbuch:en:user:veroeffentlichung_vorschau.png?1000|The DokuWiki editor with the rendered preview of the return instructions below it}}
+
+===== 2. Check the saved page in the reading view =====
+
+After saving, open the page in the regular reading view. Depending on the Canvas configuration, the table of contents appears in the sidebar or opens from the **Table of contents** button. Try a section link and the contact link.
+
+  - **Narrow window.** Check that images, text, and tables remain readable. If Canvas uses an expandable sidebar, open it with **Sidebar**.
+  - **Keyboard.** Press Tab to move through links and buttons. Check that the keyboard focus is visible. Press Enter to open a link. If the Canvas skip link appears on the first Tab press, use it to jump straight to the content.
+  - **Color mode.** If the switch is visible, try **Light** and **Dark**. Check that text, links, notices, and captions are easy to read in both modes.
+
+{{canvas_handbuch:en:user:veroeffentlichung_tastatur.png?1000|The contact link with a visible keyboard focus outline}}
+
+{{canvas_handbuch:en:user:veroeffentlichung_smartphone.png?375|The return instructions on a narrow screen in Dark mode, with the Sidebar button visible}}
+
+===== 3. Check access and output for your audience =====
+
+^ What to check ^ How to check it ^
+| Can the intended readers open the page and its media? | Test with a suitable DokuWiki account. For public content, also use a private browser window without signing in. Check linked files and included wiki pages as well. |
+| Are the image description and source clear? | Check the alternative text in the markup and the visible description. Add source credit if needed. |
+| Do the Canvas features work? | If the page uses a gallery, step list, or sortable table, test it on the saved page. Some features require RoWa Canvas Admin or WRAP. |
+| Will the page be printed or shared as HTML? | Check the [[canvas_handbuch:en:user:check_print_and_html_output|print or HTML output]] separately. |
+| Can others tell what changed? | Enter a short **Edit summary** when saving, for example ''Added return instructions and contact information''. |
+
+After these checks, share the link. If you find an issue, edit the page and repeat the relevant check.

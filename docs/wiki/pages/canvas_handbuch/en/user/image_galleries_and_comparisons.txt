@@ -1,0 +1,49 @@
+====== Images, galleries, and before-and-after comparisons ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:bilder_galerie_vorher_nachher|Deutsch]]
+
+Two sketches show the same workstation before and after it was tidied up. RoWa Canvas lets you open each image, browse them in a gallery, or compare them side by side.
+
+===== 1. Prepare the image widgets =====
+
+Upload the images in the Media Manager. With **RoWa Canvas Admin**, have them set up as two active, published **image widgets**, or create them yourself if you have the required permissions. Each image can have its own title, alternative text, visible description, and source credit. For a comparison, use similar framing and viewing angles.
+
+Copy the markup or widget ID from the widget editor. The 32-character IDs in these examples are placeholders. Replace them with the **widget IDs** from the editor. To display a single image with a descriptive paragraph, use a standard [[canvas_handbuch:en:user:add_image_with_description|DokuWiki image reference]].
+
+===== 2. Enlarge an image or browse a gallery =====
+
+Use one ID for a single image that readers can enlarge. Put the markup on its own line.
+
+<code text>
+{{canvasgallery>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}
+</code>
+
+For several images, separate the IDs with commas. Their order in the markup determines their order in the gallery.
+
+<code text>
+{{canvasgallery>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb}}
+</code>
+
+{{canvas_handbuch:en:user:galerie_arbeitsplatz.png?1000|Two workstation sketches in a gallery with descriptions and source credits}}
+
+Click an image to open it in the Canvas image dialog. If the gallery contains several images, use **Previous image** and **Next image** or the arrow keys to browse them. Press **Esc** or choose **Close** to exit. Keyboard focus returns to the image link you used to open the dialog.
+
+{{canvas_handbuch:en:user:galerie_bilddialog.png?1000|The second workstation image open in the Canvas dialog with navigation controls}}
+
+===== 3. Show two images as a before-and-after comparison =====
+
+Use exactly two IDs. Canvas labels the first image **Before** and the second **After**. If the labels are the wrong way around, swap the IDs in the markup.
+
+<code text>
+{{canvascompare>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb}}
+</code>
+
+In the reading view, you can compare both states at a glance and open either image to see more detail. Check the order and descriptions in the preview, then open the saved page in a narrow browser window as well.
+
+{{canvas_handbuch:en:user:galerie_vorher_nachher.png?1000|Side-by-side comparison with the untidy workstation on the left and the tidied workstation on the right}}
+
+===== If an image is missing =====
+
+  - Compare the ID with the one in the widget editor and check that the image widget is active and published.
+  - Check for page, namespace, or user group filters on the widget and verify the DokuWiki read permissions for the image file. Test with an account from the intended audience.
+  - A gallery can still show the other available images. A before-and-after comparison appears only when both images are available.

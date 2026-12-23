@@ -1,0 +1,68 @@
+====== Design profiles ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:designprofile|Deutsch]]
+
+As an administrator, open **Admin → Template configuration → Design profiles**. A design profile captures the wiki's design settings. You can compare it with the current design, open a live preview, and later apply the entire profile or selected sections.
+
+===== Settings overview =====
+
+^ Panel ^ What you can do ^
+| Saved design profiles | View profiles as a list or as cards, compare them, manage them, and export them. |
+| Create profile from current design | Save the current design settings under a new name. |
+| Bundled design templates | Start a new profile from a template such as **Default** or **Compact**. |
+| Custom design templates | Use a saved design as the starting point for more profiles. |
+| Import design profiles | Check a JSON file or ZIP package and save the profiles it contains. |
+| Design profile scope | See which settings a profile stores and which local resources it references. |
+
+===== 1. Save the current design as a profile =====
+
+Open **Create profile from current design**. Enter a **Profile name**, such as **Before changing the colors**. Optionally add a description or the wiki media ID of a preview image you have uploaded. Click **Save current design**. The new profile appears under **Saved design profiles**.
+
+{{canvas_handbuch:en:admin:user:designprofile_erstellen.png?970|The form for saving the current design as a named profile}}
+
+Use **Edit or copy profile** to update the details, create a copy or design template, or protect an important profile from deletion. **Set as default** marks the profile in the list. To apply its design settings, open the comparison.
+
+===== 2. Compare differences and apply selected settings =====
+
+  - Click **Compare with current design** for the profile you want to check. Expand a section that has differences. The table shows the **Current value** and the **Saved value**. Protected settings are listed separately.
+  - Open **Live preview** if needed. Choose a device class and color mode to view both designs on the same sample page. Comparing and previewing leave the active settings as they are.
+  - To apply only the colors, for example, select **Colors** under **Select design sections**. Confirm your selection and click **Apply selected sections**. Use **Activate profile globally** to apply all profile settings when the entire profile can be applied.
+
+Before applying the profile, RoWa Canvas creates a backup on the [[canvas_handbuch:en:admin:user:backups|Backups]] tab. You can also find backups of settings outside the scope of design profiles there. Open **Design profile scope** to see which settings a profile includes.
+
+{{canvas_handbuch:en:admin:user:designprofile_vergleich.png?864|The comparison showing differences in the overall width and light background, with Colors selected}}
+
+===== 3. Export and import profiles =====
+
+Under **Saved design profiles**, select the profiles you want to export. Expand **Export selected profiles** and click **Download selection as JSON**. The JSON file contains design settings and resource references. To include available font or logo files, open **ZIP with resources** and review the selected resources and their licensing information.
+
+On the destination wiki, open **Import design profiles**, select the file, and click **Check file**. Review the names and notices in the import preview. If a profile name is already in use, enter a different name. For ZIP packages, also review the included resources. **Save profiles** adds the imported profiles to the list. You can then compare them and apply their settings as needed.
+
+{{canvas_handbuch:en:admin:user:designprofile_import.png?970|Import design profiles panel with the file picker and Check file action}}
+
+===== Code example - A small profile for version 1.0.3 =====
+
+This example sets the overall width to **1200 pixels** and the light base background color to **#F4F7FB**. Save the block as ''compact-design-profile.json'', then open it with **Check file**. The example is for template version **1.0.3**. For a different version, use an export from that version of the template.
+
+<code json>
+{
+  "format_version": 1,
+  "template": "rowaworld_canvas",
+  "kind": "design_profiles",
+  "profiles": [
+    {
+      "name": "Compact and light",
+      "description": "Example with an overall width of 1200 pixels and a light background.",
+      "preview_image": "",
+      "template_version": "1.0.3",
+      "settings": {
+        "layout": { "layout_max_width": 1200 },
+        "colors": { "color_base_light_background": "#F4F7FB" }
+      },
+      "font_references": []
+    }
+  ]
+}
+</code>
+
+To apply only the background color, select **Colors** when comparing the imported profile. The overall width stays at its current value.

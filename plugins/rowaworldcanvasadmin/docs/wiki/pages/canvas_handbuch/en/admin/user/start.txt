@@ -1,0 +1,35 @@
+====== RoWa Canvas Admin - User Guide ======
+
+[[canvas_handbuch:en:start|Manuals]] · [[canvas_handbuch:de:admin:benutzung:start|Deutsch]]
+
+Use this guide to configure the RoWa Canvas template in DokuWiki.
+
+===== Template configuration tabs =====
+
+^ Tab ^ What you can do ^
+| [[canvas_handbuch:en:admin:user:general|General]] | Configure local file links and the print view. |
+| [[canvas_handbuch:en:admin:user:content_elements|Content elements]] | Configure the wiki title, logo, search, menus, and widgets. |
+| [[canvas_handbuch:en:admin:user:layout_areas|Layout areas]] | Set layout widths, spacing, and visibility by device. |
+| [[canvas_handbuch:en:admin:user:page_layout|Page layout]] | Assign elements to layout areas or footer columns, reorder them, and set their visibility. |
+| [[canvas_handbuch:en:admin:user:navigation|Navigation]] | Find the settings for menus, the table of contents, and header navigation. |
+| [[canvas_handbuch:en:admin:user:colors|Colors]] | Set color modes and base colors. Adjust layout area, signal, and element colors separately. |
+| [[canvas_handbuch:en:admin:user:typography|Typography]] | Configure fonts, responsive sizes, and headings, and manage custom fonts. |
+| [[canvas_handbuch:en:admin:user:design_profiles|Design profiles]] | Save, compare, import, export, and apply design profiles. |
+| [[canvas_handbuch:en:admin:user:backups|Backups]] | Back up the template configuration, review a restore, and restore selected settings. |
+
+[[canvas_handbuch:en:admin:user:css_selectors|CSS selectors for configuration settings, with examples]]
+
+<canvascaption>Footer guides</canvascaption>
+
+^ Guide ^ Topic ^
+| [[canvas_handbuch:en:admin:user:footer_page_information|Show page information in the footer]] | Content elements |
+| [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]] | Layout |
+| [[canvas_handbuch:en:admin:user:footer_navigation_menu|Create a navigation menu and assign it to the footer]] | Navigation |
+| [[canvas_handbuch:en:admin:user:footer_text_widget|Create a text widget and assign it to the footer]] | Widgets |
+| [[canvas_handbuch:en:admin:user:footer_link_list_widget|Create a link list widget and assign it to the footer]] | Widgets |
+| [[canvas_handbuch:en:admin:user:footer_image_widget|Create an image widget and assign it to the footer]] | Widgets |
+| [[canvas_handbuch:en:admin:user:footer_html_css_widget|Create an HTML and CSS widget and assign it to the footer]] | Widgets |
+| [[canvas_handbuch:en:admin:user:footer_copyright_tagline|Show copyright and tagline in the footer]] | Content elements |
+| [[canvas_handbuch:en:admin:user:footer_logo|Show the logo in the footer]] | Content elements |
+| [[canvas_handbuch:en:admin:user:footer_device_visibility|Set footer visibility on desktops, tablets, and phones]] | Visibility |
+| [[canvas_handbuch:en:admin:user:footer_visibility_rules|Hide the footer on selected pages, in namespaces, or for user groups]] | Visibility |

@@ -1,0 +1,8 @@
+====== RoWa Canvas - Manuals ======
+
+[[canvas_handbuch:de:start|Deutsch]]
+
+  * [[canvas_handbuch:en:user:start|RoWa Canvas User Guide]]
+  * [[canvas_handbuch:en:technical:start|RoWa Canvas Technical Guide]]
+  * [[canvas_handbuch:en:admin:user:start|RoWa Canvas Admin User Guide]]
+  * [[canvas_handbuch:en:admin:technical:start|RoWa Canvas Admin Technical Guide]]

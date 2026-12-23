@@ -129,8 +129,12 @@
             observer.observe(table);
             const options = table.parentElement.parentElement;
             // The bundled manual uses a native table and can be installed without the Wrap plugin.
-            const manualIndex = window.JSINFO?.id === 'canvas_handbuch:admin:benutzung:start'
-                && table.caption?.textContent.trim() === 'Anleitungen zum Fußbereich';
+            const manualCaption = {
+                'canvas_handbuch:admin:benutzung:start': 'Anleitungen zum Fußbereich',
+                'canvas_handbuch:de:admin:benutzung:start': 'Anleitungen zum Fußbereich',
+                'canvas_handbuch:en:admin:user:start': 'Footer guides',
+            }[window.JSINFO?.id];
+            const manualIndex = manualCaption && table.caption?.textContent.trim() === manualCaption;
             if (manualIndex || options.matches('.wrap_canvas-table-sort')) enableSorting(table);
             if (manualIndex || options.matches('.wrap_canvas-table-filter')) enableFilter(table);
         }

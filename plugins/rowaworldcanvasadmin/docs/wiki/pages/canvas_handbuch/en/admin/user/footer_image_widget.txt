@@ -1,0 +1,43 @@
+====== Create an image widget and assign it to the footer ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:bild_widget_fusszeile|Deutsch]]
+
+Use an image widget to show a wiki image in the footer, such as a project badge. This example uses a small image included with the handbook.
+
+===== 1. Find the image in the wiki =====
+
+Open the **Media Manager**. To use your own image, upload it as a PNG, JPEG, GIF, or WebP file. The **Media ID** identifies the namespace and filename. You will need it when creating the widget. The included image has this ID:
+
+<code text>
+canvas_handbuch:admin:benutzung:bild_widget_beispiel.png
+</code>
+
+To try the media ID on a regular wiki page, paste this DokuWiki markup into the page editor:
+
+<code text>
+{{canvas_handbuch:admin:benutzung:bild_widget_beispiel.png|Blue dot on a white background}}
+</code>
+
+{{canvas_handbuch:admin:benutzung:bild_widget_beispiel.png|Blue dot on a white background}}
+
+===== 2. Create an image widget =====
+
+  - As an administrator, open **Admin → Template configuration → Content elements → Widget library**.
+  - Open **New widget**. Enter **Project badge** as the name and select **Image** as the **Widget type**.
+  - Paste the media ID into **Media ID**. Omit the braces from the DokuWiki markup.
+  - For an informative image, enter a short description in **Alternative text**, such as **Blue dot on a white background**. Leave the field blank for a purely decorative image. Add an **Image description** and **Source credit** if needed.
+  - Click **Create widget**, then check that **Active** is selected for the widget in the library.
+
+{{canvas_handbuch:en:admin:user:bild_widget_anlegen.png?1000|The image widget editor showing the Project badge name, Image type, media ID, and alternative text}}
+
+===== 3. Assign the widget to the footer =====
+
+  - Open **Page layout → Footer** and expand the desired column, such as **Quick links**. To create a column, see [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]].
+  - Under **Add content element**, select **Project badge** and click **Add**.
+  - Check the **Desktop**, **Tablet**, and **Phone** options. Click **Save visibility** if you make changes.
+
+{{canvas_handbuch:en:admin:user:bild_widget_zuordnung.png?928|Project badge assigned to the Quick links footer column and enabled for desktop, tablet, and phone}}
+
+===== 4. Check the result =====
+
+Open a regular wiki page and scroll to the footer. The **Project badge** title and the image should appear. If only the title is visible, check the media ID and make sure the intended readers can access the image in the Media Manager. If the entire widget is missing, check **Active** and verify that the footer, column, and widget are visible on the device you are testing.

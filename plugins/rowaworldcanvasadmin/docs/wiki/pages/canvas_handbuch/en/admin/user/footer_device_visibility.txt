@@ -1,0 +1,56 @@
+====== Set footer visibility on desktops, tablets, and phones ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:fusszeile_sichtbarkeit|Deutsch]]
+
+In this example, the footer is visible on all three device classes. The tagline appears everywhere. The copyright notice is in the second column and appears only on desktops.
+
+^ Setting ^ Desktop ^ Tablet ^ Phone ^
+| Footer and column 1 with the tagline | On | On | On |
+| Column 2 with the copyright notice | On | Off | Off |
+
+If you have not created any columns, first [[canvas_handbuch:en:admin:user:footer_columns|set up two footer columns]]. See [[canvas_handbuch:en:admin:user:footer_copyright_tagline|Show copyright and tagline in the footer]] for instructions on creating and assigning the content.
+
+===== 1. Show the entire footer =====
+
+  - As an administrator, open **Admin → Template configuration → Layout areas → Footer**.
+  - Expand **Behavior and visibility**. Set **Visibility** to **Visible**.
+  - Select **Phone**, **Tablet**, and **Desktop**, then click **Save display** in this panel. Clear a checkbox here if you want to hide the entire footer on that device class.
+
+{{canvas_handbuch:en:admin:user:fusszeile_sichtbarkeit_bereich.png?928|Footer area visibility controls for phones, tablets, and desktops}}
+
+===== 2. Set the visibility of individual columns =====
+
+  - In the same area, open **Footer columns**. Leave all three device checkboxes selected in the first row.
+  - In the second row, leave only **Desktop** selected. Click **Save display** in this panel.
+
+{{canvas_handbuch:en:admin:user:fusszeile_sichtbarkeit_spalten.png?928|Column 1 enabled on all devices and column 2 enabled on desktop only}}
+
+===== 3. Show or hide individual content elements =====
+
+Open **Page layout → Footer** and expand the desired column. Each content row has separate options for the device classes. Click **Save visibility** in the same row after making changes. For this example, you can leave all three boxes selected for **Copyright** because the second column is already limited to desktops.
+
+{{canvas_handbuch:en:admin:user:fusszeile_sichtbarkeit_inhalt.png?928|The Copyright item in column 2 enabled for desktop only}}
+
+===== 4. Check the result =====
+
+At the bottom of **Page layout → Footer**, open **Live footer preview** and expand **Desktop**, **Tablet**, and **Phone** in turn. You can also open a regular wiki page and resize the browser window. By default, the tablet layout starts at 768 pixels and the desktop layout starts at 992 pixels. To check for custom values, open **Layout areas → Entire page → Device breakpoints**.
+
+With the default breakpoints, use your browser's responsive design view to test widths such as these:
+
+<code text>
+390 px    Phone     Tagline
+800 px    Tablet    Tagline
+1200 px   Desktop   Tagline and copyright
+</code>
+
+An item appears only when the footer, its column, and the item itself are all enabled for the device class. The PHP example below illustrates how the rule applies to the copyright notice on tablets. Set visibility in the configuration interface.
+
+<code php>
+$footerVisible = true;
+$columnVisible = false;    // Column 2 is hidden on tablets.
+$copyrightVisible = true; // The checkbox in the content row is selected.
+$showCopyright = $footerVisible && $columnVisible && $copyrightVisible;
+// Result: false. The copyright notice does not appear on tablets.
+</code>
+
+If the entire footer is missing from a wiki page, check that it has at least one visible item. Also check the [[canvas_handbuch:en:admin:user:footer_visibility_rules|footer visibility rules]] for the page, namespace, or user group.

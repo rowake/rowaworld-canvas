@@ -1,0 +1,46 @@
+====== Create an HTML and CSS widget and assign it to the footer ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:html_css_widget_fusszeile|Deutsch]]
+
+In this example, you create a short **Editorial notice** with a heading and a colored background. You can use the widget to show the same notice in the footer of several wiki pages.
+
+===== 1. Create the widget =====
+
+  - As an administrator, open **Admin → Template configuration → Content elements → Widget library**.
+  - Open **New widget**. Enter **Editorial notice** as the name and select **HTML and CSS** as the **Widget type**.
+  - Copy the following HTML into **Text**. The heading and paragraph make up the notice. The widget name identifies it when you assign it and appears as its title in the footer.
+
+<code html>
+<h4>Editing notice</h4>
+<p>Found an error? Tell the editors which wiki page is affected.</p>
+</code>
+
+===== 2. Set colors and padding =====
+
+Copy these lines into **CSS for this widget**:
+
+<code css>
+color: #24292f;
+background-color: #fff3cd;
+padding: 12px;
+</code>
+
+The lines set the text color, background color, and padding, in that order. Enter the CSS declarations directly in the field, without a selector or curly braces. Set the text and background colors together so the notice stays readable in light and dark modes.
+
+Check the preview, click **Create widget**, and confirm that **Active** is checked in the widget library.
+
+{{canvas_handbuch:en:admin:user:html_css_widget_anlegen.png?1000|Widget editor with the English notice heading, paragraph, and three CSS declarations}}
+
+===== 3. Assign the widget to the footer =====
+
+  - Open **Page layout → Footer** and expand the desired column, such as **Quick links**. To create columns, see [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]].
+  - Under **Add content element**, select **Editorial notice** and click **Add**.
+  - Check the **Desktop**, **Tablet**, and **Phone** options. Click **Save visibility** if you make changes.
+
+{{canvas_handbuch:en:admin:user:html_css_widget_zuordnung.png?928|Editorial notice assigned to the Quick links footer column with all three device options checked}}
+
+===== 4. Check the result =====
+
+Open a regular wiki page and scroll to the footer. Switch the color mode to **Light**, then to **Dark**. Check that the notice is readable in both modes. If the widget is missing, verify that it is **Active** and that the footer, column, and widget are visible on the device you are testing.
+
+If you cannot save the widget, check that the HTML tags are properly closed and that the CSS properties are listed as supported in the form help. For a notice with simple line breaks, use a [[canvas_handbuch:en:admin:user:footer_text_widget|text widget]].

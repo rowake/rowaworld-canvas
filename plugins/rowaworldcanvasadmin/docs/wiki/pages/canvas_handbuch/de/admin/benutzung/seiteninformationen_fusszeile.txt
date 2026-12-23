@@ -1,0 +1,56 @@
+====== Seiteninformationen in der Fußzeile anzeigen ======
+
+[[canvas_handbuch:de:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]
+
+In der Fußzeile kann unter jeder Wiki-Seite stehen, wie sie heißt, wer sie bearbeitet hat und wann sie zuletzt geändert wurde. Das Widget **Seiteninformationen** liest diese Angaben aus der gerade geöffneten Seite. Du legst es einmal an und kannst es für viele Seiten verwenden.
+
+===== 1. Widget anlegen oder öffnen =====
+
+Melde dich als Administrator an und öffne **Admin → Template-Konfiguration (rowaworldcanvas)**. Öffne **Inhaltselemente → Widget-Bibliothek**. Ein vorhandenes Widget **Seiteninformationen** bearbeitest du unter **Verwalten**. Für ein neues Widget wählst du die Vorlage **Seiteninformationen**.
+
+===== 2. Angaben im Widget auswählen =====
+
+Setze im Widget die Häkchen für **Seitenname**, **Letzte Bearbeitung** und **Letzter Bearbeiter**. Für eine kürzere Fußzeile kannst du einzelne Angaben ausblenden. Unter **Darstellung** stellst du Reihenfolge, Trennzeichen sowie Anordnung, Ausrichtung und Text oder Symbole je Gerät ein. Speichere das Widget oder klicke auf **Widget anlegen**.
+
+{{canvas_handbuch:admin:benutzung:widget_bibliothek.png?800|Widget-Bibliothek mit gesetztem Häkchen in der Spalte Aktiv für Seiteninformationen}}
+
+Ein Häkchen in der Spalte **Aktiv** bedeutet, dass das Widget zur Anzeige bereit ist. Im Beispiel ist **Seiteninformationen** aktiv, **Beispieltext** ist ausgeschaltet.
+
+===== 3. Widget einer Fußzeilenspalte zuordnen =====
+
+  - Prüfe unter **Layoutbereiche → Fußbereich**, ob die Fußzeile für das gewünschte Gerät eingeblendet ist. In **Spalten der Fußzeile** kannst du eine Spalte selbst benennen, etwa **Über diese Seite**.
+  - Öffne **Seitenlayout → Fußbereich** und klappe die gewünschte Spalte auf.
+  - Wähle unter **Inhaltselement hinzufügen** das Widget **Seiteninformationen** aus und klicke auf **Hinzufügen**.
+  - Prüfe in der Zeile des Widgets die Häkchen für **Desktop**, **Tablet** und **Smartphone**. Speichere geänderte Sichtbarkeiten.
+  - Öffne eine normale Wiki-Seite und scrolle nach unten. Öffne anschließend eine zweite Seite. Dort sollte ihr eigener Seitenname erscheinen.
+
+{{canvas_handbuch:admin:benutzung:seiteninformationen_fusszeile.png|Das fertige Widget mit Seitenname, Bearbeiter und Änderungsdatum im Dunkelmodus}}
+
+===== Zum Ausprobieren =====
+
+Lege eine Wiki-Testseite an und kopiere dieses Beispiel in den Editor. Nach dem Speichern kannst du in der Fußzeile prüfen, ob der Seitentitel und das neue Änderungsdatum erscheinen.
+
+<code text>
+====== Test für die Fußzeile ======
+
+Auf dieser Seite prüfe ich die Seiteninformationen.
+</code>
+
+Dieser Ausschnitt zeigt die Auswahl in den gespeicherten Anzeigeoptionen eines Widgets, das nur das Änderungsdatum ausgibt.
+
+<code json>
+{
+  "page_info_name": false,
+  "page_info_modified": true,
+  "page_info_editor": false
+}
+</code>
+
+===== Wenn die Angaben fehlen =====
+
+  * **Die Fußzeile fehlt.** Prüfe zuerst die Gerätesichtbarkeit des gesamten Fußbereichs und dann die Sichtbarkeit der gewählten Spalte.
+  * **Die Spalte ist da, das Widget fehlt.** Prüfe die Zuordnung und das Häkchen **Aktiv** in der Widget-Bibliothek. Ein Filter im Widget kann die Ausgabe auf bestimmte Seiten begrenzen.
+  * **Eine einzelne Angabe fehlt.** Prüfe das jeweilige Häkchen direkt im Widget. Das Änderungsdatum setzt voraus, dass die Seite gespeichert wurde.
+  * **Die Angaben erscheinen doppelt.** Prüfe, ob in der Fußzeile zusätzlich das eingebaute Element **Seiteninformationen** zugeordnet ist. Entferne bei Bedarf eine der beiden Zuordnungen.
+
+[[canvas_handbuch:de:admin:benutzung:start|Zum Admin-Benutzerhandbuch]]

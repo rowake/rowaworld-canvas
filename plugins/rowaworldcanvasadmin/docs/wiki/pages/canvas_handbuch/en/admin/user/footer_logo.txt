@@ -1,0 +1,48 @@
+====== Show the logo in the footer ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:logo_fusszeile|Deutsch]]
+
+Choose the wiki logo under **Content elements**, then use **Page layout** to select the footer column where it appears.
+
+===== 1. Prepare the logo =====
+
+If your wiki already uses a DokuWiki logo, you can select it in step 2. To provide a new logo, open the **Media Manager** and upload an image. If you want DokuWiki to pick up a PNG automatically, upload it to the ''wiki'' namespace as ''logo.png''. The full media ID is:
+
+<code text>
+wiki:logo.png
+</code>
+
+If a suitable SVG logo already exists, DokuWiki may pick it before the PNG. Check the preview in step 2. A change to the logo source also affects any other area where the logo is assigned.
+
+To make your own example logo, save the following as an ''.svg'' file and export it as ''logo.png'' for upload. Adjust the colors and text as needed.
+
+<code xml>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="96" viewBox="0 0 300 96">
+  <rect width="300" height="96" rx="14" fill="#134d69"/>
+  <path d="M22 30h32v36H22z M28 39h20 M28 48h20 M28 57h14"
+        fill="none" stroke="#fff" stroke-width="3"/>
+  <text x="70" y="58" fill="#fff" font-family="sans-serif" font-size="26">
+    Example wiki
+  </text>
+</svg>
+</code>
+
+===== 2. Choose the logo source =====
+
+  - As an administrator, open **Admin → Template configuration → Content elements → Logo**.
+  - Under **Logo source**, select **Use the DokuWiki logo**, choose an image from the Media Manager, or select a logo from an available design package. Click **Save logo**.
+  - Check that the intended image appears in the preview above the selector.
+
+{{canvas_handbuch:en:admin:user:logo_fusszeile_einstellungen.png?970|The Logo panel with the preview and Use the DokuWiki logo selected}}
+
+===== 3. Assign the logo to a footer column =====
+
+  - Open **Page layout → Footer** and expand the desired column, such as **About this wiki**. If columns are not yet configured, see [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]].
+  - Under **Add content element**, select **Logo** and click **Add**.
+  - Use the arrows to order items in the column. Check the desired **Desktop**, **Tablet**, and **Phone** options and click **Save visibility**.
+
+{{canvas_handbuch:en:admin:user:logo_fusszeile_zuordnung.png?928|The Logo assigned to the About this wiki footer column, with all three device options checked}}
+
+===== 4. Check the result =====
+
+Open a regular wiki page and scroll to the footer. If the logo is missing, check the preview in **Logo** and confirm that the footer, column, and logo are visible on the device you are testing.

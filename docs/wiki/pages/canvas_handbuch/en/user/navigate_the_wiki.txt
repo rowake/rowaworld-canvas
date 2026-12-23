@@ -1,0 +1,63 @@
+====== Navigate the wiki ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:im_wiki_navigieren|Deutsch]]
+
+Suppose you need to find out how to return a loan device. This example shows how to find the page, jump to the relevant section, and return to the overview.
+
+===== 1. Find a page =====
+
+  - Enter ''Equipment handover'' in **Search**. If live suggestions are enabled, you can open a matching suggestion directly. Press Enter to see the full results.
+  - If you already know the topic, use a menu in the header, sidebar, or footer. The menu entries and their locations depend on the wiki configuration.
+  - To see which pages are available for a topic, open **Sitemap** and expand the workshop branch in the page tree. Select the equipment handover page.
+
+{{canvas_handbuch:en:user:navigation_seitenbaum.png?1000|Canvas sitemap with the workshop namespace expanded and the equipment handover page in its tree}}
+
+===== 2. Jump to a section and return =====
+
+Select **Return** in the **Table of contents** to jump to that heading on the same page. Depending on the configuration, the table of contents appears in the sidebar, above the article, or behind the **Table of contents** button. It appears when the page has enough headings at the configured levels.
+
+In the breadcrumb path, **Workshop** takes you to the start page of that namespace. The wiki title in the header takes you to the wiki home page. If the list of recently visited pages is visible, you can also reopen a page you visited earlier.
+
+{{canvas_handbuch:en:user:navigation_seitenpfad_toc.png?1050|Equipment handover page with the workshop breadcrumb and the Return link in the sidebar table of contents}}
+
+===== 3. Navigate on a narrow screen =====
+
+If RoWa Canvas displays the sidebar as an expandable panel, click **Sidebar** to open it. It shows the menus and tools configured for phones. If the button is missing, use the visible menus or search. Depending on the configuration, some layout areas may be hidden at that width. DokuWiki also applies your read permissions.
+
+===== Wiki markup to try =====
+
+Add these links to a workshop overview page. The first opens the page at the top. The second jumps directly to **Return**. The text after ''#'' is the section ID.
+
+<code text>
+  * [[werkstatt:geraeteuebergabe|Open Equipment handover]]
+  * [[werkstatt:geraeteuebergabe#return|Jump to Return]]
+</code>
+
+Paste this example into the destination page. The headings provide the table of contents entries. For more about editing, see [[canvas_handbuch:en:user:create_edit_wiki_pages|Create and edit wiki pages]].
+
+<code text>
+====== Equipment handover ======
+
+===== Preparation =====
+
+Check the inventory number and accessories.
+
+===== Handover =====
+
+Record receipt on the handover form.
+
+===== Return =====
+
+Return the device and accessories on the agreed date.
+</code>
+
+Use the actual page ID from your wiki. Copy the exact section link from the destination page's table of contents and test it in the preview or after saving.
+
+===== What RoWa Canvas provides for navigation =====
+
+^ Feature ^ How it helps ^
+| **Search with live suggestions** | Open a suggested page directly when the feature is enabled. |
+| **Sidebar that adapts to the window width** | Navigation can stay visible, use a compact layout, or open with a button. |
+| **Configurable table of contents placement** | Jump to sections within the article. Depending on the configuration, Canvas can highlight the current section. |
+| **Configurable page tree** | The page index can show page titles and icons. If remembering branches is enabled, branches you expanded can reopen on your next visit in the same browser. |
+| **Configurable breadcrumb path** | Configure the hierarchical path and recently visited pages independently. Depending on the settings, they can remain visible while you scroll. |

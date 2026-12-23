@@ -1,0 +1,45 @@
+====== Show copyright and tagline in the footer ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:copyright_slogan_fusszeile|Deutsch]]
+
+In this example, the footer displays a copyright notice and a short tagline. Save both under **Content elements**, then choose the column where they should appear under **Page layout**.
+
+===== 1. Enter a copyright notice =====
+
+  - As an administrator, open **Admin → Template configuration → Content elements → Copyright**.
+  - Copy the sample into **Copyright text** and replace the example name with the name you want to display.
+
+<code text>
+© Example Editorial Team
+</code>
+
+  - Leave the year out of the text if you want the template to add it. Under **Year display**, select **No year**, **Current year**, or **Start year to current year**. For a range, also enter a **Start year**, such as ''2024''.
+  - To make the copyright notice clickable, enter a full HTTP or HTTPS address in **Copyright link (optional, HTTP or HTTPS)**. Save the settings.
+
+With a start year of ''2024'' and a current year of ''2026'', the notice looks like this:
+
+<code text>
+© Example Editorial Team 2024–2026
+</code>
+
+===== 2. Enter a tagline =====
+
+Under **Content elements**, open **Tagline**. Enter and save a short line that describes the wiki. Leave the field blank to remove the tagline.
+
+<code text>
+Collecting and sharing knowledge
+</code>
+
+{{canvas_handbuch:en:admin:user:copyright_slogan_einstellungen.png?970|The Tagline and Copyright panels with example text, a year range, and a start year of 2024}}
+
+===== 3. Assign both items to the footer =====
+
+  - Open **Page layout → Footer** and expand the desired column, such as **About this wiki**. If you need to create columns, see [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]].
+  - Under **Add content element**, select **Copyright** and click **Add**. Repeat for **Tagline**.
+  - Use the arrows in the table to set the order. For both entries, check **Desktop**, **Tablet**, and **Phone**. Click **Save visibility** if you make changes.
+
+{{canvas_handbuch:en:admin:user:copyright_slogan_zuordnung.png?928|Copyright and Tagline in the same footer column, with their order and device visibility controls}}
+
+===== 4. Check the result =====
+
+Open a regular wiki page and scroll to the footer. Check that both items appear in the chosen order. If either is missing, check that its text field is filled in and that the footer, column, and content element are visible on the device you are testing. If you entered a copyright link, click it to check the destination.

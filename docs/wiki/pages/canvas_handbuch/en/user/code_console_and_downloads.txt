@@ -1,0 +1,58 @@
+====== Source code, console commands, and downloads ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:quellcode_konsolenbefehl_download|Deutsch]]
+
+Source code and commands are easier to read in separate blocks. DokuWiki preserves indentation and line breaks. RoWa Canvas adds features such as a language label and separate labels for commands and output.
+
+===== 1. Show source code with a language label =====
+
+Paste this example into the wiki editor. The ''php'' language identifier tells DokuWiki how to highlight the code. Preview displays the source without executing it.
+
+<file text>
+<code php>
+echo "Test passed";
+</code>
+</file>
+
+If the **Copy** button is available, use it to copy the code to the clipboard. DokuWiki provides this button when the browser allows clipboard access on the page, for example over HTTPS. You can also select and copy the text manually. Scroll horizontally within the block to read long lines.
+
+===== 2. Offer a downloadable code block with line numbers =====
+
+Use ''file'' with a filename to make the block downloadable. The two options in this example enable line numbers and start numbering at line 7 so you can refer to specific lines.
+
+<code text>
+<file php beispiel.php [enable_line_numbers=true start_line_numbers_at=7]>
+<?php
+echo "Test passed", PHP_EOL;
+</file>
+</code>
+
+In the reading view, click **beispiel.php** to download the source. The line numbers appear on the page. The downloaded file contains the source code without the line numbers.
+
+{{canvas_handbuch:en:user:quellcode_dateidownload.png?1000|PHP example with a download link, Copy button, and line numbers 7 and 8}}
+
+===== 3. Separate the console command from its expected output =====
+
+With **WRAP** installed, you can label the command and its expected output as separate blocks. This example uses Bash. The command prints ''Test passed''.
+
+<file text>
+<WRAP canvas-console-command>
+<code bash>
+printf '%s\n' 'Test passed'
+</code>
+</WRAP>
+
+<WRAP canvas-console-output>
+<code>
+Test passed
+</code>
+</WRAP>
+</file>
+
+RoWa Canvas labels the blocks **Console command** and **Console output** and styles the output separately. Canvas hides the DokuWiki copy button in the output block. To try the example, copy the command and compare the terminal output with the second block.
+
+{{canvas_handbuch:en:user:quellcode_konsole.png?1000|Separate Canvas blocks for the Bash command and its expected output}}
+
+This layout requires WRAP in addition to DokuWiki and the Canvas template. Without WRAP, use two ordinary code blocks with separate headings.
+
+To link to an existing attachment in the Media Manager, use its media ID. See [[canvas_handbuch:en:user:links_files_and_media|Links, file references, and media]] for an example.

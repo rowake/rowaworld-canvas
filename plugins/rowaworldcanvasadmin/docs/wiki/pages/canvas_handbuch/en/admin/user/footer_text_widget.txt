@@ -1,0 +1,40 @@
+====== Create a text widget and assign it to the footer ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:text_widget_fusszeile|Deutsch]]
+
+Use a text widget to display a short notice in the footer of several wiki pages. In this example, you create a widget named **Contact the editors** and assign it to the **Quick links** column.
+
+===== 1. Create a text widget =====
+
+  - As an administrator, open **Admin → Template configuration → Content elements → Widget library**.
+  - Open **New widget**. Enter **Contact the editors** as the **Name** and select **Text** as the **Widget type**.
+  - Paste the sample below into the **Text** field. Leave the filters blank so the notice can appear on all eligible pages.
+  - Click **Create widget** at the bottom of the form. Check that the **Active** checkbox is selected for the widget in the library.
+
+<code text>
+Found an error?
+Contact the editors and tell them which wiki page is affected.
+</code>
+
+The widget preserves line breaks and displays DokuWiki markup and HTML as literal text. For an example with clickable links, see [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]].
+
+{{canvas_handbuch:en:admin:user:text_widget_anlegen.png?1000|The text widget editor with the Contact the editors name and a two-line notice}}
+
+===== 2. Assign the widget to a footer column =====
+
+  - Open **Page layout → Footer** and expand the **Quick links** column. If you need to create columns first, follow [[canvas_handbuch:en:admin:user:footer_columns|Set up a footer with multiple columns]].
+  - Under **Add content element**, select **Contact the editors** and click **Add**.
+  - Check the **Desktop**, **Tablet**, and **Phone** options. Click **Save visibility** if you change them.
+
+{{canvas_handbuch:en:admin:user:text_widget_zuordnung.png?928|Contact the editors assigned to Quick links and enabled for desktop, tablet, and phone}}
+
+===== 3. Check the output and update the text =====
+
+Open a regular wiki page and scroll to the footer. The **Contact the editors** title and the two lines of text should appear. If the widget is missing, check that it is active and published and that the footer, column, and widget are visible on the device you are testing. Namespace, page, or group filters can also restrict where the notice appears.
+
+To update the text, open **Manage → Edit widget** in the widget library. Replace the text with this shorter example, then click **Publish changes**. The new text appears wherever the widget is already assigned.
+
+<code text>
+Questions about this page?
+Contact the editors.
+</code>

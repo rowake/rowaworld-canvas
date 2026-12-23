@@ -1,0 +1,81 @@
+====== Install and update the template ======
+
+[[canvas_handbuch:en:technical:start|Technical Guide]] · [[canvas_handbuch:de:technik:template_installieren_aktualisieren|Deutsch]]
+
+RoWa Canvas controls how the wiki looks in the browser and in print. The public release archive is named ''rowaworldcanvas.zip''. To edit Canvas settings in the wiki, also install the matching admin package. See [[canvas_handbuch:en:admin:technical:install_update_plugin|Install and update the admin plugin]].
+
+===== Dependencies =====
+
+RoWa Canvas can render the wiki layout with DokuWiki alone. The following table shows which features require additional components.
+
+^ Component ^ Requirement ^ Purpose ^
+| **RoWa Canvas** | Required for RoWa Canvas Admin | The admin plugin needs the matching template to be active. Use both components from the same release. |
+| **DokuWiki Configuration Manager** (''config'') | Required for RoWa Canvas Admin | The plugin uses it to read and save settings. Configuration Manager comes with DokuWiki. |
+| **RoWa Canvas Admin** (''rowaworldcanvasadmin'') | Optional for the base layout, required for some features | Provides the Canvas configuration interface, Canvas wiki syntax, and delivery of uploaded fonts. |
+| **DokuWiki Extension Manager** (''extension'') | Optional | Lets you upload the ZIP in the browser. You can also unpack the archive on the server. |
+| **Wrap, Include, or a Markdown plugin** | Optional | Needed only for wiki pages that use that plugin's syntax or features. |
+| **Other templates** | Optional | You can install other templates alongside RoWa Canvas. |
+
+===== 1. Prepare the installation =====
+
+  - Have the ZIP file and a DokuWiki administrator account ready.
+  - Before updating, back up the existing template directory, wiki configuration, and wiki data. If you use RoWa Canvas Admin, also create a [[canvas_handbuch:en:admin:user:backups|template configuration backup]].
+  - Update the template and admin plugin from the same release in one maintenance window so the layout, settings, and Canvas wiki syntax stay compatible.
+
+===== 2. Install the template through DokuWiki =====
+
+  - Open **Admin → Extension Manager → Manual Install**.
+  - Under **Upload Extension**, select ''rowaworldcanvas.zip''.
+  - When updating an existing installation, back it up first and then enable **Overwrite existing files**. Click **Install**.
+  - Check that RoWa Canvas appears under **Installed Templates**.
+
+{{canvas_handbuch:en:technical:template_installation_upload.png?950|Manual Install in Extension Manager with the extension upload form and the overwrite option selected for an update}}
+
+===== 3. Select and save the template =====
+
+Open **Admin → Configuration Settings**. Under **Basic**, select ''rowaworldcanvas'' in the **Template** setting. Save at the bottom of the configuration page. If the template was already active, check that it is still selected.
+
+{{canvas_handbuch:en:technical:template_installation_aktivieren.png?950|DokuWiki Configuration Settings showing rowaworldcanvas selected as the template under Basic}}
+
+===== 4. Alternative - Unpack the ZIP on the server =====
+
+If you cannot upload the ZIP through DokuWiki, unpack it on the server with PowerShell 7. Start in the directory containing the ZIP file and adjust the wiki path for your installation.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$archive = (Resolve-Path -LiteralPath 'rowaworldcanvas.zip' -ErrorAction Stop).Path
+$staging = Join-Path ([IO.Path]::GetTempPath()) ('canvas-template-' + [guid]::NewGuid())
+Expand-Archive -LiteralPath $archive -DestinationPath $staging -ErrorAction Stop
+
+$source = Join-Path $staging 'rowaworldcanvas'
+$templateRoot = Join-Path $wiki 'lib/tpl'
+$target = Join-Path $templateRoot 'rowaworldcanvas'
+if (!(Test-Path -LiteralPath (Join-Path $source 'template.info.txt') -PathType Leaf)) {
+    throw 'The ZIP does not contain a complete RoWa Canvas template directory.'
+}
+if (!(Test-Path -LiteralPath $templateRoot -PathType Container)) {
+    throw 'The template directory for the specified wiki is missing.'
+}
+if (Test-Path -LiteralPath $target) {
+    throw 'Back up the existing template directory outside the wiki before replacing it.'
+}
+Copy-Item -LiteralPath $source -Destination $target -Recurse -ErrorAction Stop
+</code>
+
+For a manual update, move the backed-up old directory out of ''lib/tpl/'' to the backup location before running the copy step. After copying, check for ''lib/tpl/rowaworldcanvas/template.info.txt''. An extra ''rowaworldcanvas'' subdirectory prevents DokuWiki from finding the metadata at the expected location.
+
+===== 5. Check the installation =====
+
+Use the following command to read the installed template version and compare it with the intended release version.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$templateInfo = Join-Path $wiki 'lib/tpl/rowaworldcanvas/template.info.txt'
+Select-String -LiteralPath $templateInfo -Pattern '^version\s+'
+</code>
+
+Open the wiki home page and check the layout in wide and narrow browser windows. Open a guest-accessible page in a private browser window as well. If RoWa Canvas Admin is installed, check that **Template configuration** opens.
+
+If the new layout causes problems after an update, temporarily select the previous template under **Configuration Settings**. To roll back to the previous RoWa Canvas version, restore the backed-up template files and the matching admin plugin if applicable. For more checks, see [[canvas_handbuch:en:admin:technical:troubleshooting|Troubleshooting]].
+
+Import the wiki handbooks separately by following ''docs/wiki/INSTALLATION.txt'' in the unpacked template package.

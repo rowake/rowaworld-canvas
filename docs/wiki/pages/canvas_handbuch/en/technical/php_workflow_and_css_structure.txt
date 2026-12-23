@@ -1,0 +1,53 @@
+====== PHP workflow and CSS structure ======
+
+[[canvas_handbuch:en:technical:start|Technical Guide]] · [[canvas_handbuch:de:technik:php_ablauf_css_aufbau|Deutsch]]
+
+DokuWiki handles the request and provides the page context. RoWa Canvas uses that context to generate the HTML. The browser then applies the stylesheets. Paths in this chapter are relative to the template directory ''lib/tpl/rowaworldcanvas/''.
+
+===== From the page request to HTML =====
+
+  - **DokuWiki prepares the request.** It determines the page ID, action, and access permissions. When a wiki page is displayed, the action is ''show''.
+  - **main.php reads the template configuration.** It retrieves the effective settings through ''tpl_getConf()''. Functions in ''php/'' prepare device classes, colors, typography, menus, and widgets, among other things.
+  - **The template generates HTML.** It outputs the enabled layout areas and their assigned elements. In the content area it calls ''tpl_content()''. Depending on the action, DokuWiki provides the wiki article, the editor, or an admin view.
+  - **The browser applies the styles.** CSS controls widths, spacing, and visibility by device class. JavaScript handles interactions such as opening the sidebar.
+
+The following example simplifies the preparation in ''main.php''. ''canvasLayoutBreakpoints()'' reads the configured widths and uses the defaults if the values are invalid. ''canvasTypographyCss()'' generates CSS for the font settings. This example prepares the regular page view without the admin font preview.
+
+<code php>
+$breakpoints = canvasLayoutBreakpoints();
+$typographyCss = canvasTypographyCss(false);
+</code>
+
+To investigate an HTML issue, inspect the element in the browser, then search for its ID in ''main.php''. Common starting points are ''dokuwiki__header'' for the header, ''dokuwiki__content'' for the main content, ''rowaworld-canvas-sidebar'' for the sidebar, and ''dokuwiki__footer'' for the footer.
+
+===== Where styles are defined =====
+
+^ File ^ Purpose ^
+| ''vendor/bootstrap/bootstrap.min.css'' | Bundled styles for the grid, spacing, buttons, and other components. |
+| ''css/layout.css'' | Screen layout areas, device classes, sidebar, table of contents, and shared components. |
+| ''css/admin.css'' | Additional screen styles for the DokuWiki administration interface. |
+| ''css/media-manager.css'' | Additional styles for the standalone Media Manager page. |
+| ''css/print.css'' | Styles for print preview and printed output. |
+| ''style.ini'' | Fallback color values for styles compiled by DokuWiki. |
+
+''main.php'' can also include CSS generated from the configuration in the HTML. This example from ''css/layout.css'' shows how the base line height uses the configured value. If the variable is unset, the browser uses the multiplier ''1.5''.
+
+<code css>
+:root {
+    --bs-body-line-height: var(--canvas-base-line-height, 1.5);
+}
+</code>
+
+Put wiki-specific rules in that wiki's ''conf/userstyle.css''. In the browser's developer tools, the **Styles** panel shows the file or style block a rule comes from. **Computed** shows the value applied to the selected element.
+
+===== The same page on a desktop and a phone =====
+
+The default breakpoints are 768 pixels for tablets and 992 pixels for desktops. If the wiki has custom breakpoints, ''main.php'' substitutes them into the served version of ''css/layout.css''. Check the stylesheet actually delivered to the browser when investigating layout changes.
+
+In the example configuration, the sidebar sits beside the article at desktop widths. At phone widths, the **Sidebar** button opens it. Both layouts show the same page.
+
+{{canvas_handbuch:en:technical:template_php_css_desktop.png?1000|The workshop handbook on a desktop, with the header, information bar, sidebar beside the article, and footer}}
+
+{{canvas_handbuch:en:technical:template_php_css_smartphone.png?375|The same workshop handbook at phone width, with the Sidebar button visible and the sidebar closed}}
+
+When changing the layout, check it just below and above the configured breakpoint. For color changes, check both **Light** and **Dark** modes. For printed output, open print preview.

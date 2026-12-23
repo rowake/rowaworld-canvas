@@ -1,0 +1,55 @@
+====== Add an image with a description ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:bild_mit_beschreibung|Deutsch]]
+
+This example uses a workstation illustration to show how to insert an image, write alternative text, and add a description that all readers can see.
+
+===== 1. Upload the image in the Media Manager =====
+
+  - Open the **Media Manager** from the site tools or the media picker in the wiki editor. The available tools depend on the wiki configuration and your permissions.
+  - Select the media namespace. This example uses ''beispiele''. Upload ''arbeitsplatz.png'' and note its media ID, ''beispiele:arbeitsplatz.png''.
+  - If you do not have upload permission, contact the wiki administrator or use an image that is already available to your readers.
+
+===== 2. Set the image width and alternative text =====
+
+Paste the following markup into the wiki page and replace the media ID if needed. The leading colon makes the path independent of the page's namespace. The number ''420'' sets the requested width in pixels. The alternative text follows the vertical bar.
+
+<code text>
+{{:beispiele:arbeitsplatz.png?420&nolink|Sketch with a monitor in the center, a docking station to its left, and a keyboard in front}}
+</code>
+
+The ''nolink'' option displays the image without making it clickable. Otherwise, DokuWiki uses its default destination for image links. Keep the alternative text brief and describe what matters in the context of the page. Screen readers can read this text aloud, and browsers can display it if the image is unavailable. To give all readers a visible description, add a separate paragraph.
+
+===== 3. Add a visible description and check the preview =====
+
+Place a paragraph below the image to explain what readers should look for or to credit the source.
+
+<code text>
+{{:beispiele:arbeitsplatz.png?420&nolink|Sketch with a monitor in the center, a docking station to its left, and a keyboard in front}}
+
+**Figure - Workstation for issuing equipment.** The docking station is below and to the left of the monitor.
+</code>
+
+Choose **Preview**. Check that the image appears and that the description remains readable underneath it. Narrow the browser window to check the layout. RoWa Canvas limits images in the article to the available space. Save the page once the image and description look right.
+
+{{canvas_handbuch:en:user:bild_editor_quelltext.png?1000|The wiki editor showing the image markup, requested width, alternative text, and visible description}}
+
+{{canvas_handbuch:en:user:bild_artikel_beschreibung.png?1000|The workstation sketch rendered on the wiki page with its description underneath}}
+
+===== What RoWa Canvas provides for images =====
+
+^ Feature ^ When to use it ^
+| **Fit images to the content width** | Keep an image within the article at both desktop and narrow window widths. |
+| **Image widget with title, description, and source credit** | Reuse an image with these details or place it in a layout area. This requires RoWa Canvas Admin. |
+| **Image dialog, gallery, and before-and-after comparison** | Let readers enlarge an image or browse several. This Canvas syntax uses published image widgets from RoWa Canvas Admin. |
+| **Confirmation before loading external images** | With the admin plugin enabled, Canvas can show the provider and a load button before displaying an external image in the regular reading view. Locally uploaded images follow DokuWiki media permissions. |
+
+For an enlargable view of a single image, use the gallery syntax with one image widget. Replace the placeholder ID with the ID shown in the widget editor. Press **Esc** to close the image dialog.
+
+<code text>
+{{canvasgallery>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}
+</code>
+
+{{canvas_handbuch:en:user:bild_canvas_dialog.png?1000|The Canvas image dialog showing the enlarged workstation sketch, its description, and its source credit}}
+
+If the image is missing, check the media ID, filename, and read permissions. To create and publish an image widget, see [[canvas_handbuch:en:admin:user:footer_image_widget|Create an image widget and assign it to the footer]].

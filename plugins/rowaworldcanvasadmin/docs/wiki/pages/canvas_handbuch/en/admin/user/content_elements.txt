@@ -1,0 +1,77 @@
+====== Content elements ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:inhaltselemente|Deutsch]]
+
+As an administrator, open **Admin → Template configuration → Content elements** to edit the elements and their settings. To assign an element to an area or change which devices show it, open [[canvas_handbuch:en:admin:user:page_layout|Page layout]]. Each area lists the elements available for assignment.
+
+===== Settings overview =====
+
+{{canvas_handbuch:en:admin:user:inhaltselemente_uebersicht.png?1000|The four groups on the Content elements tab}}
+
+^ Group ^ Settings ^ What you can configure ^
+| Wiki identity | Wiki title | Set the wiki name that appears in places such as the browser tab. |
+| ::: | Logo | Use the DokuWiki logo, select an image from the Media Manager, or choose a logo from a design package when one is available. |
+| ::: | Tagline | Enter a short description of the wiki. Leave the field blank to remove the tagline. |
+| ::: | Copyright | Set the text, an optional link, and the year. |
+| Navigation and users | Search | Configure the search field or icon, placeholder text, live suggestions, and defaults for full-text search. |
+| ::: | Page path and recently visited pages | Configure breadcrumbs and browsing history, including the number of recently visited pages and whether navigation stays visible while scrolling. |
+| ::: | Page index and page tree | Configure labels, sorting, namespace depth, and excluded pages or namespaces. |
+| ::: | Navigation menus | Create, edit, and reorder menus and menu items. |
+| ::: | Site, page, and user tools | Show or hide groups and individual tools and adjust their appearance. Available actions also depend on DokuWiki permissions. |
+| ::: | Login display | Choose whether signed-in users see their login name. |
+| Article and supplementary content | Wiki article | Configure typographic substitutions and the heading level for section editing. Edit the article text on the wiki page itself. |
+| ::: | Table of contents | Set the minimum number of headings, choose heading levels, and configure how the table of contents behaves. |
+| ::: | Included wiki page | Set the page name, heading, icon, and whether the included page can be expanded or collapsed. |
+| ::: | Widget library | Create and manage reusable text, link list, image, HTML and CSS, and page information widgets. |
+| Page information and messages | Page information | Choose whether to show the page name, last edit, and editor, and configure how they appear in the footer. |
+| ::: | Success and error messages | Set message colors for light and dark modes. These settings are also available on the **Colors** tab. |
+
+===== Example 1 - Save a tagline =====
+
+Open **Tagline**, enter a short line, and click **Save settings**. You can use this example:
+
+<code text>
+Collecting and sharing knowledge
+</code>
+
+To display the tagline in the footer, see [[canvas_handbuch:en:admin:user:footer_copyright_tagline|Show copyright and tagline in the footer]]. To add a logo, see [[canvas_handbuch:en:admin:user:footer_logo|Show the logo in the footer]].
+
+===== Example 2 - Check the table of contents =====
+
+{{canvas_handbuch:en:admin:user:inhaltselemente_inhaltsverzeichnis.png?970|The Table of contents panel with heading levels, minimum heading count, and display and interaction options}}
+
+  - Open **Table of contents**. In the DokuWiki settings, set the minimum number of headings to **3**, the first level to **1**, and the last level to **3** for this test. These settings apply to the entire wiki.
+  - Enable the option to show the table of contents on wiki pages and click **Save table of contents**. In **Page layout**, check that the table of contents is assigned to an area and visible on the device you are testing.
+  - Save the following DokuWiki markup on a test page. Open the page and check that each table of contents link jumps to the corresponding section.
+
+<code text>
+====== Wiki handbook ======
+
+===== Introduction =====
+This guide explains how to use the wiki.
+
+===== Getting started =====
+Create your first wiki page.
+
+==== Edit a page ====
+Open the page and click Edit.
+
+===== Help =====
+Find more information here.
+</code>
+
+===== Example 3 - Create a notice widget =====
+
+Open **Widget library → New widget**. Name the widget **Editorial notice** and select **HTML and CSS**. Copy the first block into **Text** and the second into **CSS for this widget**.
+
+<code html>
+<p>Found an error? Send the editors a link to this page.</p>
+</code>
+
+<code css>
+color: #24292f;
+background-color: #fff3cd;
+padding: 12px;
+</code>
+
+Check the preview, click **Create widget**, and confirm that **Active** is checked in the library. Then follow [[canvas_handbuch:en:admin:user:footer_html_css_widget|Create an HTML and CSS widget and assign it to the footer]] to assign the widget. For a notice without custom formatting, see [[canvas_handbuch:en:admin:user:footer_text_widget|Create a text widget and assign it to the footer]].

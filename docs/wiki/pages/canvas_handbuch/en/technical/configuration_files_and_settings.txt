@@ -1,0 +1,58 @@
+====== Configuration, files, and settings ======
+
+[[canvas_handbuch:en:technical:start|Technical Guide]] · [[canvas_handbuch:de:technik:konfiguration_dateien_einstellungen|Deutsch]]
+
+After [[canvas_handbuch:en:technical:install_update_template|installation]], DokuWiki loads the template settings on each page request. The examples below assume the public template with ID ''rowaworldcanvas'' is active. Paths are relative to the DokuWiki installation directory.
+
+===== Which file does what? =====
+
+^ File or directory ^ Purpose ^
+| ''conf/local.php'' | Stores installation-specific settings. Saved template values are under ''$conf['tpl']['rowaworldcanvas']''. Use the template configuration interface for routine changes. |
+| ''conf/local.protected.php'' | Stores settings enforced on the server. These values take precedence over local settings and are read-only in Configuration Manager. |
+| ''lib/tpl/rowaworldcanvas/conf/default.php'' | Provides the template defaults. DokuWiki uses them when no value has been set for a key. |
+| ''lib/tpl/rowaworldcanvas/conf/metadata.php'' | Defines input types and permitted values. For example, the maximum content width can range from 320 to 2560 pixels. |
+| ''lib/tpl/rowaworldcanvas/lang/'' | Contains translated labels and messages for the template. The Canvas administration interface uses the admin plugin's language directory. |
+| ''conf/userstyle.css'' | Holds wiki-specific CSS rules. The files under ''lib/tpl/rowaworldcanvas/css/'' are part of the template package and can be replaced during an update. |
+| ''data/meta/rowaworldcanvas/'' | Contains design profiles, configuration backups, imported logos and fonts, and related files. The first part of the path depends on the DokuWiki metadata directory. Images from the Media Manager are stored in the configured media directory. |
+
+===== Which value takes effect? =====
+
+DokuWiki checks the protected value first, then the local value, and finally the bundled default. You can enforce one setting while leaving the others editable in the interface.
+
+These are two examples of local values in ''conf/local.php''. The width of ''1080'' limits the content width when full content width is disabled. The default color mode is ''light''. A color preference chosen in the browser can change the visible mode.
+
+<code php>
+$conf['tpl']['rowaworldcanvas']['content_max_width'] = 1080;
+$conf['tpl']['rowaworldcanvas']['color_mode_default'] = 'light';
+</code>
+
+{{canvas_handbuch:en:technical:template_konfiguration_lokal.png?938|Configuration Manager excerpts showing the editable content width of 1080 pixels and the editable default color mode set to light}}
+
+If you add the following line to ''conf/local.protected.php'', the default color mode becomes ''dark''. The local content width still applies.
+
+<code php>
+$conf['tpl']['rowaworldcanvas']['color_mode_default'] = 'dark';
+</code>
+
+{{canvas_handbuch:en:technical:template_konfiguration_geschuetzt.png?938|Configuration Manager excerpts showing the editable content width and the protected default color mode set to dark}}
+
+===== Read settings in the template =====
+
+In PHP, use ''tpl_getConf()'' after DokuWiki has initialized. The function reads the effective value for the active template. Its second argument supplies a fallback if the key is missing. This example is for PHP code inside the template.
+
+<code php>
+$maxWidth = (int) tpl_getConf('content_max_width', 1200);
+$defaultMode = (string) tpl_getConf('color_mode_default', 'auto');
+</code>
+
+To display the bundled defaults for both keys in PowerShell, adjust the wiki path and run the following command. It reads only the default settings file from the template package.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$defaults = Join-Path $wiki 'lib/tpl/rowaworldcanvas/conf/default.php'
+Select-String -LiteralPath $defaults -SimpleMatch 'content_max_width', 'color_mode_default'
+</code>
+
+===== Before an update =====
+
+Back up the wiki configuration and data, including metadata and media. A backup from the Canvas admin **Backups** tab helps restore template settings. For details on configuration files, design profiles, and backups, see [[canvas_handbuch:en:admin:technical:configuration_files_backups|Configuration, files, and backups]] in the Admin Technical Guide.

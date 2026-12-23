@@ -1,0 +1,80 @@
+====== CSS-Selektoren der Konfiguration ======
+
+[[canvas_handbuch:de:admin:benutzung:start|Zum Benutzerhandbuch]]
+
+[[canvas_handbuch:en:admin:user:css_selectors|English]]
+
+Die Tabelle ordnet die CSS-Ziele den Einstellungen von RoWa Canvas Admin zu. Die Selektoren sind für eigene Anpassungen lesbar zusammengefasst. Je nach Einstellung grenzt RoWa Canvas das Ziel zusätzlich ein, etwa bei der Typografie von Überschriften auf den Seiteninhalt außerhalb von Widgets und Inhaltsverzeichnis.
+
+^ Konfigurationsbereich ^ CSS-Selektor ^ Angesprochenes Element ^
+| Allgemein | ''%%[data-canvas-page-content] a.mediafile%%'' | Dateiverweise im Seiteninhalt |
+| Layoutbereiche / Farben | ''%%#dokuwiki__top%%'' | Gesamte Wiki-Seite |
+| Layoutbereiche / Farben | ''%%[data-canvas-layout-color="header"]%%'' | Kopfbereich |
+| Layoutbereiche / Farben | ''%%[data-canvas-layout-color="headnav"]%%'' | Kopfnavigation |
+| Layoutbereiche / Farben | ''%%[data-canvas-layout-color="info"]%%'' | Infobereich |
+| Layoutbereiche / Farben | ''%%[data-canvas-layout-color="navigation"]%%'' | Seitenpfad (wenn nicht fixiert) |
+| Layoutbereiche / Farben | ''%%[data-canvas-layout-color="sidebar"]%%'' | Seitenleiste |
+| Layoutbereiche / Farben | ''%%[data-canvas-layout-color="content"]%%'' | Inhaltsbereich |
+| Layoutbereiche / Farben | ''%%[data-canvas-layout-color="footer"]%%'' | Fußbereich |
+| Navigation / Typografie | ''%%#canvas-head-navigation%%'' | Kopfnavigation |
+| Navigation / Typografie | ''%%[data-canvas-navigation-menu] ul%%'' | Linklisten der konfigurierten Navigationsmenüs |
+| Navigation / Typografie | ''%%#canvas-breadcrumbs .breadcrumb%%'' | Brotkrumennavigation |
+| Inhaltselemente / Typografie | ''%%[data-canvas-header-title]%%'' | Wiki-Titel im Kopfbereich |
+| Inhaltselemente / Typografie | ''%%[data-canvas-header-tagline]%%'' | Slogan im Kopfbereich |
+| Inhaltselemente / Farben | ''%%#qsearch__in%%'' | Suchfeld |
+| Inhaltselemente / Seitenlayout | ''%%[data-canvas-widget-id]%%'' | Ausgegebene Widgets in den Layoutbereichen |
+| Typografie | ''%%#rowaworld-canvas-sidebar%%'' | Schrift im Seitenleistenbereich |
+| Typografie | ''%%#dokuwiki__footer%%'' | Schrift im Fußbereich |
+| Farben / Typografie | ''%%[data-canvas-page-content]%%'' | Inhalt einer angezeigten Wiki-Seite |
+| Farben / Typografie | ''%%[data-canvas-page-content] :is(h1,h2,h3,h4,h5,h6)%%'' | Überschriften der Ebenen 1 bis 6 |
+| Typografie | ''%%[data-canvas-page-content] a:is(.wikilink1,.wikilink2,.urlextern,.interwiki,.mail,.mediafile)%%'' | Interne, externe und weitere Dateiverweise oder Links |
+| Farben / Typografie | ''%%[data-canvas-page-content] :is(button,input[type=button],input[type=submit],input[type=reset],a.btn)%%'' | Schaltflächen im Seiteninhalt |
+| Farben / Typografie | ''%%[data-canvas-page-content] table.inline th%%'' | Kopfzellen von Wiki-Tabellen |
+| Farben / Typografie | ''%%[data-canvas-page-content] table.inline td%%'' | Datenzellen von Wiki-Tabellen |
+| Farben / Typografie | ''%%[data-canvas-page-content] :is(ul,ol)%%'' | Unnummerierte und nummerierte Listen |
+| Farben | ''%%[data-canvas-page-content] :is(ul,ol) li::marker%%'' | Aufzählungszeichen und Listennummern |
+| Farben / Typografie | ''%%[data-canvas-page-content] blockquote%%'' | Zitatblöcke |
+| Farben / Typografie | ''%%[data-canvas-page-content] figcaption%%'' | Bildbeschriftungen |
+| Farben / Typografie | ''%%[data-canvas-page-content] pre:is(.code,.file):not(.console-output)%%'' | Quellcode- und Dateiblöcke |
+| Farben / Typografie | ''%%[data-canvas-page-content] pre.console-output%%'' | Konsolenausgaben |
+| Typografie | ''%%[data-canvas-page-content] code:not(pre *)%%'' | Festbreitenschrift im Fließtext |
+| Farben / Typografie | ''%%[data-canvas-page-content] :is(.alert,div.plugin_wrap:is(.wrap_info,.wrap_tip,.wrap_important,.wrap_alert,.wrap_question,.wrap_recommendation,.wrap_canvas-success,.wrap_canvas-example,.wrap_canvas-experience,.wrap_canvas-notice))%%'' | Meldungen und unterstützte WRAP-Hinweise |
+| Farben | ''%%[data-canvas-page-content] .card%%'' | Karten |
+| Farben | ''%%[data-canvas-page-content] :is(.border,.border-top,.border-end,.border-bottom,.border-start):not(.card)%%'' | Elemente mit Rahmenklassen außerhalb der Kartenregel |
+| Typografie | ''%%[data-canvas-form-content] form%%'' | Formulare im Inhaltsbereich |
+| Farben / Typografie | ''%%[data-canvas-form-content] :is(input,textarea,select)%%'' | Eingabefelder und Auswahllisten. Die Konfiguration unterscheidet nach Feldtyp. |
+| Farben | ''%%html[data-bs-theme="light"], html[data-bs-theme="dark"]%%'' | Aktiver heller oder dunkler Farbmodus. Vor einen Zielselektor setzen. |
+
+===== Kopierbare CSS-Beispiele =====
+
+Füge die Beispiele einzeln am Ende von conf/userstyle.css im Testwiki ein und lade die betroffene Seite neu. Wenn eine bestehende Regel dieselbe Eigenschaft mit höherer Priorität setzt, passe diese Regel an.
+
+==== Abstand über Tabellen ====
+
+Auf einer Wiki-Seite mit Tabelle prüfen, ob der Abstand oberhalb der Tabelle zunimmt.
+
+<code css>
+[data-canvas-page-content] table.inline {
+    margin-block-start: 1.5rem;
+}
+</code>
+
+==== Festbreitenschrift im Hellmodus ====
+
+Auf einer Wiki-Seite mit dem Beispiel %%''(PDF, 20 KB)''%% prüfen, ob die Dateigröße die Farbe des umgebenden Textes übernimmt.
+
+<code css>
+html[data-bs-theme="light"] [data-canvas-page-content] code:not(pre *) {
+    color: inherit;
+}
+</code>
+
+==== Wiki-Titel hervorheben ====
+
+Bei eingeblendetem Wiki-Titel prüfen, ob die Buchstaben im Kopfbereich etwas weiter auseinanderstehen.
+
+<code css>
+[data-canvas-header-title] {
+    letter-spacing: 0.04em;
+}
+</code>

@@ -1,0 +1,56 @@
+====== Screen and print layout ======
+
+[[canvas_handbuch:en:user:start|User Guide]] · [[canvas_handbuch:de:benutzung:bildschirm_und_druck|Deutsch]]
+
+A short inventory list shows how the same wiki page appears on screen and in print. Start with a standard table, then add sorting and filtering if you need them.
+
+===== 1. Check the page in the browser =====
+
+Open the wiki page. If the **Color mode** switch is available, choose **Light** or **Dark**. The available options depend on the wiki settings. Switching modes changes the appearance in the browser. The page text stays the same.
+
+Narrow the browser window. If a table is too wide, RoWa Canvas lets you scroll horizontally within the table to see the other columns. Short column headings help on narrow screens.
+
+Paste this DokuWiki markup into a test page. Carets delimit the column headings, and vertical bars separate the data cells.
+
+<code text>
+====== Inventory list ======
+
+Use this list to check the stock of loan equipment.
+
+^ Equipment ^ Quantity ^ Status ^
+| Laptop | 2 | Available |
+| Headset | 10 | Available |
+| Projector | 1 | On loan |
+</code>
+
+===== 2. Add sorting and filtering to the table =====
+
+If **WRAP** is enabled, wrap the table as shown below. The ''canvascaption'' line adds a visible caption and requires **RoWa Canvas Admin**. Omit that line if the admin plugin is unavailable.
+
+<code text>
+<WRAP canvas-table-sort canvas-table-filter>
+<canvascaption>Loan equipment overview</canvascaption>
+^ Equipment ^ Quantity ^ Status ^
+| Laptop | 2 | Available |
+| Headset | 10 | Available |
+| Projector | 1 | On loan |
+</WRAP>
+</code>
+
+Click a column heading to sort. Click it again to reverse the order. Enter ''Headset'' in the filter field to show just that row. Clear the filter to show all rows again. Sorting and filtering affect the current view and leave the wiki markup unchanged.
+
+{{canvas_handbuch:en:user:bildschirm_druck_hell.png?1000|The inventory list in Light mode with all three rows and the table filter}}
+
+{{canvas_handbuch:en:user:bildschirm_druck_dunkel.png?1000|The inventory list in Dark mode filtered to the Headset row}}
+
+===== 3. Print or save as PDF =====
+
+  - Choose **Print page** in the page tools if available. You can also open your browser's print preview, for example with **Ctrl+P** on Windows.
+  - In the preview, check the table width, page breaks, and print header. Select a printer or choose **Save as PDF** if your browser offers it.
+  - To omit the date, URL, or page number added by the browser, turn off its **Headers and footers** option if available. Information added by the Canvas print layout remains visible.
+
+RoWa Canvas uses light pages for printing and hides the screen navigation, edit buttons, and table filter. Rows hidden by the screen filter also appear in print. Depending on the wiki configuration, the print layout can add the logo, last modified date, source URL, or a copyright notice. The print styles specify A4. Also check the paper size in the print dialog.
+
+{{canvas_handbuch:en:user:bildschirm_druck_pdf.png?800|Canvas print layout for the inventory list, with the print header and all three equipment rows}}
+
+See [[canvas_handbuch:en:user:create_edit_wiki_pages|Create and edit wiki pages]] for help creating a test page.

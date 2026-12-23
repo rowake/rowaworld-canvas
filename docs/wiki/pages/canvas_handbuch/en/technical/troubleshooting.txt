@@ -1,0 +1,70 @@
+====== Troubleshooting ======
+
+[[canvas_handbuch:en:technical:start|Technical Guide]] · [[canvas_handbuch:de:technik:fehler_eingrenzen|Deutsch]]
+
+Start on a page where you can reproduce the problem. Record the page ID, browser window width, color mode, and whether you are signed in. Change one setting at a time so you can identify what affects the result.
+
+^ Symptom ^ First check ^
+| The whole wiki looks different from what you expected. | Check the active template and the package files. |
+| Colors, spacing, or icons are missing after an update. | Check which stylesheets the browser loaded and whether any stylesheet request failed. |
+| The sidebar or footer is missing only in a narrow window. | Check the breakpoints and the area's visibility settings. |
+| One menu or widget is missing. | Check its assignment, device visibility, and filters. |
+| A page is blank or shows a server error. | Record the time and URL, then check the current PHP or DokuWiki error log. |
+
+===== 1. Check the active template and its files =====
+
+Open **Admin → Configuration Settings → Basic**. The public RoWa Canvas package uses ''rowaworldcanvas'' as the **Template** setting. If it is missing from the list, check that the ZIP was unpacked into the correct directory.
+
+{{canvas_handbuch:en:technical:template_fehler_designvorlage.png?950|DokuWiki Configuration Settings with the standard dokuwiki template selected as a troubleshooting example}}
+
+The following PowerShell example checks for four files and displays the installed template version. Adjust the wiki path before running it. A value of ''False'' means the file is absent from the expected location. Check whether unpacking the archive created an extra directory level.
+
+<code powershell>
+$wiki = 'E:/xampp/htdocs/rowaworld'
+$template = Join-Path $wiki 'lib/tpl/rowaworldcanvas'
+'template.info.txt', 'main.php', 'css/layout.css', 'vendor/bootstrap/bootstrap.min.css' |
+    ForEach-Object {
+        [pscustomobject]@{
+            File = $_
+            Present = Test-Path -LiteralPath (Join-Path $template $_) -PathType Leaf
+        }
+    }
+
+$info = Join-Path $template 'template.info.txt'
+if (Test-Path -LiteralPath $info -PathType Leaf) {
+    Select-String -LiteralPath $info -Pattern '^version\s+'
+}
+</code>
+
+If files are missing or come from different versions, install the complete package as described in [[canvas_handbuch:en:technical:install_update_template|Install and update the template]].
+
+===== 2. Check stylesheets in the browser =====
+
+Open the browser's developer tools, switch to **Network**, and reload the affected page. Filter the requests by CSS. Check that Bootstrap loads from the template directory. With the default breakpoints, the browser also loads ''css/layout.css'' as a file. With custom breakpoints, the layout CSS can appear in an inline style block, so a separate request for ''layout.css'' may be absent.
+
+If an expected request returns ''404'', compare its URL with the files on the server. If the files exist, reload with the browser cache disabled. Once the files load, inspect the affected element under **Styles** and **Computed**. For example, a rule in the wiki's ''conf/userstyle.css'' may override the desired styling. For file locations, see [[canvas_handbuch:en:technical:php_workflow_and_css_structure|PHP workflow and CSS structure]].
+
+===== 3. Check what is missing at the affected window width =====
+
+Open **Layout areas → Entire page** and check the breakpoints. By default, the tablet layout starts at 768 pixels and the desktop layout at 992 pixels. Then check the device visibility of the affected area. The sidebar can be hidden entirely on phones.
+
+{{canvas_handbuch:en:technical:template_fehler_seitenleiste.png?938|Configuration Manager excerpts showing the 768-pixel tablet breakpoint, the 992-pixel desktop breakpoint, and the sidebar set to Completely hidden on phones}}
+
+Run this example in the browser console on the affected wiki page to read the viewport width and the sidebar state. If there is no sidebar element, ''Display'' shows ''Not in the HTML''. The computed value reports only the element's CSS ''display'' property. A collapsed sidebar can still be present in the HTML.
+
+<code javascript>
+const sidebar = document.getElementById('rowaworld-canvas-sidebar');
+console.table({
+    ViewportWidth: window.innerWidth,
+    Display: sidebar ? getComputedStyle(sidebar).display : 'Not in the HTML',
+    PhoneMode: sidebar?.dataset.mobileMode ?? '-',
+});
+</code>
+
+If only one element is missing, open **Page layout** and check its assignment to the area or footer column. For a widget, also check whether it is active and whether page, namespace, or user group filters apply. For restricted content, check the page using the affected account.
+
+===== 4. Check the error log and record your findings =====
+
+If a server error appears after an update, first check whether it affects all pages or only a particular action. In the DokuWiki log or the web server error log, look for the entry at the time you recorded. Note the first relevant error message, the affected file, and the package version. Remove credentials, session values, and confidential paths before sharing a log excerpt.
+
+For missing admin entries, read-only settings, or import problems, see [[canvas_handbuch:en:admin:technical:troubleshooting|Troubleshooting in the Admin Technical Guide]].

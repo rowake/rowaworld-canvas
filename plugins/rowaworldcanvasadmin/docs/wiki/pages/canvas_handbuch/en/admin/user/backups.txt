@@ -1,0 +1,71 @@
+====== Backups ======
+
+[[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:sicherung|Deutsch]]
+
+As an administrator, open **Admin → Template configuration → Backups**. Here you can back up template settings and later restore the entire configuration or selected sections. Back up wiki pages, media, and user accounts separately as part of your DokuWiki backup.
+
+===== Settings overview =====
+
+^ Panel or action ^ What you can do ^
+| Saved backups | Search, filter, sort, download, and select backups for restoration. Use **Manage backup** to rename a backup or protect it from deletion. |
+| Create backup | Save a full or partial backup of the current template configuration. |
+| Import backup | Verify and store a JSON backup, or review and import a ZIP backup with resources. |
+| Automatic backup | Enable backups before saving template settings and limit how many automatic backups are retained. |
+| Review factory settings | Preview the default values and reset selected settings. |
+
+===== 1. Create a backup before making changes =====
+
+  - Open **Create backup**. Enter a name, such as **Before changing colors**, and add a description if needed.
+  - Choose **Full template configuration** to save all template settings. For this example, choose **Selected sections** and select only **Colors**.
+  - Click **Create backup**. The new entry appears under **Saved backups**.
+
+{{canvas_handbuch:en:admin:user:sicherung_erstellen.png?970|The backup form with a name, description, and only the Colors section selected}}
+
+===== 2. Find and download backups =====
+
+Expand **Search and filter backups**. Search by name or description, or select an included section. Click **Apply filters**. To keep an important backup from being deleted, open **Manage backup** and select **Protect from deletion**.
+
+{{canvas_handbuch:en:admin:user:sicherung_liste.png?970|The filtered backup list with Download JSON and Review restore actions}}
+
+**Download JSON** saves a copy of the settings and their resource references. **ZIP with resources** may be available when the backup references available logos or fonts. Select resources that you have permission to share and include the required license information.
+
+===== 3. Restore a selected section =====
+
+  - Click **Review restore** for the backup you want to use. Expand **Changed settings** and check whether the expected fields are listed.
+  - For this example, select only **Colors** and confirm the restore. Click **Restore selection**. RoWa Canvas backs up the current configuration before applying the changes.
+  - Open a wiki page in the affected color mode to check the result. The backup created before the restore appears under **Saved backups**.
+
+{{canvas_handbuch:en:admin:user:sicherung_wiederherstellung.png?970|The restore preview showing the changed light background setting in the selected Colors section}}
+
+If you select **Design profiles and custom templates** for restoration, the backup replaces the existing collection. Profiles that are currently protected from deletion are kept.
+
+===== 4. Import a backup file =====
+
+Open **Import backup**. For a JSON file, choose **Verify and store JSON**. For a ZIP file, first click **Review ZIP backup** and check the listed resources. Select the same file again, confirm the import, and click **Import ZIP backup**. The imported backup appears in the list. Its settings are applied when you restore it.
+
+This short JSON example contains one color value. Save it as ''sample-color-backup.json'' and import it to try the workflow. The restore preview lists ''color_base_light_background'' under changed settings if the current value differs.
+
+<code json>
+{
+  "format_version": 1,
+  "template": "rowaworld_canvas",
+  "template_version": "1.0.2",
+  "kind": "manual",
+  "created_at": "2026-12-10T09:00:00+00:00",
+  "name": "Sample color backup",
+  "description": "Light base background color for the restore preview.",
+  "settings": {
+    "colors": {
+      "color_base_light_background": "#F4F7FB"
+    }
+  }
+}
+</code>
+
+RoWa Canvas **1.0.3** supports restoring backups from **1.0.2**. This example illustrates that version transition. For other versions, use a compatible backup from your wiki.
+
+===== 5. Configure automatic backups and review factory settings =====
+
+Under **Automatic backup**, enable **Back up automatically before saving template settings**. Enter a value such as **10** for **Maximum automatic backups** and click **Save preference**. When the limit is exceeded, the oldest eligible automatic backups are removed. Manual, imported, and protected backups are excluded from this cleanup.
+
+Click **Review factory settings** to preview the defaults. You can select sections, panels, or individual settings. RoWa Canvas creates a full backup before applying the confirmed reset.
