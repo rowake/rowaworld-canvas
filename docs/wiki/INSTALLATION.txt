@@ -1,3 +1,34 @@
+Install the wiki handbooks
+==========================
+
+The template package includes the shared manual index, the RoWa Canvas
+chapters and images, and an optional import script. The admin plugin package
+includes the RoWa Canvas Admin chapters and images. Installing the template
+and plugin through Extension Manager does not copy these pages into the wiki.
+
+On a Windows computer with PowerShell 7 and access to the wiki files, open
+the template package's docs/wiki directory and run:
+
+./Import-CanvasHandbuch.ps1 -WikiRoot 'E:/path/to/dokuwiki' -BundleRoot @('.', 'E:/path/to/rowaworldcanvasadmin/docs/wiki')
+
+Replace the example paths with your DokuWiki root (the folder containing
+doku.php) and the docs/wiki directory of the unpacked admin plugin package.
+Use -WhatIf to preview the changes. The script creates missing files and
+reports differing files that already exist. Review those differences before
+applying handbook updates to locally edited pages.
+
+For a manual import, copy the files from the pages and media directories of
+both packages into the wiki's corresponding data/pages and data/media
+directories. Keep the canvas_handbuch directory and its subdirectories.
+Skip existing files unless you have reviewed the differences. If the wiki
+uses custom storage paths, use its configured page and media directories.
+
+Open canvas_handbuch:start to choose a language. The English pages are under
+canvas_handbuch:en and the German pages are under canvas_handbuch:de. The two
+editions can share media using the existing media IDs.
+
+------------------------------------------------------------------------
+
 Die Wiki-Handbücher installieren
 
 Das Template-Paket enthält die Übersichtsseite, die beiden Startseiten für
