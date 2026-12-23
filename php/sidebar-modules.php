@@ -53,8 +53,8 @@ foreach (canvasSidebarModuleOrder((string) tpl_getConf('sidebar_module_order'), 
     if ($module === 'sitemap' && $iconFile === '') {
         $iconFile = CANVAS_SIDEBAR_MODULE_ICONS['tree'];
     }
-    $icon = $iconFile === '' ? '' : '<img src="' . hsc(DOKU_BASE . 'lib/images/menu/' . $iconFile)
-        . '" width="16" height="16" alt=""' . ($module === 'sitemap' ? '' : ' class="me-2"') . '>';
+    $iconUrl = hsc(DOKU_BASE . 'lib/images/menu/' . $iconFile);
+    $icon = $iconFile === '' ? '' : '<img src="' . $iconUrl . '" width="16" height="16" alt="" class="me-2">';
     $spacing = (string) tpl_getConf('sidebar_module_spacing_' . $module);
     $moduleHeading = in_array($spacing, ['1', '2', '3', '4'], true)
         ? '<div class="pt-' . $spacing . ' rowaworld-canvas-sidebar-details" aria-hidden="true"></div>' : '';
@@ -92,7 +92,8 @@ foreach (canvasSidebarModuleOrder((string) tpl_getConf('sidebar_module_order'), 
         <a class="btn btn-sm d-flex align-items-center gap-2 canvas-sidebar-sitemap-link"
            href="<?= hsc(wl($ID, ['do' => 'index'], false, '&')) ?>"
            title="<?= hsc($lang['btn_index']) ?>" aria-label="<?= hsc($lang['btn_index']) ?>">
-            <?= $icon ?>
+            <span class="canvas-sidebar-sitemap-icon" aria-hidden="true"
+                  style="--canvas-sitemap-icon: url('<?= $iconUrl ?>')"></span>
             <span class="rowaworld-canvas-sidebar-label"><?= hsc($lang['btn_index']) ?></span>
         </a>
     <?php elseif ($module === 'wiki_page'): ?>

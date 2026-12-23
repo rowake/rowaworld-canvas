@@ -79,3 +79,9 @@ Open the wiki home page and check the layout in wide and narrow browser windows.
 If the new layout causes problems after an update, temporarily select the previous template under **Configuration Settings**. To roll back to the previous RoWa Canvas version, restore the backed-up template files and the matching admin plugin if applicable. For more checks, see [[canvas_handbuch:en:admin:technical:troubleshooting|Troubleshooting]].
 
 Import the wiki handbooks separately by following ''docs/wiki/INSTALLATION.txt'' in the unpacked template package.
+
+===== Optional layouts with userstyle.css =====
+
+The template ZIP includes ''examples/userstyle.css''. With WRAP enabled, copy the rules you need into your wiki's ''conf/userstyle.css''. Back up an existing file before editing it. The template installer leaves that file in place.
+
+Wrap your cards in ''<WRAP canvas-example-grid>'' and use ''<WRAP canvas-example-card>'' for each card. Within a card with a single link, use ''<WRAP canvas-example-card-link>'' around that link to make the entire card clickable. For a banner, put your heading, image, and introduction inside ''<WRAP canvas-example-banner>''. Close every block with ''</WRAP>''. Check the result in both color modes and use Tab to test the visible keyboard focus.

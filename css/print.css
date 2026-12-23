@@ -112,7 +112,8 @@ body,
 }
 
 #dokuwiki__content div.plugin_wrap:is(.wrap_info, .wrap_tip, .wrap_important, .wrap_alert,
-    .wrap_canvas-success, .wrap_canvas-example, .wrap_canvas-experience, .wrap_canvas-notice) {
+    .wrap_question, .wrap_recommendation, .wrap_canvas-success, .wrap_canvas-example,
+    .wrap_canvas-experience, .wrap_canvas-notice) {
     margin-block: 3mm;
     padding: 2mm 3mm;
     color: #111;

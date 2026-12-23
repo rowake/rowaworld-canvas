@@ -35,22 +35,22 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private const TABLE_LAYOUT_AREAS = ['header', 'headnav', 'info', 'content', 'sidebar'];
     private const TABLE_TOC_POSITIONS = ['info' => 'overlay', 'content' => 'content', 'sidebar' => 'sidebar'];
     private const HEADER_IDENTITY_LABELS = ['logo' => 'elements_logo', 'copyright' => 'footer_copyright', 'tagline' => 'elements_tagline'];
-    private const FONT_FAMILY = 'tpl____rowaworld_canvas____font_family';
-    private const FONT_FALLBACK = 'tpl____rowaworld_canvas____font_fallback';
-    private const WIDTH = 'tpl____rowaworld_canvas____content_max_width';
-    private const FULL_WIDTH = 'tpl____rowaworld_canvas____content_full_width';
-    private const ALIGN_PREFIX = 'tpl____rowaworld_canvas____content_align_';
-    private const WIDTH_PREFIX = 'tpl____rowaworld_canvas____content_width_';
-    private const LAYOUT_MAX = 'tpl____rowaworld_canvas____layout_max_width';
-    private const LAYOUT_PREFIX = 'tpl____rowaworld_canvas____layout_width_';
-    private const BREAKPOINT_PREFIX = 'tpl____rowaworld_canvas____layout_breakpoint_';
-    private const COLOR_MODE = 'tpl____rowaworld_canvas____color_mode_default';
-    private const COLOR_MODE_ENABLED = 'tpl____rowaworld_canvas____color_mode_enabled_';
+    private const FONT_FAMILY = 'tpl____rowaworldcanvas____font_family';
+    private const FONT_FALLBACK = 'tpl____rowaworldcanvas____font_fallback';
+    private const WIDTH = 'tpl____rowaworldcanvas____content_max_width';
+    private const FULL_WIDTH = 'tpl____rowaworldcanvas____content_full_width';
+    private const ALIGN_PREFIX = 'tpl____rowaworldcanvas____content_align_';
+    private const WIDTH_PREFIX = 'tpl____rowaworldcanvas____content_width_';
+    private const LAYOUT_MAX = 'tpl____rowaworldcanvas____layout_max_width';
+    private const LAYOUT_PREFIX = 'tpl____rowaworldcanvas____layout_width_';
+    private const BREAKPOINT_PREFIX = 'tpl____rowaworldcanvas____layout_breakpoint_';
+    private const COLOR_MODE = 'tpl____rowaworldcanvas____color_mode_default';
+    private const COLOR_MODE_ENABLED = 'tpl____rowaworldcanvas____color_mode_enabled_';
     private const COLOR_MODE_OPTIONS = [
-        'allow_user' => 'tpl____rowaworld_canvas____color_mode_allow_user',
-        'show_switch' => 'tpl____rowaworld_canvas____color_mode_show_switch',
+        'allow_user' => 'tpl____rowaworldcanvas____color_mode_allow_user',
+        'show_switch' => 'tpl____rowaworldcanvas____color_mode_show_switch',
     ];
-    private const SPACING_PREFIX = 'tpl____rowaworld_canvas____';
+    private const SPACING_PREFIX = 'tpl____rowaworldcanvas____';
     private const SPACING_FIELDS = [
         'content' => ['padding_x', 'padding_y', 'margin_x', 'margin_y'],
         'header' => ['padding_x', 'padding_y', 'margin_x', 'margin_y'],
@@ -61,7 +61,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private const SPACING_STEPS = ['inherit', '0', '1', '2', '3', '4', '5'];
     private const DEVICES = ['mobile' => 390, 'tablet' => 820, 'desktop' => 1440];
     private const ALIGNMENTS = ['left', 'center', 'right'];
-    private const NAVIGATION_MENUS = 'tpl____rowaworld_canvas____navigation_menus';
+    private const NAVIGATION_MENUS = 'tpl____rowaworldcanvas____navigation_menus';
     private const TOC_FIELDS = [
         'toc_enabled' => null,
         'toc_position' => ['overlay', 'content', 'sidebar'],
@@ -142,8 +142,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         'print_copyright_position' => ['header', 'after'],
         'copyright' => 'text',
     ];
-    private const WIDGETS = 'tpl____rowaworld_canvas____widgets';
-    private const WIDGET_TEMPLATES = 'tpl____rowaworld_canvas____widget_templates';
+    private const WIDGETS = 'tpl____rowaworldcanvas____widgets';
+    private const WIDGET_TEMPLATES = 'tpl____rowaworldcanvas____widget_templates';
     private const MODULE_SPACING = ['0', '1', '2', '3', '4'];
     private const SIDEBAR_FIELDS = [
         'sidebar_enabled' => ['0', '1'],
@@ -234,7 +234,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     public function showInMenu()
     {
-        return $GLOBALS['conf']['template'] === 'rowaworld_canvas';
+        return $GLOBALS['conf']['template'] === 'rowaworldcanvas';
     }
 
     /**
@@ -319,8 +319,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
         try {
             if ($tab === 'typography') {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/typography.php';
-                require_once tpl_incdir('rowaworld_canvas') . 'php/font-library.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/typography.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/font-library.php';
                 if ($deleteFont) {
                     $id = $INPUT->post->str('canvas_font_id');
                     $message = $this->deleteFont($id);
@@ -473,7 +473,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             }
             if (in_array($menuArea, self::MENU_PLACEMENT_AREAS, true) && ($tab !== 'page-layout' || $section !== 'header')
                 && $INPUT->post->bool('canvas_save_menu_placement')) {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
                 $input = $INPUT->post->arr('canvas_navigation');
                 $input['placement'] = $menuArea;
                 $message = $this->saveNavigation($configuration, array_intersect_key($input,
@@ -646,10 +646,19 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 return;
             }
             if ($tab === 'elements' && $INPUT->post->bool('canvas_save_element_logo')) {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/design-logo.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/design-logo.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/wiki-logo.php';
                 $logo = $INPUT->post->str('canvas_element_logo');
-                $saved = $INPUT->post->has('canvas_element_logo') && ($logo === '' || canvasDesignLogoRecord($logo) !== null)
-                    && $this->saveNavigationFields($configuration, ['design_logo' => $logo], ['design_logo' => 'text']);
+                $media = $logo === 'media' ? cleanID($INPUT->post->str('canvas_media_logo')) : '';
+                $valid = $logo === 'media' ? canvasMediaLogoUrl($media) !== null
+                    : ($logo === '' || canvasDesignLogoRecord($logo) !== null);
+                $settings = $configuration->getSettings();
+                $saved = $INPUT->post->has('canvas_element_logo') && $valid
+                    && !$settings['tpl____rowaworldcanvas____design_logo']->isProtected()
+                    && !$settings['tpl____rowaworldcanvas____media_logo']->isProtected()
+                    && $this->saveNavigationFields($configuration,
+                        ['design_logo' => $logo === 'media' ? '' : $logo, 'media_logo' => $media],
+                        ['design_logo' => 'text', 'media_logo' => 'text']);
                 msg($this->getLang($saved ? 'elements_logo_saved' : 'elements_logo_invalid'), $saved ? 1 : -1);
                 if ($saved) {
                     send_redirect(wl($ID, ['do' => 'admin', 'page' => $this->getPluginName(), 'canvas_tab' => 'elements',
@@ -701,7 +710,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 return;
             }
             if ($tab === 'elements' && $INPUT->post->bool('canvas_save_sitemap')) {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/sitemap-settings.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/sitemap-settings.php';
                 $saved = $this->saveNavigationFields($configuration, $INPUT->post->arr('canvas_sitemap'), CANVAS_SITEMAP_FIELDS);
                 msg($this->getLang($saved ? 'sitemap_display_saved' : 'sitemap_display_invalid'), $saved ? 1 : -1);
                 if ($saved) {
@@ -727,7 +736,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 return;
             }
             if ($tab === 'navigation' || ($tab === 'elements' && $INPUT->post->bool('canvas_save_navigation'))) {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
                 $input = $INPUT->post->arr('canvas_navigation');
                 $message = $this->saveNavigation($configuration, $input);
                 $saved = in_array($message, ['navigation_menus_saved', 'navigation_menus_renamed', 'navigation_menus_copied', 'navigation_menus_activation_saved', 'navigation_menus_header_saved', 'navigation_menus_sidebar_saved', 'navigation_menus_footer_saved', 'navigation_menus_visibility_saved', 'navigation_menus_deleted', 'navigation_entry_saved', 'navigation_entry_updated', 'navigation_entry_moved'], true);
@@ -766,7 +775,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     /** Speichert die bisher wirksamen Optionen beim ersten Aufruf der Canvas-Administration. */
     private function migratePageInfoWidgets(): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         try {
             $widgets = canvasReadWidgets();
             $migrated = canvasMigrateWidgetPageInfo($widgets, canvasPageInfoOptionsFromConfig());
@@ -785,7 +794,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function saveTemplateConfiguration(Configuration $configuration): void
     {
         if ((string) tpl_getConf('backup_before_save') === '1') {
-            require_once tpl_incdir('rowaworld_canvas') . 'php/config-backup-rotation.php';
+            require_once tpl_incdir('rowaworldcanvas') . 'php/config-backup-rotation.php';
             $name = $this->getLang('backup_kind_before_save') . ' ' . gmdate('Y-m-d H:i:s') . ' UTC';
             canvasWithAutomaticBackup($name, 'before_save', static fn () => $configuration->save());
             return;
@@ -800,7 +809,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             $loader = new Loader(new ConfigParser());
             $saved = $loader->loadProtected() + $loader->loadLocal();
             foreach (canvasFontFamilyKeys() as $key) {
-                if (($saved['tpl____rowaworld_canvas____' . $key] ?? null) === $id) return 'font_delete_active';
+                if (($saved['tpl____rowaworldcanvas____' . $key] ?? null) === $id) return 'font_delete_active';
             }
             return canvasDeleteStoredFont($id);
         }, 'font_delete_failed');
@@ -829,7 +838,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $settings = $configuration->getSettings();
         $changed = false;
         foreach ($constraints as $key => $constraint) {
-            $setting = $settings['tpl____rowaworld_canvas____' . $key];
+            $setting = $settings['tpl____rowaworldcanvas____' . $key];
             if ($setting->isProtected()) continue;
             $value = $values[$key] ?? null;
             if (!is_string($value) || !canvasFontMetricValid($value, $constraint)) return 'font_metrics_invalid';
@@ -845,7 +854,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function checkFontUpload(array $file, ?array $metadata, ?array $cut): string
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/font-upload.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/font-upload.php';
         $error = $file['error'] ?? UPLOAD_ERR_NO_FILE;
         if ($error === UPLOAD_ERR_NO_FILE) return 'font_check_missing';
         if (in_array($error, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) return 'font_check_too_large';
@@ -861,9 +870,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
 
         if (!canvasFontContainerMatches($extension, $data)) return 'font_check_invalid';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/font-decoder.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/font-decoder.php';
         if ($cut !== null) {
-            require_once tpl_incdir('rowaworld_canvas') . 'php/font-library.php';
+            require_once tpl_incdir('rowaworldcanvas') . 'php/font-library.php';
             return canvasCheckDecodedFont($path, static fn(string $output, string $format): string =>
                 canvasStoreFontCut($output, $format, $cut[0], $cut[1]));
         }
@@ -872,7 +881,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         if (!preg_match('/^[^\p{C}]{1,120}$/uD', $family) || !preg_match('/^[^\p{C}]{1,240}$/uD', $license)) {
             return 'font_import_metadata_invalid';
         }
-        require_once tpl_incdir('rowaworld_canvas') . 'php/font-library.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/font-library.php';
         return canvasCheckDecodedFont($path, static fn(string $output, string $format): string =>
             canvasStoreDecodedFont($output, $format, $family, $license));
     }
@@ -880,8 +889,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function showTypography(string $url): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/typography.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/typography.php';
         $configuration = new Configuration();
         $locked = $configuration->isLocked() || $configuration->getSettings()[self::FONT_FAMILY]->isProtected();
         $fallbackLocked = $configuration->isLocked() || $configuration->getSettings()[self::FONT_FALLBACK]->isProtected();
@@ -893,7 +902,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             [, $property, $unit] = CANVAS_FONT_METRICS[$key];
             $previewStyle .= ';' . $property . ':' . ($value === '' ? 'initial' : $value . $unit);
         }
-        require_once tpl_incdir('rowaworld_canvas') . 'php/font-library.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/font-library.php';
         $fonts = canvasFontLibrary();
         $usedFonts = canvasUsedFontFamilies();
         $section = $INPUT->get->str('canvas_section');
@@ -1177,7 +1186,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                 [$property, $unit, $constraint] = $definition;
                                 $breadcrumbAlign = $breadcrumb && $metric === 'align';
                                 $key = "{$part}_{$metric}";
-                                $disabled = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                                $disabled = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                                 $rowEditable = $rowEditable || !$disabled;
                                 ?>
                                 <label class="form-label d-block">
@@ -1252,7 +1261,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                 <?php
                                 [$property, $unit, $constraint] = $definition;
                                 $key = "heading_{$metric}_{$level}";
-                                $disabled = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                                $disabled = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                                 $rowEditable = $rowEditable || !$disabled;
                                 ?>
                                 <label class="form-label d-block">
@@ -1346,7 +1355,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $baseMetrics = preg_grep('/_(mobile|tablet|desktop)$/D', array_keys(CANVAS_FONT_METRICS), PREG_GREP_INVERT);
         $renderField = function (string $key) use ($settings, $metrics, $configuration, &$editable): void {
             [, $property, $unit, $default, $min, $max, $step, $constraint] = CANVAS_FONT_METRICS[$key];
-            $disabled = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+            $disabled = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
             $editable = $editable || !$disabled;
             ?>
             <?php if (is_array($constraint)): ?>
@@ -1468,7 +1477,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function loadPaletteFunctions(): void
     {
-        $directory = tpl_incdir('rowaworld_canvas') . 'php/';
+        $directory = tpl_incdir('rowaworldcanvas') . 'php/';
         require_once $directory . 'base-colors.php';
         require_once $directory . 'signal-colors.php';
         require_once $directory . 'element-colors.php';
@@ -1510,7 +1519,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         foreach (array_keys(CANVAS_BASE_COLORS) as $mode) {
             foreach (array_keys($this->paletteDefaults($scope, $mode)) as $name) {
                 $field = "{$mode}_{$name}";
-                $setting = $settings['tpl____rowaworld_canvas____color_' . $scope . '_' . $field];
+                $setting = $settings['tpl____rowaworldcanvas____color_' . $scope . '_' . $field];
                 if ($setting->isProtected() || !array_key_exists($field, $input)) continue;
                 $color = canvasNormalizeBaseColor($input[$field]);
                 if ($color === null) return 'palette_invalid';
@@ -1582,7 +1591,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                         <?php
                         $field = "{$mode}_{$name}";
                         $key = 'color_' . $scope . '_' . $field;
-                        $fieldLocked = $locked || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                        $fieldLocked = $locked || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                         $canSave = $canSave || !$fieldLocked;
                         if ($buttonType) {
                             [$state, $channel] = explode('_', $name);
@@ -1741,7 +1750,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     {
         if ($action === 'apply') return $this->applyColorPalette($configuration, $input);
 
-        $setting = $configuration->getSettings()['tpl____rowaworld_canvas____color_palette_library'];
+        $setting = $configuration->getSettings()['tpl____rowaworldcanvas____color_palette_library'];
         if ($configuration->isLocked() || $setting->isProtected()) return 'colors_locked';
 
         $raw = (string) tpl_getConf('color_palette_library');
@@ -1807,7 +1816,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $configuration = new Configuration();
         $settings = $configuration->getSettings();
         $locked = $configuration->isLocked()
-            || $settings['tpl____rowaworld_canvas____color_palette_library']->isProtected();
+            || $settings['tpl____rowaworldcanvas____color_palette_library']->isProtected();
         $raw = (string) tpl_getConf('color_palette_library');
         try {
             $custom = canvasReadColorPalettes($raw);
@@ -1826,7 +1835,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             foreach ($defaults as $field => $default) {
                 $key = "color_base_{$mode}_{$field}";
                 $current[$mode][$field] = canvasNormalizeBaseColor(tpl_getConf($key)) ?: $default;
-                if (!$configuration->isLocked() && !$settings['tpl____rowaworld_canvas____' . $key]->isProtected()) {
+                if (!$configuration->isLocked() && !$settings['tpl____rowaworldcanvas____' . $key]->isProtected()) {
                     $canApply[$mode] = true;
                 }
             }
@@ -2001,7 +2010,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function saveColorMode(Configuration $configuration, array $input): string
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/color-modes.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/color-modes.php';
         if ($configuration->isLocked()) return 'colors_locked';
         $settings = $configuration->getSettings();
         $updates = [];
@@ -2040,7 +2049,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showColorMode(string $url): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/color-modes.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/color-modes.php';
         $configuration = new Configuration();
         $settings = $configuration->getSettings();
         $locked = $configuration->isLocked();
@@ -2106,7 +2115,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function previewWidgetContent(array $input): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         $text = $input['text'] ?? null;
         $css = $input['css'] ?? '';
         $markup = is_string($text) ? match ($input['type'] ?? null) {
@@ -2124,7 +2133,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function downloadWidgetTemplate(string $id): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widget-template-exchange.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widget-template-exchange.php';
         try {
             $json = canvasExportWidgetTemplate($id);
         } catch (\InvalidArgumentException | \UnexpectedValueException | \JsonException $exception) {
@@ -2140,7 +2149,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function importWidgetTemplate(Configuration $configuration): string
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widget-template-exchange.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widget-template-exchange.php';
         $setting = $configuration->getSettings()[self::WIDGET_TEMPLATES];
         if ($configuration->isLocked() || $setting->isProtected()) return 'widgets_locked';
         $upload = $_FILES['canvas_widget_template_file'] ?? [];
@@ -2164,7 +2173,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function saveWidgetTemplate(Configuration $configuration): string
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         $setting = $configuration->getSettings()[self::WIDGET_TEMPLATES];
         if ($configuration->isLocked() || $setting->isProtected()) return 'widgets_locked';
 
@@ -2246,7 +2255,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
      */
     private function saveWidget(Configuration $configuration, array $input): string
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         $setting = $configuration->getSettings()[self::WIDGETS];
         if ($configuration->isLocked() || $setting->isProtected()) return 'widgets_locked';
 
@@ -2485,7 +2494,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function headerLayoutItems(array $areas): array
     {
         global $conf;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         $items = [];
         if (empty($areas['header']['hidden']['title'])) {
             $items['title'] = [(string) $conf['title'], $this->getLang('wiki_title'), CANVAS_PAGE_AREA_DEVICES];
@@ -2525,7 +2534,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function saveHeaderLayoutOrder(Configuration $configuration, string $move, string $version, array $visibility = []): bool
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         $areas = canvasPageAreaSettings();
         $items = $this->headerLayoutItems($areas);
         $keys = array_keys($items);
@@ -2558,7 +2567,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function saveHeaderLayoutFlow(Configuration $configuration, string $flow, string $area = 'header'): bool
     {
         if (!in_array($flow, ['default', 'horizontal', 'vertical'], true)) return false;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         $areas = canvasPageAreaSettings();
         if ($flow === canvasHeaderLayoutFlow($areas, $area)) return true;
         if ($flow === 'default') unset($areas[$area]['flow']);
@@ -2572,18 +2581,18 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         if ($configuration->isLocked()) return [];
         $settings = $configuration->getSettings();
         $candidates = [];
-        $areasEditable = !$settings['tpl____rowaworld_canvas____page_areas']->isProtected();
+        $areasEditable = !$settings['tpl____rowaworldcanvas____page_areas']->isProtected();
         if ($areasEditable) {
             foreach (self::HEADER_IDENTITY_LABELS as $key => $label) $candidates[$key] = $this->getLang($label);
             $candidates['title'] = $this->getLang('wiki_title');
         }
-        if (!$settings['tpl____rowaworld_canvas____header_show_signed_in_user']->isProtected()) {
+        if (!$settings['tpl____rowaworldcanvas____header_show_signed_in_user']->isProtected()) {
             $candidates['sign-in'] = $this->getLang('sign_in_display');
         }
-        if (actionOK('search') && !$settings['tpl____rowaworld_canvas____search_position']->isProtected()
+        if (actionOK('search') && !$settings['tpl____rowaworldcanvas____search_position']->isProtected()
             && ($areasEditable || empty($areas['header']['hidden']['search']))) {
             $canShowSearch = (bool) array_filter(CANVAS_PAGE_AREA_DEVICES, static fn (string $device): bool =>
-                tpl_getConf('search_visible_' . $device) || !$settings['tpl____rowaworld_canvas____search_visible_' . $device]->isProtected());
+                tpl_getConf('search_visible_' . $device) || !$settings['tpl____rowaworldcanvas____search_visible_' . $device]->isProtected());
             if ($canShowSearch) $candidates['search'] = $this->getLang('header_order_add_search');
         }
         if (!$settings[self::WIDGETS]->isProtected()) {
@@ -2603,7 +2612,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function addHeaderElement(Configuration $configuration, string $key): bool
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         $areas = canvasPageAreaSettings();
         if (!isset($this->headerLayoutCandidates($configuration, $areas, $this->headerLayoutItems($areas))[$key])) return false;
         if ($key === 'title') {
@@ -2647,8 +2656,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     {
         if ($configuration->isLocked()) return false;
         $setting = match (true) {
-            isset(self::HEADER_IDENTITY_LABELS[$key]), in_array($key, ['title', 'search'], true) => 'tpl____rowaworld_canvas____page_areas',
-            $key === 'sign-in' => 'tpl____rowaworld_canvas____header_show_signed_in_user',
+            isset(self::HEADER_IDENTITY_LABELS[$key]), in_array($key, ['title', 'search'], true) => 'tpl____rowaworldcanvas____page_areas',
+            $key === 'sign-in' => 'tpl____rowaworldcanvas____header_show_signed_in_user',
             str_starts_with($key, 'widget-') => self::WIDGETS,
             default => null,
         };
@@ -2681,7 +2690,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function canEditHeaderVisibility(Configuration $configuration, string $key): bool
     {
         return !$configuration->isLocked()
-            && !$configuration->getSettings()['tpl____rowaworld_canvas____page_areas']->isProtected()
+            && !$configuration->getSettings()['tpl____rowaworldcanvas____page_areas']->isProtected()
             && (!str_starts_with($key, 'widget-') || $this->canRemoveHeaderElement($configuration, $key));
     }
 
@@ -2707,7 +2716,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function areaAssignments(array $areas, string $area): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
         $items = $candidates = [];
         $devices = $this->layoutAreaElementDevices($areas)[$area];
         foreach (self::HEADER_IDENTITY_LABELS as $key => $label) {
@@ -2747,7 +2756,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         }
         if (in_array($area, ['content', 'sidebar'], true)) {
             if ($area === 'content' && !empty($areas[$area]['hidden']['sitemap'])) $candidates['sitemap'] = $this->getLang('sitemap_settings');
-            require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+            require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
             try {
                 $widgets = canvasReadWidgets();
             } catch (Exception) {
@@ -2816,7 +2825,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         if ($key === 'search') {
             $input = [];
             if ($action === 'add') {
-                if ($configuration->getSettings()['tpl____rowaworld_canvas____search_position']->isProtected()
+                if ($configuration->getSettings()['tpl____rowaworldcanvas____search_position']->isProtected()
                     && tpl_getConf('search_position') !== 'sidebar') return false;
                 $input['search_position'] = 'sidebar';
             }
@@ -2848,9 +2857,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function saveAreaTocAssignment(Configuration $configuration, string $area, array $devices): bool
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         $settings = $configuration->getSettings();
-        $prefix = 'tpl____rowaworld_canvas____';
+        $prefix = 'tpl____rowaworldcanvas____';
         $input = [];
         $fields = self::TOC_FIELDS;
         $target = self::TABLE_TOC_POSITIONS[$area];
@@ -2887,16 +2896,16 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         if ($configuration->isLocked()) return false;
         $settings = $configuration->getSettings();
         $samePosition = $this->configuredTocPosition($device) === self::TABLE_TOC_POSITIONS[$area];
-        $visibilityLocked = $settings['tpl____rowaworld_canvas____toc_visible_' . $device]->isProtected();
+        $visibilityLocked = $settings['tpl____rowaworldcanvas____toc_visible_' . $device]->isProtected();
         if ($samePosition) return !$visibilityLocked;
-        return !$settings['tpl____rowaworld_canvas____toc_position_' . $device]->isProtected()
+        return !$settings['tpl____rowaworldcanvas____toc_position_' . $device]->isProtected()
             && (!$visibilityLocked || tpl_getConf('toc_visible_' . $device));
     }
 
     private function saveAreaAssignment(Configuration $configuration, string $area, string $move, string $version, array $visibility): bool
     {
-        if ($configuration->isLocked() || $configuration->getSettings()['tpl____rowaworld_canvas____page_areas']->isProtected()) return false;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        if ($configuration->isLocked() || $configuration->getSettings()['tpl____rowaworldcanvas____page_areas']->isProtected()) return false;
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         $areas = canvasPageAreaSettings();
         [$items, $candidates] = $this->areaAssignments($areas, $area);
         $sidebar = $area === 'sidebar';
@@ -2960,7 +2969,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             if (!canvasNavigationValidDevices($devices)) return false;
             if ($sidebar && in_array($key, ['search', 'sitemap', 'wiki_page', 'tools'], true)) {
                 if ($key !== 'search' && $action !== 'visibility'
-                    && $configuration->getSettings()['tpl____rowaworld_canvas____sidebar_hidden_modules']->isProtected()) return false;
+                    && $configuration->getSettings()['tpl____rowaworldcanvas____sidebar_hidden_modules']->isProtected()) return false;
                 return $this->saveSidebarTableSettings($configuration, $key, $action, $devices);
             }
             if (str_starts_with($key, 'widget-')) {
@@ -2989,7 +2998,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $settings = $configuration->getSettings();
         $menusLocked = in_array($area, ['headnav', 'sidebar'], true) && $settings[self::NAVIGATION_MENUS]->isProtected();
         $widgetsLocked = in_array($area, ['content', 'sidebar'], true) && $settings[self::WIDGETS]->isProtected();
-        $orderLocked = $locked || ($sidebar && $settings['tpl____rowaworld_canvas____sidebar_module_order']->isProtected());
+        $orderLocked = $locked || ($sidebar && $settings['tpl____rowaworldcanvas____sidebar_module_order']->isProtected());
         if ($area !== 'header') {
             [$items, $candidates] = $this->areaAssignments($areas, $area);
             if ($locked) $candidates = [];
@@ -3070,12 +3079,12 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                 && (!$widgetsLocked || !str_starts_with($key, 'widget-'));
                             $removable = !$isFixed && ($area !== 'header' ? $editable : !$locked && $this->canRemoveHeaderElement($configuration, $key));
                             if ($sidebar && in_array($key, ['sitemap', 'wiki_page', 'tools'], true)) {
-                                $removable = $removable && !$settings['tpl____rowaworld_canvas____sidebar_hidden_modules']->isProtected();
+                                $removable = $removable && !$settings['tpl____rowaworldcanvas____sidebar_hidden_modules']->isProtected();
                             }
                             if ($area === 'content' && $key === 'sitemap') $removable = !$locked;
                             if ($key === 'toc') {
                                 foreach ($elementDevices as $device) {
-                                    if (!$locked && !$configuration->getSettings()['tpl____rowaworld_canvas____toc_visible_' . $device]->isProtected()) {
+                                    if (!$locked && !$configuration->getSettings()['tpl____rowaworldcanvas____toc_visible_' . $device]->isProtected()) {
                                         $removable = true;
                                         break;
                                     }
@@ -3118,8 +3127,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                                <?= !$editable || ($area === 'header' && $key === 'search' && !in_array($device, $elementDevices, true))
                                                    || ($key === 'toc' && !$this->canEditTocDevice($configuration, $area, $device))
                                                    || ($sidebar && $key === 'tools' && !tpl_getConf('tools_visible_' . $device)
-                                                       && $settings['tpl____rowaworld_canvas____tools_visible_' . $device]->isProtected())
-                                                   || ($key === 'breadcrumb' && $configuration->getSettings()['tpl____rowaworld_canvas____breadcrumb_visible_' . $device]->isProtected())
+                                                       && $settings['tpl____rowaworldcanvas____tools_visible_' . $device]->isProtected())
+                                                   || ($key === 'breadcrumb' && $configuration->getSettings()['tpl____rowaworldcanvas____breadcrumb_visible_' . $device]->isProtected())
                                                    ? 'disabled' : '' ?>>
                                     </td>
                                 <?php endforeach ?>
@@ -3174,9 +3183,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showPageLayout(string $section, string $placement): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         $configuration = new Configuration();
-        $locked = $configuration->isLocked() || $configuration->getSettings()['tpl____rowaworld_canvas____page_areas']->isProtected();
+        $locked = $configuration->isLocked() || $configuration->getSettings()['tpl____rowaworldcanvas____page_areas']->isProtected();
         $areas = canvasPageAreaSettings();
         ?>
         <p><?= hsc($this->getLang('page_layout_help')) ?></p>
@@ -3203,11 +3212,11 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
      */
     private function showPageAreas(string $openSection): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         $configuration = new Configuration();
         $settings = $configuration->getSettings();
         $locked = $configuration->isLocked();
-        $visibilityLocked = $locked || $settings['tpl____rowaworld_canvas____page_areas']->isProtected();
+        $visibilityLocked = $locked || $settings['tpl____rowaworldcanvas____page_areas']->isProtected();
         $pageAreas = canvasPageAreaSettings();
         $widthLocked = $locked || $settings[self::WIDTH]->isProtected();
         $fullWidthLocked = $locked || $settings[self::FULL_WIDTH]->isProtected();
@@ -3413,7 +3422,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                             <?php $footerUrl = $this->pageAreaUrl($area) ?>
                             <?php $this->showFooterBehavior($footerUrl, $pageAreas) ?>
                             <?php $this->showFooterColumns($footerUrl) ?>
-                            <?php require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php' ?>
+                            <?php require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php' ?>
                             <?php if (empty(canvasFooterColumns()['managed'])): ?>
                                 <details class="canvas-settings-section">
                                     <summary><?= hsc($this->getLang('footer_legacy_layout')) ?></summary>
@@ -3497,7 +3506,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showWidgetPlacement(string $url, string $area, bool $open): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         $configuration = new Configuration();
         $locked = $configuration->isLocked() || $configuration->getSettings()[self::WIDGETS]->isProtected();
         try {
@@ -3569,7 +3578,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function showWidgets(string $url): void
     {
         global $INPUT, $ID;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         $configuration = new Configuration();
         $setting = $configuration->getSettings()[self::WIDGETS];
         $editable = !$configuration->isLocked() && !$setting->isProtected();
@@ -4533,7 +4542,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                     <tbody>
                 <?php foreach (array_keys($fileLinks ? self::FILE_LINK_FIELDS : self::PAGE_INFO_FIELDS) as $key): ?>
                     <?php
-                    $locked = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                    $locked = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                     $editable = $editable || !$locked;
                     ?>
                     <tr>
@@ -4562,7 +4571,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function footerAppearanceFields(string $section): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php';
         return $section === 'page-info' ? canvasFooterInfoFields() : array_fill_keys(self::FOOTER_NAVIGATION_DISPLAY_FIELDS, null);
     }
 
@@ -4580,7 +4589,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 <legend class="h6"><?= hsc($this->getLang($section === 'menus' ? 'footer_navigation_display' : 'footer_info_appearance')) ?></legend>
                 <?php foreach ($fields as $key => $choices): ?>
                     <?php
-                    $locked = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                    $locked = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                     $editable = $editable || !$locked;
                     $label = $this->getLang($key);
                     if ($section === 'page-info' && preg_match('/^footer_info_(layout|align|mode)_(mobile|tablet|desktop)$/D', $key, $matches)) {
@@ -4617,7 +4626,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function wikiPageElementFields(): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/sidebar-module-order.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/sidebar-module-order.php';
         return [
             'sidebar_module_title_wiki_page' => 'text',
             'sidebar_module_icon_wiki_page' => array_keys(CANVAS_SIDEBAR_MODULE_ICONS),
@@ -4650,7 +4659,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                     <?php
                     $native = $key === 'sidebar';
                     $value = $native ? $pageName : (string) tpl_getConf($key);
-                    $locked = $configuration->isLocked() || $settings[$native ? $key : 'tpl____rowaworld_canvas____' . $key]->isProtected();
+                    $locked = $configuration->isLocked() || $settings[$native ? $key : 'tpl____rowaworldcanvas____' . $key]->isProtected();
                     $editable = $editable || !$locked;
                     ?>
                     <tr>
@@ -4715,7 +4724,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     {
         $configuration = new Configuration();
         $locked = $configuration->isLocked()
-            || $configuration->getSettings()['tpl____rowaworld_canvas____header_show_signed_in_user']->isProtected();
+            || $configuration->getSettings()['tpl____rowaworldcanvas____header_show_signed_in_user']->isProtected();
         $visible = (bool) tpl_getConf('header_show_signed_in_user');
         ?>
         <form method="post" action="<?= hsc($url) ?>" class="d-grid gap-2">
@@ -4807,7 +4816,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $settings = $configuration->getSettings();
         $labels = $configuration->getLangs();
         $defaults = tpl_loadConfig();
-        $prefix = 'tpl____rowaworld_canvas____';
+        $prefix = 'tpl____rowaworldcanvas____';
         $editable = false;
         $choiceLabels = [
             '0' => $this->getLang('footer_disabled'),
@@ -4865,7 +4874,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function footerBasicFields(): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php';
         $fields = [
             'footer_enabled' => ['0' => $this->getLang('footer_disabled'), '1' => $this->getLang('footer_enabled_option')],
             'footer_mode' => ['sticky' => $this->getLang('footer_mode_sticky'), 'normal' => $this->getLang('footer_mode_normal')],
@@ -4885,7 +4894,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function footerNavigationLayoutFields(): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
         $fields = [];
         foreach (CANVAS_NAVIGATION_DEVICES as $device) {
             $fields[$device] = [
@@ -4937,7 +4946,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         foreach ($copyrightFields as $key => $allowed) {
             if (array_key_exists($key, $input)) $choices[$key] = $allowed;
         }
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         if (array_key_exists('footer_widget_layout', $input)) $choices['footer_widget_layout'] = CANVAS_FOOTER_WIDGET_LAYOUTS;
         foreach (canvasFooterAreaDeviceFields() as $key => $allowed) {
             if (preg_match('/^footer_area_(rows|align)_/', $key) && array_key_exists($key, $input)) $choices[$key] = $allowed;
@@ -4946,7 +4955,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             if (array_key_exists($key, $input)) $choices[$key] = $allowed;
         }
         foreach ($switches + $choices as $key => $allowed) {
-            $setting = $settings['tpl____rowaworld_canvas____' . $key];
+            $setting = $settings['tpl____rowaworldcanvas____' . $key];
             if ($setting->isProtected()) continue;
             $editable = true;
             $value = $input[$key] ?? (isset($switches[$key]) ? '0' : null);
@@ -4961,7 +4970,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         }
         if (array_intersect_key($choices, $copyrightFields)) {
             $effective = static function (string $key) use ($settings, $input): string {
-                $setting = $settings['tpl____rowaworld_canvas____' . $key];
+                $setting = $settings['tpl____rowaworldcanvas____' . $key];
                 return (string) ($setting->isProtected() ? tpl_getConf($key) : ($input[$key] ?? tpl_getConf($key)));
             };
             $yearMode = $effective('footer_copyright_year_mode');
@@ -4975,8 +4984,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function footerAssignmentItems(): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         $items = [
             'logo' => $this->getLang('elements_logo'),
             'tagline' => $this->getLang('elements_tagline'),
@@ -4994,8 +5003,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function footerColumnItems(): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         $items = [];
         foreach (self::HEADER_IDENTITY_LABELS as $key => $label) {
             $items[$key] = [$this->getLang($label), $this->getLang('elements_group_identity')];
@@ -5022,7 +5031,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function managedFooterSettings(array $previous): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         if (!empty($previous['managed'])) return $previous;
         $devices = CANVAS_PAGE_AREA_DEVICES;
         $notices = [];
@@ -5032,8 +5041,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             if ($visible) $notices[$key] = $visible;
         }
         $byType = ['info' => ['info' => $devices], 'navigation' => [], 'widgets' => []];
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
         foreach (canvasAssignedNavigationMenus('footer') as $key => $menu) {
             $byType['navigation'][$key] = ($menu['footer_active'] ?? true) ? canvasNavigationMenuDevices($menu, 'footer') : [];
         }
@@ -5062,7 +5071,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function saveFooterColumnAction(Configuration $configuration, string $action, array $input, string $version): bool
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php';
         $raw = (string) tpl_getConf('footer_columns');
         if (!$raw || hash('sha256', $raw) !== $version || !canvasFooterColumns()) return false;
         $settings = $this->managedFooterSettings(json_decode($raw, true, 16, JSON_THROW_ON_ERROR));
@@ -5100,7 +5109,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function saveFooterAssignments(Configuration $configuration, array $input): bool
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php';
         $saved = canvasFooterColumns();
         if (!$saved || $saved['managed'] || !$input || array_diff_key($input, $this->footerAssignmentItems())) return false;
         $count = count($saved['columns']);
@@ -5119,11 +5128,11 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showFooterAssignments(string $placement): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php';
         $raw = (string) tpl_getConf('footer_columns');
         $saved = canvasFooterColumns();
         $configuration = new Configuration();
-        $locked = $configuration->isLocked() || $configuration->getSettings()['tpl____rowaworld_canvas____footer_columns']->isProtected();
+        $locked = $configuration->isLocked() || $configuration->getSettings()['tpl____rowaworldcanvas____footer_columns']->isProtected();
         ?>
         <p><a href="<?= hsc($this->pageAreaUrl('footer') . '#canvas-footer-columns') ?>"><?= hsc($this->getLang('footer_columns_title')) ?></a></p>
         <?php if (!$saved): ?>
@@ -5263,7 +5272,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function saveFooterColumns(Configuration $configuration, array $input): bool
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php';
         $count = filter_var($input['count'] ?? null, FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1, 'max_range' => CANVAS_FOOTER_MAX_COLUMNS],
         ]);
@@ -5300,9 +5309,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showFooterColumns(string $url): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php';
         $configuration = new Configuration();
-        $locked = $configuration->isLocked() || $configuration->getSettings()['tpl____rowaworld_canvas____footer_columns']->isProtected();
+        $locked = $configuration->isLocked() || $configuration->getSettings()['tpl____rowaworldcanvas____footer_columns']->isProtected();
         $saved = json_decode((string) tpl_getConf('footer_columns'), true, 16);
         $count = max(1, min(CANVAS_FOOTER_MAX_COLUMNS, (int) ($saved['count'] ?? 0)));
         $assignments = $this->managedFooterSettings(is_array($saved) ? $saved : [])['assignments'];
@@ -5393,7 +5402,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 <?php
                 foreach (['text', 'url', 'year_mode', 'start_year'] as $field):
                         $key = 'footer_copyright_' . $field;
-                        $locked = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                        $locked = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                         $editable = $editable || !$locked;
                         $current = (string) tpl_getConf($key);
                         ?>
@@ -5432,43 +5441,95 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function showLogoElement(string $url): void
     {
         global $conf;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-logo.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/wiki-logo.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-logo.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/wiki-logo.php';
         $configuration = new Configuration();
-        $locked = $configuration->isLocked() || $configuration->getSettings()['tpl____rowaworld_canvas____design_logo']->isProtected();
+        $settings = $configuration->getSettings();
+        $locked = $configuration->isLocked()
+            || $settings['tpl____rowaworldcanvas____design_logo']->isProtected()
+            || $settings['tpl____rowaworldcanvas____media_logo']->isProtected();
         $selected = (string) tpl_getConf('design_logo');
+        $media = (string) tpl_getConf('media_logo');
         $logos = [];
         foreach (glob(canvasDesignLogoDirectory() . '/logo_*.php') ?: [] as $path) {
             $id = basename($path, '.php');
             $record = canvasDesignLogoRecord($id);
             if ($record !== null) $logos[$id] = $record;
         }
-        $source = canvasDesignLogoDataUrl($selected) ?? tpl_getMediaFile(CANVAS_WIKI_LOGO_CANDIDATES, fallback: false);
+        $source = canvasWikiLogoUrl();
+        $images = [];
+        if (!$locked) {
+            $files = [];
+            search($files, $conf['mediadir'], 'search_media', []);
+            foreach ($files as $file) {
+                [, $mime] = mimetype($file['id'], false);
+                if (str_starts_with((string) $mime, 'image/')) $images[] = $file['id'];
+            }
+            sort($images, SORT_NATURAL | SORT_FLAG_CASE);
+        }
         ?>
         <?php if ($source): ?>
             <img class="img-fluid mb-3" style="max-block-size: 8rem" src="<?= hsc($source) ?>" alt="<?= hsc($conf['title']) ?>">
         <?php else: ?>
             <p><?= hsc($this->getLang('elements_logo_empty')) ?></p>
         <?php endif ?>
-        <form method="post" action="<?= hsc($url) ?>" class="d-grid gap-2">
+        <form method="post" action="<?= hsc($url) ?>" class="d-grid gap-2" data-canvas-logo-form
+              data-media-fetch="<?= hsc(DOKU_BASE . 'lib/exe/fetch.php') ?>">
             <?php formSecurityToken() ?>
             <label class="form-label">
                 <?= hsc($this->getLang('elements_logo_source')) ?>
                 <select class="form-select w-auto mw-100" name="canvas_element_logo"<?= $locked ? ' disabled' : '' ?>>
-                    <option value=""<?= !isset($logos[$selected]) ? ' selected' : '' ?>><?= hsc($this->getLang('elements_logo_native')) ?></option>
+                    <option value=""<?= $media === '' && !isset($logos[$selected]) ? ' selected' : '' ?>><?= hsc($this->getLang('elements_logo_native')) ?></option>
+                    <option value="media"<?= $media !== '' ? ' selected' : '' ?>><?= hsc($this->getLang('elements_logo_media_source')) ?></option>
                     <?php foreach ($logos as $id => $record): ?>
-                        <option value="<?= hsc($id) ?>"<?= $selected === $id ? ' selected' : '' ?>>
+                        <option value="<?= hsc($id) ?>"<?= $media === '' && $selected === $id ? ' selected' : '' ?>>
                             <?= hsc(strtoupper($record['format']) . ' · ' . substr($id, -8)) ?>
                         </option>
                     <?php endforeach ?>
                 </select>
             </label>
             <?php if (!$locked): ?>
+                <div data-canvas-media-logo<?= $media === '' ? ' hidden' : '' ?>>
+                    <input type="hidden" name="canvas_media_logo" value="<?= hsc($media) ?>">
+                    <button class="btn btn-outline-secondary" type="button" data-canvas-media-logo-picker>
+                        <?= hsc($this->getLang('elements_logo_media_source')) ?>
+                    </button>
+                    <dialog class="canvas-palette-dialog rounded border p-3" data-canvas-media-logo-dialog
+                            aria-labelledby="canvas-media-logo-title">
+                        <h3 id="canvas-media-logo-title"><?= hsc($this->getLang('elements_logo_media_source')) ?></h3>
+                        <?php if ($images): ?>
+                            <label class="form-label d-block">
+                                <?= hsc($this->getLang('elements_logo_media_file')) ?>
+                                <select class="form-select mt-1" size="8" data-canvas-media-logo-choice>
+                                    <?php foreach ($images as $id): ?>
+                                        <option value="<?= hsc($id) ?>"<?= $id === $media ? ' selected' : '' ?>><?= hsc($id) ?></option>
+                                    <?php endforeach ?>
+                                </select>
+                            </label>
+                        <?php else: ?>
+                            <p><?= hsc($this->getLang('elements_logo_media_empty')) ?></p>
+                        <?php endif ?>
+                        <div class="d-flex flex-wrap gap-2 justify-content-end">
+                            <button type="button" class="btn btn-outline-secondary" data-canvas-media-logo-cancel><?= hsc($GLOBALS['lang']['btn_cancel']) ?></button>
+                            <?php if ($images): ?>
+                                <button type="button" class="btn btn-primary" data-canvas-media-logo-confirm><?= hsc($this->getLang('elements_logo_media_select')) ?></button>
+                            <?php endif ?>
+                        </div>
+                    </dialog>
+                    <p class="mb-1 mt-2 text-break" aria-live="polite" data-canvas-media-logo-id><?= hsc($media) ?></p>
+                    <img class="img-fluid" style="max-block-size: 8rem" alt="<?= hsc($this->getLang('elements_logo_media_preview')) ?>"
+                         data-canvas-media-logo-preview hidden>
+                    <p class="text-danger" role="status" data-canvas-media-logo-error hidden><?= hsc($this->getLang('elements_logo_media_invalid')) ?></p>
+                </div>
                 <div><button class="btn btn-primary" name="canvas_save_element_logo" value="1">
                     <?= hsc($this->getLang('elements_logo_save')) ?>
                 </button></div>
             <?php endif ?>
         </form>
+        <?php if (!$locked): ?>
+            <?php $script = DOKU_BASE . 'lib/plugins/rowaworldcanvasadmin/js/media-logo.js?v=' . filemtime(__DIR__ . '/js/media-logo.js'); ?>
+            <script src="<?= hsc($script) ?>" defer></script>
+        <?php endif ?>
         <p class="mt-3 mb-0"><a href="<?= hsc((new Media())->getLink()) ?>">
             <?= hsc($this->getLang('elements_logo_media')) ?>
         </a></p>
@@ -5477,10 +5538,10 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function saveFooterBehavior(Configuration $configuration, array $input): bool
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/context-visibility.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/context-visibility.php';
         $settings = $configuration->getSettings();
-        $prefix = 'tpl____rowaworld_canvas____';
+        $prefix = 'tpl____rowaworldcanvas____';
         $areas = canvasPageAreaSettings();
         $areaDevices = canvasPageAreaDevices($areas, 'footer');
         $areaLocked = $settings[$prefix . 'page_areas']->isProtected();
@@ -5516,11 +5577,11 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showFooterBehavior(string $url, array $areas): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/context-visibility.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/context-visibility.php';
         $configuration = new Configuration();
         $settings = $configuration->getSettings();
         $locked = $configuration->isLocked();
-        $prefix = 'tpl____rowaworld_canvas____';
+        $prefix = 'tpl____rowaworldcanvas____';
         $areaLocked = $settings[$prefix . 'page_areas']->isProtected();
         $devices = canvasPageAreaDevices($areas, 'footer');
         ?>
@@ -5572,9 +5633,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function showFooterNavigationDisplay(string $url): void
     {
         global $conf, $ID, $INFO;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/widgets.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/footer-layout.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/widgets.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/footer-layout.php';
         $managed = !empty(canvasFooterColumns()['managed']);
         $previewPage = page_exists($ID) && auth_quickaclcheck($ID) >= AUTH_READ ? $ID : '';
         $previewWidgets = canvasOrderFooterWidgets(canvasWidgetsForArea('footer', $previewPage, (array) ($INFO['userinfo']['grps'] ?? [])));
@@ -5597,7 +5658,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                     <table class="table align-middle mb-0"><tbody>
                     <?php foreach ($basicFields as $key => $options): ?>
                         <?php
-                        $locked = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                        $locked = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                         $editable = $editable || !$locked;
                         ?>
                         <tr>
@@ -5629,7 +5690,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                 <?php foreach (array_intersect_key(canvasFooterAreaDeviceOptions(), ['rows' => true, 'align' => true]) as $option => $choices): ?>
                                     <?php
                                     $key = 'footer_area_' . $option . '_' . $device;
-                                    $locked = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                                    $locked = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                                     $editable = $editable || !$locked;
                                     $label = match ($option) {
                                         'rows' => 'footer_rows',
@@ -5666,7 +5727,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 <fieldset class="canvas-settings-body">
                     <legend class="visually-hidden"><?= hsc($this->getLang('footer_widget_settings')) ?></legend>
                     <?php
-                    $layoutLocked = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____footer_widget_layout']->isProtected();
+                    $layoutLocked = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____footer_widget_layout']->isProtected();
                     $editable = $editable || !$layoutLocked;
                     ?>
                     <label class="form-label">
@@ -5693,7 +5754,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                 <?php foreach (CANVAS_FOOTER_NOTICE_OPTIONS as $option => $values): ?>
                                     <?php
                                     $key = 'footer_notice_' . $option . '_' . $device;
-                                    $locked = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                                    $locked = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                                     $editable = $editable || !$locked;
                                     ?>
                                     <label class="form-label">
@@ -5723,7 +5784,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                                 <legend class="h6"><?= hsc($this->getLang('align_' . $device)) ?></legend>
                                 <?php foreach ($fields as $key => $choices): ?>
                                     <?php
-                                    $locked = $configuration->isLocked() || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                                    $locked = $configuration->isLocked() || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                                     $editable = $editable || !$locked;
                                     $layout = str_starts_with($key, 'footer_navigation_layout_');
                                     $label = $layout ? 'footer_navigation_layout' : 'footer_navigation_alignment';
@@ -5862,9 +5923,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $settings = $configuration->getSettings();
         $changed = false;
         $editable = false;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/sitemap-settings.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/sitemap-settings.php';
         foreach ($fields + $nativeFields as $key => $kind) {
-            $setting = $settings[isset($nativeFields[$key]) ? $key : 'tpl____rowaworld_canvas____' . $key];
+            $setting = $settings[isset($nativeFields[$key]) ? $key : 'tpl____rowaworldcanvas____' . $key];
             if ($setting->isProtected()) continue;
             $editable = true;
             $value = $input[$key] ?? ($kind === null ? '0' : null);
@@ -5890,7 +5951,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $labels = $configuration->getLangs();
         $defaults = tpl_loadConfig();
         $editable = false;
-        $prefix = 'tpl____rowaworld_canvas____';
+        $prefix = 'tpl____rowaworldcanvas____';
         $saved = [];
         foreach (self::BREADCRUMB_PLACEMENT_FIELDS as $key) $saved[$key] = (string) tpl_getConf($key);
         ?>
@@ -5991,7 +6052,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function navigationToolFields(bool $placement): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-tool-settings.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-tool-settings.php';
         return array_filter(CANVAS_TOOL_FIELDS, static fn (string $key): bool =>
             str_starts_with($key, 'tools_visible_') === $placement, ARRAY_FILTER_USE_KEY);
     }
@@ -6004,7 +6065,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $labels = $configuration->getLangs();
         $defaults = tpl_loadConfig();
         $editable = false;
-        $prefix = 'tpl____rowaworld_canvas____';
+        $prefix = 'tpl____rowaworldcanvas____';
         ?>
         <form id="canvas-tools-settings" method="post" action="<?= hsc($url) ?>"
               data-tools-form data-tools-page="<?= hsc($ID) ?>"
@@ -6104,7 +6165,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             return 'toc_native_level_order';
         }
         foreach (self::TOC_BEHAVIOR_FIELDS as $key) {
-            $setting = 'tpl____rowaworld_canvas____' . $key;
+            $setting = 'tpl____rowaworldcanvas____' . $key;
             if ($settings[$setting]->isProtected()) continue;
             $choices = self::TOC_FIELDS[$key];
             $value = $behavior[$key] ?? ($choices === null ? '0' : tpl_getConf($key));
@@ -6163,7 +6224,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 <legend class="h6"><?= hsc($this->getLang('toc_behavior_title')) ?></legend>
                 <?php foreach (self::TOC_BEHAVIOR_FIELDS as $key): ?>
                     <?php
-                    $setting = 'tpl____rowaworld_canvas____' . $key;
+                    $setting = 'tpl____rowaworldcanvas____' . $key;
                     $locked = $configuration->isLocked() || $settings[$setting]->isProtected();
                     $editable = $editable || !$locked;
                     ?>
@@ -6208,7 +6269,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $labels = $configuration->getLangs();
         $defaults = tpl_loadConfig();
         $editable = false;
-        $prefix = 'tpl____rowaworld_canvas____';
+        $prefix = 'tpl____rowaworldcanvas____';
         $fields = $this->searchFields($placement);
         $groups = $placement ? ['search_placement' => $fields] : [
             'search_field_group' => array_intersect_key($fields, array_flip(['search_display', 'search_placeholder'])),
@@ -6311,13 +6372,13 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function showSitemapSettings(string $url): void
     {
         global $ID;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/sitemap-settings.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/sitemap-settings.php';
         $configuration = new Configuration();
         $settings = $configuration->getSettings();
         $labels = $configuration->getLangs();
         $defaults = tpl_loadConfig();
         $editable = false;
-        $prefix = 'tpl____rowaworld_canvas____';
+        $prefix = 'tpl____rowaworldcanvas____';
         ?>
         <form id="canvas-sitemap-settings" method="post" action="<?= hsc($url) ?>"
               data-sitemap-form data-sitemap-page="<?= hsc($ID) ?>"
@@ -6385,7 +6446,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showMenuPlacement(string $url, string $area, bool $open): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
         $configuration = new Configuration();
         $locked = $configuration->isLocked() || $configuration->getSettings()[self::NAVIGATION_MENUS]->isProtected();
         try {
@@ -6444,7 +6505,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function showNavigationMenus(string $url, string $openMenu): void
     {
         global $ID;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-menus.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-menus.php';
         $configuration = new Configuration();
         $setting = $configuration->getSettings()[self::NAVIGATION_MENUS];
         $locked = $configuration->isLocked() || $setting->isProtected();
@@ -6702,7 +6763,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             $editable = false;
             foreach (['min', 'max'] as $bound) {
                 $key = 'sidebar_width_' . $mode . '_' . $bound;
-                $setting = $settings['tpl____rowaworld_canvas____' . $key];
+                $setting = $settings['tpl____rowaworldcanvas____' . $key];
                 $protected = $setting->isProtected();
                 $editable = $editable || !$protected;
                 $value = $protected ? tpl_getConf($key) : ($input[$key] ?? null);
@@ -6712,7 +6773,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         }
         foreach (self::SIDEBAR_FIELDS as $key => $choices) {
             if ($this->sidebarSettingsCard($key) === 'sidebar_modules') continue;
-            $setting = $settings['tpl____rowaworld_canvas____' . $key];
+            $setting = $settings['tpl____rowaworldcanvas____' . $key];
             if ($setting->isProtected()) continue;
             $value = $input[$key] ?? null;
             if (!is_string($value)) return false;
@@ -6744,7 +6805,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 <?php foreach (self::SIDEBAR_FIELDS as $key => $choices): ?>
                     <?php
                     if ($this->sidebarSettingsCard($key) !== $section) continue;
-                    $fieldLocked = $locked || $settings['tpl____rowaworld_canvas____' . $key]->isProtected();
+                    $fieldLocked = $locked || $settings['tpl____rowaworldcanvas____' . $key]->isProtected();
                     $canSave = $canSave || !$fieldLocked;
                     $value = (string) tpl_getConf($key);
                     $valid = $choices === null || ($choices ? in_array($value, $choices, true)
@@ -6899,7 +6960,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $settings = $configuration->getSettings();
         $changed = false;
         $fields = ['width' => self::WIDTH, 'full_width' => self::FULL_WIDTH, 'layout_max' => self::LAYOUT_MAX];
-        require_once tpl_incdir('rowaworld_canvas') . 'php/layout-breakpoints.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/layout-breakpoints.php';
         $breakpoints = [];
         foreach (array_keys(CANVAS_DEFAULT_BREAKPOINTS) as $device) {
             $field = 'breakpoint_' . $device;
@@ -6942,7 +7003,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             $changed = $setting->update($value) || $changed;
             if ($setting->hasError()) return 'invalid_layout';
         }
-        $areaSetting = $settings['tpl____rowaworld_canvas____page_areas'];
+        $areaSetting = $settings['tpl____rowaworldcanvas____page_areas'];
         if (!$areaSetting->isProtected()) {
             $areas = canvasPageAreaSettings();
             foreach ($visibility as $area => $devices) {
@@ -6982,7 +7043,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             http_status(403);
             return;
         }
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-backups.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-backups.php';
         if ($INPUT->post->bool('canvas_review_backup_zip') || $INPUT->post->bool('canvas_import_backup_zip')) {
             $this->handleBackupPackageReview($INPUT->post->bool('canvas_import_backup_zip'));
             return;
@@ -7050,12 +7111,12 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function handleApplyConfigBackup(bool $reset): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-restore.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-restore.php';
         try {
             $sections = $INPUT->post->arr('canvas_restore_sections');
             $individual = [];
             if ($reset) {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/config-factory-reset.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/config-factory-reset.php';
                 $mode = $INPUT->post->str('canvas_apply_reset');
                 if (!in_array($mode, ['all', 'selected'], true)) throw new \InvalidArgumentException('Invalid reset mode');
                 $json = canvasFactoryResetRecord();
@@ -7095,12 +7156,12 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function handleBackupPolicy(): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-backup-rotation.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-backup-rotation.php';
         try {
             $configuration = new Configuration();
             $settings = $configuration->getSettings();
-            $setting = $settings['tpl____rowaworld_canvas____backup_before_save'];
-            $limitSetting = $settings['tpl____rowaworld_canvas____backup_automatic_limit'];
+            $setting = $settings['tpl____rowaworldcanvas____backup_before_save'];
+            $limitSetting = $settings['tpl____rowaworldcanvas____backup_automatic_limit'];
             if ($configuration->isLocked() || ($setting->isProtected() && $limitSetting->isProtected())) {
                 throw new \RuntimeException('Backup policy is read-only');
             }
@@ -7133,7 +7194,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function handleBackupManagement(): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-backup-management.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-backup-management.php';
         $operation = $INPUT->post->str('canvas_manage_backup');
         $ids = $operation === 'delete' ? $INPUT->post->arr('canvas_backup_ids') : [$INPUT->post->str('canvas_backup_id')];
         try {
@@ -7152,7 +7213,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function handleBackupImport(): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-backup-import.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-backup-import.php';
         try {
             $json = canvasReadBackupUpload($_FILES['canvas_backup_file'] ?? []);
             canvasBackupStore(canvasImportBackupRecord($json));
@@ -7170,7 +7231,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function handleBackupPackageReview(bool $import): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-backup-package-review.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-backup-package-review.php';
         header('Cache-Control: no-store');
         try {
             $file = $_FILES['canvas_backup_zip'] ?? [];
@@ -7182,7 +7243,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                 if (!$INPUT->post->bool('canvas_backup_zip_confirm')) {
                     throw new \InvalidArgumentException('Backup package import confirmation required');
                 }
-                require_once tpl_incdir('rowaworld_canvas') . 'php/config-backup-package-import.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/config-backup-package-import.php';
                 canvasImportBackupPackage($path, $INPUT->post->str('canvas_backup_zip_hash'));
                 msg($this->getLang('backup_zip_import_saved'), 1);
                 send_redirect($this->backupAdminUrl($this->backupViewQuery(), true));
@@ -7203,7 +7264,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function downloadBackupPackage(): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-backup-package.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-backup-package.php';
         try {
             $id = $INPUT->post->str('canvas_download_backup_zip');
             $path = canvasExportBackupPackage(
@@ -7224,10 +7285,10 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showConfigRestore(string $url, string $id, bool $reset = false): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-restore.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-restore.php';
         try {
             if ($reset) {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/config-factory-reset.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/config-factory-reset.php';
                 $json = canvasFactoryResetRecord();
             } else {
                 $json = canvasBackupRead($id);
@@ -7386,8 +7447,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function factoryResetCards(array $groups): array
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/sitemap-settings.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/navigation-tool-settings.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/sitemap-settings.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/navigation-tool-settings.php';
         $keys = array_keys(array_merge(...array_values($groups)));
         $matches = static fn (string $pattern): array => array_values(preg_grep($pattern, $keys));
         $cards = [
@@ -7474,7 +7535,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function backupViewQuery(): array
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-backups.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-backups.php';
         $search = utf8_substr(trim($INPUT->get->str('canvas_backup_search')), 0, 120);
         $kind = $INPUT->get->str('canvas_backup_kind');
         $section = $INPUT->get->str('canvas_backup_section');
@@ -7707,8 +7768,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         $configuration = new Configuration();
         $settings = $configuration->getSettings();
         $locked = $configuration->isLocked();
-        $switchLocked = $locked || $settings['tpl____rowaworld_canvas____backup_before_save']->isProtected();
-        $limitLocked = $locked || $settings['tpl____rowaworld_canvas____backup_automatic_limit']->isProtected();
+        $switchLocked = $locked || $settings['tpl____rowaworldcanvas____backup_before_save']->isProtected();
+        $limitLocked = $locked || $settings['tpl____rowaworldcanvas____backup_automatic_limit']->isProtected();
         ?>
         <form method="post" action="<?= hsc($url) ?>" class="canvas-settings-body" aria-labelledby="canvas-backup-policy">
             <?php formSecurityToken() ?>
@@ -7845,7 +7906,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
      */
     private function showBackupPackageOptions(string $url, string $id, string $name): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-backup-package.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-backup-package.php';
         try {
             $json = canvasBackupRead($id);
             if ($json === null) return;
@@ -7900,12 +7961,12 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             return;
         }
 
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-profiles.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-profiles.php';
         $id = $INPUT->post->str('canvas_profile_id');
         try {
             if ($operation === 'export_zip') $this->downloadDesignProfilePackage();
             if ($operation === 'export') {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/design-profile-exchange.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/design-profile-exchange.php';
                 $json = canvasExportDesignProfiles($INPUT->post->arr('canvas_profile_export_ids'));
                 header('Content-Type: application/json; charset=utf-8');
                 header('Content-Disposition: attachment; filename="rowaworld-canvas-designprofiles.json"');
@@ -7962,7 +8023,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function downloadDesignProfilePackage(): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-profile-package.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-profile-package.php';
         $path = canvasExportDesignProfilePackage(
             $INPUT->post->arr('canvas_profile_export_ids'),
             $INPUT->post->bool('canvas_package_logo'),
@@ -7992,12 +8053,12 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function handleDesignProfileImport(string $operation): bool
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-profile-exchange.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-profile-exchange.php';
         header('Cache-Control: no-store');
         if ($operation === 'import_review') {
             $path = canvasDesignProfileUploadPath($_FILES['canvas_profile_file'] ?? []);
             if (file_get_contents($path, false, null, 0, 4) === "PK\x03\x04") {
-                require_once tpl_incdir('rowaworld_canvas') . 'php/design-profile-package-review.php';
+                require_once tpl_incdir('rowaworldcanvas') . 'php/design-profile-package-review.php';
                 $this->profileImportReview = canvasPackageReview($path);
                 $this->profileImportReview['package_hash'] = hash_file('sha256', $path);
             } else {
@@ -8037,7 +8098,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function handleDesignProfilePackageFont(): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-profile-package-fonts.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-profile-package-fonts.php';
         header('Cache-Control: no-store');
         if (!$INPUT->post->bool('canvas_package_font_confirm')) {
             throw new \InvalidArgumentException('Installation confirmation required');
@@ -8061,7 +8122,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function handleDesignProfilePackageLogo(): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-profile-package-logo.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-profile-package-logo.php';
         header('Cache-Control: no-store');
         if (!$INPUT->post->bool('canvas_package_logo_confirm')) {
             throw new \InvalidArgumentException('Installation confirmation required');
@@ -8102,7 +8163,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             throw new \InvalidArgumentException('Deletion needs confirmation');
         }
         if (in_array($operation, ['apply', 'activate'], true)) {
-            require_once tpl_incdir('rowaworld_canvas') . 'php/config-restore.php';
+            require_once tpl_incdir('rowaworldcanvas') . 'php/config-restore.php';
             $profile = canvasReadProfileRegistry()['profiles'][$id] ?? null;
             if ($profile === null || !$INPUT->post->bool('canvas_profile_confirm')) {
                 throw new \InvalidArgumentException('Confirmation and profile required');
@@ -8368,7 +8429,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function showDesignProfilePreview(string $url, string $id, array $profile): void
     {
         global $INPUT, $ID;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-profile-preview.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-profile-preview.php';
         $devices = ['desktop', 'tablet', 'mobile'];
         $themes = ['light', 'dark'];
         $device = $INPUT->get->str('canvas_preview_device');
@@ -8414,7 +8475,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
     private function showDesignProfileComparison(string $url, string $id, array $profile, bool $isActive): void
     {
         global $INPUT;
-        require_once tpl_incdir('rowaworld_canvas') . 'php/config-restore.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/config-restore.php';
         $configuration = new Configuration();
         $plan = canvasRestoreChanges(canvasProfileSections($profile['settings']), $configuration);
         $revision = null;
@@ -8532,7 +8593,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showDesignProfiles(string $url, bool $cards, string $compare): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-profiles.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-profiles.php';
         try {
             $registry = canvasReadProfileRegistry();
             $active = canvasActiveProfile($registry);
@@ -8774,8 +8835,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
 
     private function showDesignProfileScope(): void
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/design-profile-scope.php';
-        require_once tpl_incdir('rowaworld_canvas') . 'php/wiki-logo.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/design-profile-scope.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/wiki-logo.php';
         $sections = canvasDesignProfileKeys();
         $values = [];
         foreach ($sections as $keys) {
@@ -8824,7 +8885,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
      */
     public function html()
     {
-        require_once tpl_incdir('rowaworld_canvas') . 'php/ui-icons.php';
+        require_once tpl_incdir('rowaworldcanvas') . 'php/ui-icons.php';
         global $ID, $INPUT;
 
         echo '<h1>' . hsc($this->getLang('menu')) . '</h1>';

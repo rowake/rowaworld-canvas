@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.3 - 2026-12-23
+
+- Added English user and technical guides for RoWa Canvas and RoWa Canvas Admin alongside the German editions.
+- Added an optional `examples/userstyle.css` with reusable WRAP layouts for card grids and banners.
+- Added distinct icons for the WRAP `question` and `recommendation` variants.
+- Aligned section edit buttons to the right and placed the wiki logo beside the title.
+- Added a logo picker for images already uploaded to the Media Manager.
+- Improved contrast for the sitemap icon, the editor's Save hint, and inline code.
+
 ## 1.1.2 - 2026-12-22
 
 - Restored spacing between the icon and text in RoWaWorld's WRAP info boxes.

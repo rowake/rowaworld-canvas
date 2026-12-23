@@ -8,6 +8,7 @@ $meta['active_design_profile'] = ['hidden', '_pattern' => '/^(?:[a-f0-9]{32})?$/
 $meta['backup_before_save'] = ['hidden', '_pattern' => '/^[01]$/D'];
 $meta['backup_automatic_limit'] = ['hidden', '_pattern' => '/^[1-9][0-9]*$/D'];
 $meta['design_logo'] = ['hidden', '_pattern' => '/^(?:logo_[a-f0-9]{64})?$/D'];
+$meta['media_logo'] = ['hidden'];
 $meta['page_areas'] = ['hidden'];
 require_once __DIR__ . '/../php/typography.php';
 $meta['font_family'] = ['string', '_pattern' => '/^(?:' . implode('|', array_keys(CANVAS_FONT_FAMILIES)) . '|uploaded_[a-f0-9]{64})$/D'];

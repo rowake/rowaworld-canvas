@@ -62,6 +62,11 @@
         white-space: normal;
     }
 
+    #dokuwiki__content p:has(~ .editBox) code {
+        /* Keep the editor hint readable when user styles force a code color. */
+        color: inherit !important;
+    }
+
     #dw__editform label:has(#edit__summary) {
         display: inline-block;
         max-inline-size: 100%;
@@ -447,7 +452,8 @@
 
     .canvas-messages > :is(.info, .success, .notify, .error)::before,
     #dokuwiki__content div.plugin_wrap:is(.wrap_info, .wrap_tip, .wrap_important, .wrap_alert,
-        .wrap_canvas-success, .wrap_canvas-example, .wrap_canvas-experience, .wrap_canvas-notice)::before {
+        .wrap_question, .wrap_recommendation, .wrap_canvas-success, .wrap_canvas-example,
+        .wrap_canvas-experience, .wrap_canvas-notice)::before {
         content: var(--canvas-signal-symbol) / "";
         position: absolute;
         inset-inline-start: 0.6rem;
@@ -456,7 +462,7 @@
     }
 
     .canvas-messages > .info,
-    #dokuwiki__content div.plugin_wrap:is(.wrap_info, .wrap_tip) {
+    #dokuwiki__content div.plugin_wrap:is(.wrap_info, .wrap_tip, .wrap_question) {
         --canvas-signal-bg: var(--bs-info-bg-subtle);
         --canvas-signal-border: var(--bs-info-border-subtle);
         --canvas-signal-text: var(--bs-info-text-emphasis);
@@ -468,13 +474,21 @@
         --canvas-signal-symbol: "✦";
     }
 
+    #dokuwiki__content div.plugin_wrap.wrap_question {
+        --canvas-signal-symbol: "?";
+    }
+
     .canvas-messages > .success,
-    #dokuwiki__content div.plugin_wrap.wrap_canvas-success {
+    #dokuwiki__content div.plugin_wrap:is(.wrap_canvas-success, .wrap_recommendation) {
         --canvas-signal-bg: var(--bs-success-bg-subtle);
         --canvas-signal-border: var(--bs-success-border-subtle);
         --canvas-signal-text: var(--bs-success-text-emphasis);
         --canvas-signal-icon: var(--canvas-signal-success-icon);
         --canvas-signal-symbol: "✓";
+    }
+
+    #dokuwiki__content div.plugin_wrap.wrap_recommendation {
+        --canvas-signal-symbol: "★";
     }
 
     .canvas-messages > .notify,
@@ -512,7 +526,8 @@
     }
 
     #dokuwiki__content div.plugin_wrap:is(.wrap_info, .wrap_tip, .wrap_important, .wrap_alert,
-        .wrap_canvas-success, .wrap_canvas-example, .wrap_canvas-experience, .wrap_canvas-notice) {
+        .wrap_question, .wrap_recommendation, .wrap_canvas-success, .wrap_canvas-example,
+        .wrap_canvas-experience, .wrap_canvas-notice) {
         position: relative;
         margin-block: 0.75rem;
         padding: 0.75rem 1rem;
@@ -525,7 +540,8 @@
     }
 
     #dokuwiki__content div.plugin_wrap:is(.wrap_info, .wrap_tip, .wrap_important, .wrap_alert,
-        .wrap_canvas-success, .wrap_canvas-example, .wrap_canvas-experience, .wrap_canvas-notice) a:not(.btn, .wikilink2) {
+        .wrap_question, .wrap_recommendation, .wrap_canvas-success, .wrap_canvas-example,
+        .wrap_canvas-experience, .wrap_canvas-notice) a:not(.btn, .wikilink2) {
         color: inherit;
         text-decoration: underline;
     }
@@ -637,7 +653,14 @@
         overflow-wrap: anywhere;
     }
 
-        /* DokuWiki – Schaltfläche zur Abschnittsbearbeitung */
+    /* DokuWiki - Schaltfläche zur Abschnittsbearbeitung */
+    #dokuwiki__content .secedit {
+        display: flex;
+        justify-content: flex-end;
+        float: none;
+        clear: both;
+    }
+
     #dokuwiki__content .btn_secedit button {
         display: inline-flex;
         align-items: center;
@@ -1233,6 +1256,26 @@
     font-weight: 600;
 }
 
+.canvas-header-identity,
+.canvas-header-identity > * {
+    min-inline-size: 0;
+}
+
+.canvas-header-identity {
+    max-inline-size: 100%;
+}
+
+.canvas-header-identity > [data-canvas-area-element="logo"] {
+    flex: none;
+}
+
+.canvas-header-identity .canvas-area-logo {
+    display: block;
+    block-size: 4rem;
+    inline-size: auto;
+    max-inline-size: 8rem;
+}
+
 [data-canvas-page-content],
 .canvas-content-typography-preview,
 [data-font-preview] {
@@ -1624,6 +1667,13 @@
     width: 1.25em;
     height: 1.25em;
     fill: currentColor;
+}
+
+.canvas-sidebar-sitemap-icon {
+    flex: 0 0 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask: var(--canvas-sitemap-icon) center / contain no-repeat;
 }
 
 .canvas-ui-icon {

@@ -79,3 +79,9 @@ Select-String -LiteralPath $templateInfo -Pattern '^version\s+'
 Wenn das neue Layout nach dem Update Probleme macht, kannst du vorübergehend unter **Konfiguration** die vorherige Designvorlage wählen. Wenn du zur vorherigen RoWa-Canvas-Version zurückkehren möchtest, spiele die gesicherten Template-Dateien und gegebenenfalls das dazu passende Admin-Plugin zurück. Für weitere Prüfschritte siehe [[canvas_handbuch:de:admin:technik:fehler_eingrenzen|Fehler eingrenzen]].
 
 Die Wiki-Handbücher kannst du separat importieren. Die Anleitung dafür liegt im entpackten Template unter ''docs/wiki/INSTALLATION.txt''.
+
+===== Optionale Layouts mit userstyle.css =====
+
+Das Template-ZIP enthält ''examples/userstyle.css''. Wenn WRAP aktiv ist, kopiere die benötigten Regeln in die Datei ''conf/userstyle.css'' deines Wikis. Sichere eine vorhandene Datei vor der Bearbeitung. Die Template-Installation lässt diese Datei unverändert.
+
+Umrahme das Kartenraster mit ''<WRAP canvas-example-grid>'' und jede Karte mit ''<WRAP canvas-example-card>''. Hat eine Karte genau einen Link, kannst du ihn mit ''<WRAP canvas-example-card-link>'' umschließen. Dadurch wird die ganze Karte anklickbar. Setze Überschrift, Bild und Einleitung eines Banners in ''<WRAP canvas-example-banner>''. Schließe jeden Block mit ''</WRAP>''. Prüfe beide Farbmodi und den sichtbaren Tastaturfokus mit der Tabulatortaste.

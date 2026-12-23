@@ -37,7 +37,8 @@ const CANVAS_LIST_QUOTE_FONT_TARGETS = ['list_font' => ':is(ul,ol)', 'quote_font
 const CANVAS_CODE_FONT_METRICS = ['family', 'size', 'weight', 'style', 'line_height', 'letter_spacing'];
 const CANVAS_NOTICE_FONT_TARGETS = [
     'notice_font' => ':is(.alert, div.plugin_wrap:is(.wrap_info, .wrap_tip, .wrap_important, .wrap_alert, '
-        . '.wrap_canvas-success, .wrap_canvas-example, .wrap_canvas-experience, .wrap_canvas-notice))',
+        . '.wrap_question, .wrap_recommendation, .wrap_canvas-success, .wrap_canvas-example, '
+        . '.wrap_canvas-experience, .wrap_canvas-notice))',
     'caption_font' => 'figcaption',
 ];
 const CANVAS_FORM_FONT_TARGETS = [

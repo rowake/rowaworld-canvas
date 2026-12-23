@@ -253,10 +253,11 @@ $searchMaxSuggestions = filter_var(tpl_getConf('search_max_suggestions'), FILTER
 $showPrintHeader = $profilePreviewTheme === null && $ACT === 'show' && $INFO['exists'] && auth_quickaclcheck($ID) >= AUTH_READ;
 require_once __DIR__ . '/php/wiki-logo.php';
 require_once __DIR__ . '/php/design-logo.php';
-$designLogo = ($showPrintHeader || $profilePreviewTheme !== null) ? canvasDesignLogoDataUrl((string) tpl_getConf('design_logo')) : null;
+$wikiLogo = canvasWikiLogoUrl();
+$designLogo = $profilePreviewTheme !== null ? canvasDesignLogoDataUrl((string) tpl_getConf('design_logo')) : null;
 $showPrintLogo = $showPrintHeader && tpl_getConf('print_show_logo');
 $printLogo = $showPrintLogo
-    ? ($designLogo ?? tpl_getMediaFile(CANVAS_WIKI_LOGO_CANDIDATES, fallback: false))
+    ? $wikiLogo
     : false;
 $printPageHeading = $showPrintHeader ? (string) p_get_first_heading($ID) : '';
 $printTitle = $showPrintHeader ? ($printPageHeading ?: ($ID === $start ? $conf['title'] : $ID)) : '';
@@ -358,7 +359,7 @@ $areaCopyright = canvasFooterCopyrightText(
 );
 $footerCopyright = tpl_getConf('footer_copyright_enabled') ? $areaCopyright : '';
 $areaElementValues = [
-    'logo' => canvasDesignLogoDataUrl((string) tpl_getConf('design_logo')) ?? tpl_getMediaFile(CANVAS_WIKI_LOGO_CANDIDATES, fallback: false),
+    'logo' => $wikiLogo,
     'copyright' => $areaCopyright,
     'tagline' => trim((string) $conf['tagline']),
 ];
@@ -526,7 +527,7 @@ $bootstrapScript = tpl_basedir() . 'vendor/bootstrap/bootstrap.bundle.min.js';
       data-canvas-color-default="<?= hsc($colorMode) ?>"
       <?php if ($allowColorModeChoice): ?>
           data-canvas-color-modes="<?= hsc(implode(' ', $enabledColorModes)) ?>"
-          data-canvas-color-storage="<?= hsc('rowaworld_canvas.colorMode.' . DOKU_BASE) ?>"
+          data-canvas-color-storage="<?= hsc('rowaworldcanvas.colorMode.' . DOKU_BASE) ?>"
       <?php endif ?>
       data-canvas-tablet-breakpoint="<?= $breakpoints['tablet'] ?>"
       data-canvas-desktop-breakpoint="<?= $breakpoints['desktop'] ?>">
@@ -540,7 +541,7 @@ $bootstrapScript = tpl_basedir() . 'vendor/bootstrap/bootstrap.bundle.min.js';
     <?php if ($profilePreviewTheme === null): ?>
         <?php tpl_metaheaders() ?>
     <?php else: ?>
-        <link rel="stylesheet" href="<?= hsc(DOKU_BASE . 'lib/exe/css.php?t=rowaworld_canvas') ?>">
+        <link rel="stylesheet" href="<?= hsc(DOKU_BASE . 'lib/exe/css.php?t=rowaworldcanvas') ?>">
     <?php endif ?>
     <link rel="stylesheet" href="<?= hsc(tpl_basedir()) ?>vendor/bootstrap/bootstrap.min.css">
     <?php if ($showBundledFonts): ?>
@@ -686,10 +687,22 @@ if ($profilePreviewTheme === null) {
                     <?php $headerParts['widget-' . $widget['id']] = ob_get_clean() ?>
                 <?php endforeach ?>
 
+                <?php
+                $headerOrder = canvasHeaderLayoutOrder(array_keys($headerParts), $pageAreas);
+                $headerIdentityOrder = array_values(array_intersect($headerOrder, ['logo', 'title']));
+                ?>
                 <div class="container canvas-header-row d-flex <?= hsc($headerDirection) ?> gap-3" data-canvas-header-flow="<?= hsc($headerFlow) ?>">
                     <?php if ($customHeaderOrder): ?>
-                        <?php foreach (canvasHeaderLayoutOrder(array_keys($headerParts), $pageAreas) as $key): ?>
-                            <?php if (str_starts_with($key, 'widget-')): ?>
+                        <?php foreach ($headerOrder as $key): ?>
+                            <?php if (count($headerIdentityOrder) === 2 && in_array($key, $headerIdentityOrder, true)): ?>
+                                <?php if ($key === $headerIdentityOrder[0]): ?>
+                                    <div class="canvas-header-identity d-flex align-items-center gap-2 text-break<?= $headerTitleGrows && $headerFlow === 'default' ? ' flex-grow-1' : '' ?>">
+                                        <?php foreach ($headerIdentityOrder as $identityKey): ?>
+                                            <?= $headerParts[$identityKey] ?>
+                                        <?php endforeach ?>
+                                    </div>
+                                <?php endif ?>
+                            <?php elseif (str_starts_with($key, 'widget-')): ?>
                                 <?= $headerParts[$key] ?>
                             <?php else: ?>
                                 <?php
@@ -706,8 +719,12 @@ if ($profilePreviewTheme === null) {
                         <?php endforeach ?>
                     <?php else: ?>
                         <div class="text-break<?= $headerTitleGrows ? ' flex-grow-1' : '' ?>">
-                            <?= $headerParts['title'] ?? '' ?>
+                            <div class="canvas-header-identity d-flex align-items-center gap-2">
+                                <?= $headerParts['logo'] ?? '' ?>
+                                <?= $headerParts['title'] ?? '' ?>
+                            </div>
                             <?php foreach ($areaElements['header'] as $key => $_): ?>
+                                <?php if ($key === 'logo') continue ?>
                                 <?= $headerParts[$key] ?>
                             <?php endforeach ?>
                         </div>

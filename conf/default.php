@@ -11,6 +11,7 @@ $conf['active_design_profile'] = '';
 $conf['backup_before_save'] = '0';
 $conf['backup_automatic_limit'] = '10';
 $conf['design_logo'] = '';
+$conf['media_logo'] = '';
 $conf['page_areas'] = '';
 $conf['font_family'] = 'bootstrap';
 $conf['font_fallback'] = 'automatic';

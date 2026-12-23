@@ -1,43 +1,37 @@
-# RoWaWorld Canvas für DokuWiki
+# RoWa Canvas for DokuWiki
 
-`rowaworld_canvas` stellt das Wiki-Layout und die Gestaltungselemente bereit. Das getrennte Plugin `rowaworldcanvasadmin` ergänzt die Template-Konfiguration und die Canvas-Wiki-Syntax. Beide gehören zum Paketstand `1.1.1`.
+RoWa Canvas is a responsive DokuWiki template with configurable navigation, light and dark modes, and an A4 print layout. The companion RoWa Canvas Admin plugin provides the configuration interface, widget management, and additional wiki syntax.
 
-## Seitenlayout auf Desktop und Smartphone
+- [Live demo](https://demo.rowake.net/)
+- [Downloads and release notes](https://github.com/rowake/rowaworld-canvas/releases)
+- [Template catalog entry](https://www.dokuwiki.org/template:rowaworldcanvas) and [admin plugin catalog entry](https://www.dokuwiki.org/plugin:rowaworldcanvasadmin)
+- [Questions and feedback](https://forum.dokuwiki.org/d/26343-rowa-canvas-a-configurable-page-layout-for-dokuwiki) and [issue tracker](https://github.com/rowake/rowaworld-canvas/issues)
 
-In RoWa Canvas Admin legst du fest, in welchen Bereichen Suche, Navigationsmenüs und Widgets erscheinen und auf welchen Geräten sie sichtbar sind. Im [DokuWiki-Forum](https://forum.dokuwiki.org/d/26343-rowa-canvas-a-configurable-page-layout-for-dokuwiki) kannst du Fragen stellen und Feedback zum Seitenlayout geben.
+## Installation
 
-**Desktop** · Das Inhaltsverzeichnis steht in der Seitenleiste neben dem Artikel.
+1. Install the template ZIP through DokuWiki's Extension Manager and select the template in **Configuration Settings**.
+2. To configure Canvas features, install the matching RoWa Canvas Admin ZIP and keep DokuWiki's bundled Configuration Manager enabled.
+3. Open **Template configuration** from the administration menu. Check layout and navigation on a guest-readable page.
 
-![Desktop-Ansicht der Wiki-Seite mit geöffneter Seitenleiste](docs/rowa-canvas-desktop.jpg)
+Back up the existing configuration and wiki data before updating. WRAP and Include are optional plugins used by specific examples.
 
-**Smartphone** · Der Artikel nutzt eine Spalte. Die Seitenleiste lässt sich per Schaltfläche öffnen.
+## Documentation
 
-![Smartphone-Ansicht derselben Wiki-Seite mit eingeklappter Seitenleiste](docs/rowa-canvas-smartphone.jpg)
+| Component | English | German |
+| --- | --- | --- |
+| RoWa Canvas | [User guide](docs/RoWa-Canvas-User-Guide.en.md) · [Technical guide](docs/RoWa-Canvas-Technical-Guide.en.md) | [Benutzerhandbuch](docs/RoWa-Canvas-Benutzerhandbuch.md) · [Technisches Handbuch](docs/RoWa-Canvas-Technisches-Handbuch.md) |
+| RoWa Canvas Admin | [User guide](https://github.com/rowake/rowaworld-canvas/blob/main/plugins/rowaworldcanvasadmin/docs/RoWa-Canvas-Admin-User-Guide.en.md) · [Technical guide](https://github.com/rowake/rowaworld-canvas/blob/main/plugins/rowaworldcanvasadmin/docs/RoWa-Canvas-Admin-Technical-Guide.en.md) | [Benutzerhandbuch](https://github.com/rowake/rowaworld-canvas/blob/main/plugins/rowaworldcanvasadmin/docs/RoWa-Canvas-Admin-Benutzerhandbuch.md) · [Technisches Handbuch](https://github.com/rowake/rowaworld-canvas/blob/main/plugins/rowaworldcanvasadmin/docs/RoWa-Canvas-Admin-Technisches-Handbuch.md) |
 
-## RoWa Canvas Admin
+See the [wiki handbook import instructions](docs/wiki/INSTALLATION.txt) to install the wiki pages and images. The [optional CSS example](examples/userstyle.css) provides WRAP layouts for card grids and banners. Copy the rules you want into your wiki's existing `conf/userstyle.css`.
 
-Der [Forumsbeitrag zu RoWa Canvas Admin](https://forum.dokuwiki.org/d/26344-rowa-canvas-admin-manage-widgets-and-sidebar-content-in-dokuwiki) zeigt, wie du Widgets verwaltest und die Seitenleiste einrichtest.
+## Layout examples
 
-**Inhaltselemente → Widget-Bibliothek** · Widgets anlegen, filtern und über die Checkbox „Aktiv“ ein- oder ausschalten.
+![Desktop view with the table of contents in the sidebar](docs/rowa-canvas-desktop.jpg)
 
-![Widget-Bibliothek mit Filtern, Widget-Typen und Aktiv-Checkboxen](docs/rowa-canvas-admin-widget-library.png)
+![Phone view with a collapsed sidebar](docs/rowa-canvas-smartphone.jpg)
 
-**Seitenlayout → Seitenleiste** · Inhaltselemente zuordnen, sortieren und ihre Sichtbarkeit je Geräteklasse einstellen.
+![Widget library with filters and activation controls](docs/rowa-canvas-admin-widget-library.png)
 
-![Seitenleisten-Konfiguration mit Reihenfolge und Sichtbarkeit je Geräteklasse](docs/rowa-canvas-admin-sidebar.png)
+![Sidebar configuration with device visibility controls](docs/rowa-canvas-admin-sidebar.png)
 
-## Installation im Test-Wiki
-
-1. Das Template-Archiv so nach `lib/tpl/` entpacken, dass `lib/tpl/rowaworld_canvas/template.info.txt` vorhanden ist.
-2. Das Admin-Plugin-Archiv so nach `lib/plugins/` entpacken, dass `lib/plugins/rowaworldcanvasadmin/plugin.info.txt` vorhanden ist.
-3. In der DokuWiki-Administration unter **Konfiguration** das Template `rowaworld_canvas` auswählen und speichern.
-4. Als Administrator **Template-Konfiguration (rowaworld_canvas)** öffnen. Die Reiter reichen von **Allgemein** bis **Sicherung**.
-5. Eine öffentliche Testseite und einen Gastaufruf prüfen. Zum Test einer Konfigurationsänderung zuerst eine Sicherung im gleichnamigen Reiter erstellen.
-
-Der lokale Prüflauf verwendet DokuWiki 2026-07-14c „Mort“ und PHP 8.4.25. DokuWikis mitgeliefertes Config-Plugin ist für die Konfigurationsoberfläche erforderlich. WRAP wird für Hinweisboxen und optionale Tabellenfunktionen gebraucht. Include wird für die Einbindung anderer Wiki-Seiten gebraucht. Beide werden gesondert in DokuWiki installiert. ZIP-Austausch in Designprofilen und Sicherungen benötigt die PHP-Erweiterung ZIP. Für eigene hochgeladene Schriften wird OpenType Sanitizer über `ROWAWORLD_OTS_BINARY` bereitgestellt.
-
-Vor einem Update die bestehende Konfiguration und die im Wiki gespeicherten Ressourcen sichern. Die Themenstruktur, Seiten und Inhalte werden im Wiki gepflegt.
-
-Die [Importanleitung für die Wiki-Handbücher](docs/wiki/INSTALLATION.txt) erklärt, wie du die mitgelieferte Übersicht, Kapitel und Bilder in den Namensraum `canvas_handbuch` übernimmst.
-
-Die [Änderungsübersicht](CHANGELOG.md) beschreibt den Entwicklungsstand. Die [Hinweise zu mitgelieferten Komponenten](THIRD_PARTY_NOTICES.md) verweisen auf deren Lizenzdateien.
+See the [changelog](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md) for details.

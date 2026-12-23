@@ -1,0 +1,46 @@
+/* Optional RoWa Canvas layouts for the DokuWiki WRAP plugin.
+   Copy the rules you want into your wiki's conf/userstyle.css. */
+
+/* Use <WRAP canvas-example-grid> around several <WRAP canvas-example-card>
+   blocks. A heading link can make each card clickable. */
+.wrap_canvas-example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+}
+
+.wrap_canvas-example-grid > .wrap_canvas-example-card {
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--bs-border-color, currentColor);
+    border-radius: 0.75rem;
+}
+
+/* Use a single link in the card if you opt in to a full-card link.
+   Wrap the link in <WRAP canvas-example-card-link> inside the card. */
+.wrap_canvas-example-card > .wrap_canvas-example-card-link a::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.wrap_canvas-example-card:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Use <WRAP canvas-example-banner> for a heading, image, and introduction. */
+.wrap_canvas-example-banner {
+    box-sizing: border-box;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--bs-border-color, currentColor);
+    border-radius: 0.75rem;
+}
+
+.wrap_canvas-example-banner img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
