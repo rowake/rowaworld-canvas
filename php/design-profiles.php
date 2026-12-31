@@ -175,6 +175,14 @@ function canvasUpdateProfileRegistry(string $operation, string $id, array $field
             case 'edit':
                 $profiles[$id] = array_replace($profiles[$id], $fields);
                 break;
+            case 'update_settings':
+                if ($id !== (string) tpl_getConf('active_design_profile', '')
+                    || !hash_equals(hash('sha256', serialize($profiles[$id])), $fields['revision'] ?? '')) {
+                    throw new InvalidArgumentException('Active profile has changed');
+                }
+                $profiles[$id]['settings'] = canvasCurrentProfileSettings();
+                $profiles[$id]['template_version'] = canvasBackupTemplateVersion();
+                break;
             case 'copy':
                 $profiles[bin2hex(random_bytes(16))] = $fields + ['protected' => false] + $profiles[$id];
                 break;

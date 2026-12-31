@@ -7973,7 +7973,6 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             }), -1);
         }
         $query = ['do' => 'admin', 'page' => $this->getPluginName(), 'canvas_tab' => 'profiles'];
-        if ($INPUT->get->str('canvas_profile_view') === 'cards') $query['canvas_profile_view'] = 'cards';
         $templateOperation = in_array($operation, ['template_create', 'template_edit', 'template_delete'], true);
         $importOperation = str_starts_with($operation, 'import_');
         if ($templateOperation) $query['canvas_section'] = 'templates';
@@ -8125,6 +8124,12 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         if (in_array($operation, ['delete', 'template_delete'], true) && !$INPUT->post->bool('canvas_profile_confirm')) {
             throw new \InvalidArgumentException('Deletion needs confirmation');
         }
+        if ($operation === 'update_settings') {
+            if (!$INPUT->post->bool('canvas_profile_confirm')) {
+                throw new \InvalidArgumentException('Profile update needs confirmation');
+            }
+            $details['revision'] = $INPUT->post->str('canvas_profile_revision');
+        }
         if (in_array($operation, ['apply', 'activate'], true)) {
             require_once tpl_incdir('rowaworldcanvas') . 'php/config-restore.php';
             $profile = canvasReadProfileRegistry()['profiles'][$id] ?? null;
@@ -8150,6 +8155,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             msg($this->getLang(match ($operation) {
                 'template_create', 'template_edit' => 'profile_template_saved',
                 'template_delete' => 'profile_template_deleted',
+                'update_settings' => 'profile_settings_updated',
                 default => 'profile_manage_saved',
             }), 1);
         }
@@ -8466,6 +8472,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                     <?= hsc($this->getLang('profile_preview_title')) ?>
                 </a></p>
             <?php endif ?>
+            <details class="mb-3">
+            <summary><?= hsc($this->getLang('profile_compare')) ?></summary>
             <?php foreach ($plan as $section => $group): ?>
                 <details class="mb-2">
                     <summary><?= hsc($this->getLang($section)) ?> ·
@@ -8535,8 +8543,9 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                     </button>
                 </form>
             <?php endif ?>
+            </details>
             <?php if ($revision !== null && !$isActive): ?>
-                <form method="post" action="<?= hsc($url) ?>" class="mb-3">
+                <form method="post" action="<?= hsc($url) ?>" class="mb-3" id="canvas-profile-activate">
                     <?php formSecurityToken() ?>
                     <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
                     <input type="hidden" name="canvas_profile_revision" value="<?= hsc($revision) ?>">
@@ -8554,159 +8563,211 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         <?php
     }
 
-    private function showDesignProfiles(string $url, bool $cards, string $compare): void
+    private function showDesignProfiles(string $url, string $compare): void
     {
         require_once tpl_incdir('rowaworldcanvas') . 'php/design-profiles.php';
         try {
             $registry = canvasReadProfileRegistry();
-            $active = canvasActiveProfile($registry);
-            $matching = $active === null ? canvasMatchingProfile($registry) : null;
+            $profiles = $registry['profiles'];
+            $active = (string) tpl_getConf('active_design_profile', '');
+            $activeProfile = $profiles[$active] ?? null;
+            $changed = $activeProfile !== null && canvasActiveProfile($registry) === null;
         } catch (\RuntimeException | \JsonException $exception) {
             msg($this->getLang('profile_manage_failed'), -1);
             return;
         }
-        $action = $cards ? $url . '&canvas_profile_view=cards' : $url;
+        $action = $url;
+        global $INPUT;
+        $section = $INPUT->get->str('canvas_section');
         ?>
-        <details class="canvas-settings-section" open>
-            <summary><?= hsc($this->getLang('profile_manage_saved_profiles')) ?></summary>
-        <section class="canvas-settings-body" aria-label="<?= hsc($this->getLang('profile_manage_saved_profiles')) ?>">
-            <nav class="d-flex gap-2 mb-3" aria-label="<?= hsc($this->getLang('profile_manage_view')) ?>">
-                <a class="btn btn-sm btn-outline-secondary" href="<?= hsc($url) ?>" <?= !$cards ? 'aria-current="true"' : '' ?>>
-                    <?= hsc($this->getLang('profile_manage_list')) ?>
-                </a>
-                <a class="btn btn-sm btn-outline-secondary" href="<?= hsc($url . '&canvas_profile_view=cards') ?>" <?= $cards ? 'aria-current="true"' : '' ?>>
-                    <?= hsc($this->getLang('profile_manage_cards')) ?>
-                </a>
-            </nav>
-            <?php if ($compare !== ''): ?>
-                <?php if (isset($registry['profiles'][$compare])): ?>
-                    <?php $this->showDesignProfileComparison($action, $compare, $registry['profiles'][$compare], $active === $compare) ?>
-                <?php else: ?>
-                    <p role="status"><?= hsc($this->getLang('profile_compare_missing')) ?></p>
+        <section class="canvas-settings-section mb-3">
+            <div class="canvas-settings-body">
+                <h3 class="h5"><?= hsc($activeProfile === null
+                    ? $this->getLang('profile_active_none')
+                    : sprintf($this->getLang('profile_active_name'), $activeProfile['name'])) ?></h3>
+                <?php if ($changed): ?>
+                    <p><?= hsc(sprintf($this->getLang('profile_active_changed'), $activeProfile['name'])) ?></p>
                 <?php endif ?>
-            <?php endif ?>
-            <?php if (!$registry['profiles']): ?>
-                <p><?= hsc($this->getLang('profile_manage_empty')) ?></p>
-            <?php endif ?>
-            <div class="<?= $cards ? 'row row-cols-1 row-cols-lg-2 g-3' : 'vstack gap-2' ?>" data-profile-view="<?= $cards ? 'cards' : 'list' ?>">
-                <?php foreach ($registry['profiles'] as $id => $profile): ?>
-                    <div class="<?= $cards ? 'col' : '' ?>" data-design-profile>
-                        <article class="border rounded p-3 h-100">
-                            <h4 class="h6"><?= hsc($profile['name']) ?></h4>
-                            <label class="form-check mb-2">
-                                <input form="canvas-profile-export" type="checkbox" class="form-check-input"
-                                       name="canvas_profile_export_ids[]" value="<?= hsc($id) ?>">
-                                <?= hsc(sprintf($this->getLang('profile_export_select'), $profile['name'])) ?>
-                            </label>
-                            <?php if ($registry['default'] === $id): ?><p><?= hsc($this->getLang('profile_manage_is_default')) ?></p><?php endif ?>
-                            <?php if ($active === $id): ?><p><strong><?= hsc($this->getLang('profile_manage_active')) ?></strong></p><?php endif ?>
-                            <?php if ($matching === $id): ?><p><?= hsc($this->getLang('profile_manage_current')) ?></p><?php endif ?>
-                            <?php if ($profile['protected']): ?><p><?= hsc($this->getLang('profile_manage_protected')) ?></p><?php endif ?>
-                            <?php if (canvasProfileImageAvailable($profile['image'])): ?>
-                                <img src="<?= hsc(ml($profile['image'], '', true, '&')) ?>" alt=""
-                                     class="img-fluid rounded mb-2" loading="lazy">
-                            <?php endif ?>
-                            <?php if ($profile['description'] !== ''): ?><p class="text-break"><?= nl2br(hsc($profile['description'])) ?></p><?php endif ?>
-                            <a class="btn btn-sm btn-outline-secondary mb-2" id="canvas-profile-compare-open-<?= hsc($id) ?>" data-canvas-anchor-focus
-                               href="<?= hsc($action . '&canvas_profile_compare=' . $id . '#canvas-profile-comparison') ?>"
-                               aria-label="<?= hsc($this->namedAction('profile_compare', $profile['name'])) ?>">
-                                <?= hsc($this->getLang('profile_compare')) ?>
-                            </a>
-                            <details class="mb-2">
-                                <summary aria-label="<?= hsc($this->namedAction('profile_manage_edit', $profile['name'])) ?>"><?= hsc($this->getLang('profile_manage_edit')) ?></summary>
-                                <form method="post" action="<?= hsc($action) ?>" class="mt-2">
-                                    <?php formSecurityToken() ?>
-                                    <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
-                                    <?php $this->showDesignProfileDetails($profile) ?>
-                                    <button class="btn btn-sm btn-primary" name="canvas_profile_operation" value="edit"><?= hsc($this->getLang('profile_manage_save')) ?></button>
-                                    <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="copy"><?= hsc($this->getLang('profile_manage_copy')) ?></button>
-                                    <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="template_create"><?= hsc($this->getLang('profile_template_create')) ?></button>
-                                </form>
-                            </details>
-                            <form method="post" action="<?= hsc($action) ?>" class="d-flex flex-wrap gap-2">
+                <div class="d-flex flex-wrap align-items-start gap-2">
+                    <?php if ($changed): ?>
+                        <details>
+                            <summary class="btn btn-sm btn-outline-primary"><?= hsc($this->getLang('profile_settings_update')) ?></summary>
+                            <form method="post" action="<?= hsc($action) ?>" class="mt-2">
                                 <?php formSecurityToken() ?>
-                                <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
-                                <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="default">
-                                    <?= hsc($this->getLang($registry['default'] === $id ? 'profile_manage_clear_default' : 'profile_manage_set_default')) ?>
-                                </button>
-                                <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="protect">
-                                    <?= hsc($this->getLang($profile['protected'] ? 'profile_manage_unprotect' : 'profile_manage_protect')) ?>
+                                <input type="hidden" name="canvas_profile_id" value="<?= hsc($active) ?>">
+                                <input type="hidden" name="canvas_profile_revision" value="<?= hsc(hash('sha256', serialize($activeProfile))) ?>">
+                                <label class="form-check mb-2">
+                                    <input type="checkbox" class="form-check-input" name="canvas_profile_confirm" value="1" required>
+                                    <?= hsc(sprintf($this->getLang('profile_settings_confirm'), $activeProfile['name'])) ?>
+                                </label>
+                                <button class="btn btn-primary" name="canvas_profile_operation" value="update_settings">
+                                    <?= hsc($this->getLang('profile_settings_update')) ?>
                                 </button>
                             </form>
-                            <?php if (!$profile['protected']): ?>
-                                <details class="mt-2">
-                                    <summary aria-label="<?= hsc($this->namedAction('profile_manage_delete', $profile['name'])) ?>"><?= hsc($this->getLang('profile_manage_delete')) ?></summary>
-                                    <form method="post" action="<?= hsc($action) ?>">
-                                        <?php formSecurityToken() ?>
-                                        <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
-                                        <label class="form-check">
-                                            <input type="checkbox" class="form-check-input" name="canvas_profile_confirm" value="1" required>
-                                            <?= hsc($this->getLang('profile_manage_confirm')) ?>
-                                        </label>
-                                        <button class="btn btn-sm btn-outline-danger" name="canvas_profile_operation" value="delete"
-                                                aria-label="<?= hsc($this->namedAction('profile_manage_delete', $profile['name'])) ?>"><?= hsc($this->getLang('profile_manage_delete')) ?></button>
-                                    </form>
-                                </details>
-                            <?php endif ?>
-                        </article>
-                    </div>
-                <?php endforeach ?>
+                        </details>
+                    <?php endif ?>
+                    <details>
+                        <summary class="btn btn-sm btn-outline-primary"><?= hsc($this->getLang('profile_save_as_new')) ?></summary>
+                        <form method="post" action="<?= hsc($action) ?>" class="mt-2">
+                            <?php formSecurityToken() ?>
+                            <?php $this->showDesignProfileDetails() ?>
+                            <button class="btn btn-primary" name="canvas_profile_operation" value="create"><?= hsc($this->getLang('profile_manage_save_current')) ?></button>
+                        </form>
+                    </details>
+                </div>
             </div>
-            <?php if ($registry['profiles']): ?>
-                <details class="mt-3">
-                    <summary><?= hsc($this->getLang('profile_export_section')) ?></summary>
-                    <form id="canvas-profile-export" method="post" action="<?= hsc($action) ?>" class="mb-3"
-                          aria-label="<?= hsc($this->getLang('profile_export_button')) ?>">
-                        <?php formSecurityToken() ?>
-                        <p id="canvas-profile-export-help" class="mb-2"><?= hsc($this->getLang('profile_export_help')) ?></p>
-                        <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="export"
-                                aria-describedby="canvas-profile-export-help">
-                            <?= hsc($this->getLang('profile_export_button')) ?>
-                        </button>
-                        <?php if (class_exists(\ZipArchive::class)): ?>
-                            <details class="mt-2">
-                                <summary><?= hsc($this->getLang('profile_package_title')) ?></summary>
-                                <label class="form-check mt-2">
-                                    <input class="form-check-input" type="checkbox" name="canvas_package_logo" value="1">
-                                    <?= hsc($this->getLang('profile_package_logo')) ?>
-                                </label>
-                                <label class="form-label d-block">
-                                    <?= hsc($this->getLang('profile_package_logo_license')) ?>
-                                    <input class="form-control" name="canvas_package_logo_license" maxlength="240">
-                                </label>
-                                <label class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="canvas_package_fonts" value="1">
-                                    <?= hsc($this->getLang('profile_package_fonts')) ?>
-                                </label>
-                                <label class="form-label d-block">
-                                    <?= hsc($this->getLang('profile_package_notices')) ?>
-                                    <textarea class="form-control" name="canvas_package_notices" rows="2" maxlength="16000"></textarea>
-                                </label>
-                                <label class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" name="canvas_package_confirm" value="1">
-                                    <?= hsc($this->getLang('profile_package_confirm')) ?>
-                                </label>
-                                <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="export_zip">
-                                    <?= hsc($this->getLang('profile_package_download')) ?>
-                                </button>
-                            </details>
-                        <?php endif ?>
-                    </form>
-                </details>
-            <?php endif ?>
         </section>
-        </details>
-        <details class="canvas-settings-section">
-            <summary><?= hsc($this->getLang('profile_manage_create')) ?></summary>
-            <form method="post" action="<?= hsc($action) ?>" class="canvas-settings-body">
-                <?php formSecurityToken() ?>
-                <?php $this->showDesignProfileDetails() ?>
-                <button class="btn btn-primary" name="canvas_profile_operation" value="create"><?= hsc($this->getLang('profile_manage_save_current')) ?></button>
-            </form>
+        <details class="canvas-settings-section" open>
+            <summary><?= hsc($this->getLang('profile_manage_saved_profiles')) ?></summary>
+            <section class="canvas-settings-body">
+                <?php if (isset($profiles[$compare])): ?>
+                    <?php $this->showDesignProfileComparison($action, $compare, $profiles[$compare], $active === $compare && !$changed) ?>
+                <?php elseif ($compare !== ''): ?>
+                    <p role="status"><?= hsc($this->getLang('profile_compare_missing')) ?></p>
+                <?php endif ?>
+                <?php if (!$profiles): ?>
+                    <p><?= hsc($this->getLang('profile_manage_empty')) ?></p>
+                <?php else: ?>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0" aria-label="<?= hsc($this->getLang('profile_manage_saved_profiles')) ?>">
+                            <thead><tr>
+                                <?php foreach (['name', 'description', 'actions'] as $column): ?>
+                                    <th scope="col"><?= hsc($this->getLang('profile_bundled_column_' . $column)) ?></th>
+                                <?php endforeach ?>
+                            </tr></thead>
+                            <tbody>
+                                <?php foreach ($profiles as $id => $profile): ?>
+                                    <?php $profileUrl = $action . '&canvas_profile_compare=' . $id; ?>
+                                    <tr data-design-profile>
+                                        <th scope="row">
+                                            <?= hsc($profile['name']) ?>
+                                            <?php if ($active === $id): ?><small class="d-block"><?= hsc($this->getLang('profile_manage_active')) ?></small><?php endif ?>
+                                            <?php if ($registry['default'] === $id): ?><small class="d-block"><?= hsc($this->getLang('profile_manage_is_default')) ?></small><?php endif ?>
+                                        </th>
+                                        <td class="text-break"><?= nl2br(hsc($profile['description'])) ?></td>
+                                        <td>
+                                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                                <a class="btn btn-sm btn-outline-secondary" id="canvas-profile-compare-open-<?= hsc($id) ?>"
+                                                   href="<?= hsc($profileUrl . '&canvas_profile_live=1#canvas-profile-preview') ?>">
+                                                    <?= hsc($this->getLang('profile_preview_title')) ?>
+                                                </a>
+                                                <?php if ($active !== $id || $changed): ?>
+                                                    <a class="btn btn-sm btn-outline-primary" href="<?= hsc($profileUrl . '#canvas-profile-activate') ?>">
+                                                        <?= hsc($this->getLang('profile_activate_short')) ?>
+                                                    </a>
+                                                <?php endif ?>
+                                            </div>
+                                            <details>
+                                                <summary><?= hsc($this->getLang('profile_more_actions')) ?></summary>
+                                                <?php if (canvasProfileImageAvailable($profile['image'])): ?>
+                                                    <img src="<?= hsc(ml($profile['image'], '', true, '&')) ?>"
+                                                         alt="" class="img-fluid rounded my-2" loading="lazy">
+                                                <?php endif ?>
+                                                <a class="d-block my-2" href="<?= hsc($profileUrl . '#canvas-profile-comparison') ?>">
+                                                    <?= hsc($this->getLang('profile_compare')) ?>
+                                                </a>
+                                                    <details class="mb-2">
+                                                        <summary aria-label="<?= hsc($this->namedAction('profile_manage_edit', $profile['name'])) ?>"><?= hsc($this->getLang('profile_manage_edit')) ?></summary>
+                                                        <form method="post" action="<?= hsc($action) ?>" class="mt-2">
+                                                            <?php formSecurityToken() ?>
+                                                            <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
+                                                            <?php $this->showDesignProfileDetails($profile) ?>
+                                                            <button class="btn btn-sm btn-primary" name="canvas_profile_operation" value="edit"><?= hsc($this->getLang('profile_manage_save')) ?></button>
+                                                            <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="copy"><?= hsc($this->getLang('profile_manage_copy')) ?></button>
+                                                            <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="template_create"><?= hsc($this->getLang('profile_template_create')) ?></button>
+                                                        </form>
+                                                    </details>
+                                                    <form method="post" action="<?= hsc($action) ?>" class="d-flex flex-wrap gap-2">
+                                                        <?php formSecurityToken() ?>
+                                                        <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
+                                                        <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="default">
+                                                            <?= hsc($this->getLang($registry['default'] === $id ? 'profile_manage_clear_default' : 'profile_manage_set_default')) ?>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="protect">
+                                                            <?= hsc($this->getLang($profile['protected'] ? 'profile_manage_unprotect' : 'profile_manage_protect')) ?>
+                                                        </button>
+                                                    </form>
+                                                    <?php if (!$profile['protected']): ?>
+                                                        <details class="mt-2">
+                                                            <summary aria-label="<?= hsc($this->namedAction('profile_manage_delete', $profile['name'])) ?>"><?= hsc($this->getLang('profile_manage_delete')) ?></summary>
+                                                            <form method="post" action="<?= hsc($action) ?>">
+                                                                <?php formSecurityToken() ?>
+                                                                <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
+                                                                <label class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" name="canvas_profile_confirm" value="1" required>
+                                                                    <?= hsc($this->getLang('profile_manage_confirm')) ?>
+                                                                </label>
+                                                                <button class="btn btn-sm btn-outline-danger" name="canvas_profile_operation" value="delete"
+                                                                        aria-label="<?= hsc($this->namedAction('profile_manage_delete', $profile['name'])) ?>"><?= hsc($this->getLang('profile_manage_delete')) ?></button>
+                                                            </form>
+                                                        </details>
+                                                    <?php endif ?>
+                                            </details>
+                                        </td>
+                                    </tr>
+                                <?php endforeach ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php endif ?>
+            </section>
         </details>
         <?php $this->showBundledDesignTemplates($action) ?>
-        <?php $this->showOwnDesignTemplates($action, $registry['templates']) ?>
-        <?php $this->showDesignProfileImport($action . '&canvas_section=import', $registry['profiles']) ?>
+        <details class="canvas-settings-section"<?= in_array($section, ['import', 'templates'], true) ? ' open' : '' ?>>
+            <summary><?= hsc($this->getLang('profile_advanced')) ?></summary>
+            <div class="canvas-settings-body">
+                <?php if ($registry['profiles']): ?>
+                    <details class="mt-3">
+                        <summary><?= hsc($this->getLang('profile_export_section')) ?></summary>
+                        <form id="canvas-profile-export" method="post" action="<?= hsc($action) ?>" class="mb-3"
+                              aria-label="<?= hsc($this->getLang('profile_export_button')) ?>">
+                            <?php formSecurityToken() ?>
+                            <p id="canvas-profile-export-help" class="mb-2"><?= hsc($this->getLang('profile_export_help')) ?></p>
+                            <?php foreach ($profiles as $id => $profile): ?>
+                                <label class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="canvas_profile_export_ids[]" value="<?= hsc($id) ?>">
+                                    <?= hsc(sprintf($this->getLang('profile_export_select'), $profile['name'])) ?>
+                                </label>
+                            <?php endforeach ?>
+                            <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="export"
+                                    aria-describedby="canvas-profile-export-help">
+                                <?= hsc($this->getLang('profile_export_button')) ?>
+                            </button>
+                            <?php if (class_exists(\ZipArchive::class)): ?>
+                                <details class="mt-2">
+                                    <summary><?= hsc($this->getLang('profile_package_title')) ?></summary>
+                                    <label class="form-check mt-2">
+                                        <input class="form-check-input" type="checkbox" name="canvas_package_logo" value="1">
+                                        <?= hsc($this->getLang('profile_package_logo')) ?>
+                                    </label>
+                                    <label class="form-label d-block">
+                                        <?= hsc($this->getLang('profile_package_logo_license')) ?>
+                                        <input class="form-control" name="canvas_package_logo_license" maxlength="240">
+                                    </label>
+                                    <label class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="canvas_package_fonts" value="1">
+                                        <?= hsc($this->getLang('profile_package_fonts')) ?>
+                                    </label>
+                                    <label class="form-label d-block">
+                                        <?= hsc($this->getLang('profile_package_notices')) ?>
+                                        <textarea class="form-control" name="canvas_package_notices" rows="2" maxlength="16000"></textarea>
+                                    </label>
+                                    <label class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="canvas_package_confirm" value="1">
+                                        <?= hsc($this->getLang('profile_package_confirm')) ?>
+                                    </label>
+                                    <button class="btn btn-sm btn-outline-secondary" name="canvas_profile_operation" value="export_zip">
+                                        <?= hsc($this->getLang('profile_package_download')) ?>
+                                    </button>
+                                </details>
+                            <?php endif ?>
+                        </form>
+                    </details>
+                <?php endif ?>
+                <?php $this->showOwnDesignTemplates($action, $registry['templates']) ?>
+                <?php $this->showDesignProfileImport($action . '&canvas_section=import', $profiles) ?>
+            </div>
+        </details>
         <?php
     }
 
@@ -8715,29 +8776,59 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         ?>
         <details class="canvas-settings-section">
             <summary><?= hsc($this->getLang('profile_bundled_templates')) ?></summary>
-            <section class="canvas-settings-body" aria-label="<?= hsc($this->getLang('profile_bundled_templates')) ?>">
-            <?php foreach (array_keys(canvasBundledDesignTemplates()) as $id): ?>
-                <?php
-                    $name = $this->getLang('profile_bundled_' . $id);
-                    $description = $this->getLang('profile_bundled_' . $id . '_description');
-                ?>
-                <article class="border rounded p-3 mb-2">
-                    <h5 class="h6"><?= hsc($name) ?></h5>
-                    <p><?= hsc($description) ?></p>
-                    <details>
-                        <summary><?= hsc($this->getLang('profile_template_use')) ?></summary>
-                        <form method="post" action="<?= hsc($url) ?>" class="mt-2">
-                            <?php formSecurityToken() ?>
-                            <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
-                            <?php $this->showDesignProfileDetails(['name' => $name, 'description' => $description]) ?>
-                            <button class="btn btn-sm btn-primary" name="canvas_profile_operation" value="bundled_template_use">
-                                <?= hsc($this->getLang('profile_template_use')) ?>
-                            </button>
-                        </form>
-                    </details>
-                </article>
-            <?php endforeach ?>
-        </section>
+            <section class="canvas-settings-body">
+                <div class="table-responsive" role="region" aria-label="<?= hsc($this->getLang('profile_bundled_templates')) ?>" tabindex="0">
+                    <table class="table align-middle mb-0" aria-label="<?= hsc($this->getLang('profile_bundled_templates')) ?>">
+                        <thead>
+                            <tr>
+                                <?php foreach (['name', 'description', 'actions'] as $column): ?>
+                                    <th scope="col"><?= hsc($this->getLang('profile_bundled_column_' . $column)) ?></th>
+                                <?php endforeach ?>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach (array_keys(canvasBundledDesignTemplates()) as $id): ?>
+                                <?php
+                                    $name = $this->getLang('profile_bundled_' . $id);
+                                    $description = $this->getLang('profile_bundled_' . $id . '_description');
+                                    $dialog = 'canvas-bundled-profile-' . $id;
+                                ?>
+                                <tr>
+                                    <th scope="row"><?= hsc($name) ?></th>
+                                    <td><?= hsc($description) ?></td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-outline-primary"
+                                                data-canvas-profile-dialog-open="<?= hsc($dialog) ?>"
+                                                aria-haspopup="dialog"
+                                                aria-label="<?= hsc($this->namedAction('profile_template_use', $name)) ?>">
+                                                <?= hsc($this->getLang('profile_template_use')) ?>
+                                        </button>
+                                        <dialog class="canvas-palette-dialog rounded border p-3" id="<?= hsc($dialog) ?>"
+                                                aria-labelledby="<?= hsc($dialog . '-title') ?>">
+                                            <h5 class="h6" id="<?= hsc($dialog . '-title') ?>">
+                                                <?= hsc($this->namedAction('profile_template_use', $name)) ?>
+                                            </h5>
+                                            <form method="post" action="<?= hsc($url) ?>" class="mt-2">
+                                                <?php formSecurityToken() ?>
+                                                <input type="hidden" name="canvas_profile_id" value="<?= hsc($id) ?>">
+                                                <?php $this->showDesignProfileDetails(['name' => $name, 'description' => $description]) ?>
+                                                <div class="d-flex flex-wrap justify-content-end gap-2">
+                                                    <button type="button" class="btn btn-outline-secondary" data-canvas-profile-dialog-cancel>
+                                                        <?= hsc($this->getLang('profile_import_cancel')) ?>
+                                                    </button>
+                                                    <button type="submit" class="btn btn-primary" name="canvas_profile_operation" value="bundled_template_use">
+                                                        <?= hsc($this->getLang('profile_bundled_save')) ?>
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </dialog>
+                                    </td>
+                                </tr>
+                            <?php endforeach ?>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </details>
         <?php
     }
@@ -9067,10 +9158,11 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         if ($tab === 'profiles') {
             $this->showDesignProfiles(
                 wl($ID, $query + ['canvas_tab' => $tab], false, '&'),
-                $INPUT->get->str('canvas_profile_view') === 'cards',
                 $INPUT->get->str('canvas_profile_compare')
             );
             $this->showDesignProfileScope();
+            $script = DOKU_BASE . 'lib/plugins/rowaworldcanvasadmin/js/design-profiles.js?v=' . filemtime(__DIR__ . '/js/design-profiles.js');
+            echo '<script defer src="' . hsc($script) . '"></script>';
             return;
         }
     }

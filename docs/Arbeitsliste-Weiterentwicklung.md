@@ -145,8 +145,10 @@ Als Test-Wiki verwenden wir das lokale [RoWaWorld-Wiki](http://rowaworld.local/)
 | [#22](https://github.com/rowake/rowaworld-canvas/issues/22) | Übersichtssymbol bei deaktivierter Seitenleiste | Korrigiert und in rowaworld.local erfolgreich getestet. |
 | [#23](https://github.com/rowake/rowaworld-canvas/issues/23) | Rückmeldung nach dem Speichern der Kopfbereichsfarben | Korrigiert und in rowaworld.local erfolgreich getestet. |
 | [#24](https://github.com/rowake/rowaworld-canvas/issues/24) | Verlorene Eingaben beim Dateiimport | Erledigt durch den Wechsel zum Google-Fonts-Import in #27. |
-| [#25](https://github.com/rowake/rowaworld-canvas/issues/25) | Mitgelieferte Designvorlagen als Tabelle mit Aktionsschaltflächen | Offen. |
+| [#25](https://github.com/rowake/rowaworld-canvas/issues/25) | Mitgelieferte Designvorlagen als Tabelle mit Aktionsschaltflächen | Umgesetzt. Tabellenausgabe und Profilerstellung für beide Vorlagen technisch geprüft. Anlage eines Profils aus „Kompakt“ in rowaworld.local erprobt. |
 | [#26](https://github.com/rowake/rowaworld-canvas/issues/26) | Einbindung von wiki:favicon.ico | Korrigiert. |
 | [#27](https://github.com/rowake/rowaworld-canvas/issues/27) | Schriften lokal aus Google Fonts importieren | Umgesetzt und in rowaworld.local erfolgreich getestet. |
 
 [#4](https://github.com/rowake/rowaworld-canvas/issues/4) bleibt zurückgestellt.
+
+Die Designprofil-Ansicht zeigt den Aktivstatus, gespeicherte Profile und mitgelieferte Vorlagen in getrennten Bereichen. Das aktive Profil lässt sich nach einer Abweichung mit dem aktuellen Design aktualisieren. Die Ablehnung einer veralteten Bestätigung ist technisch geprüft. Der Browsertest in rowaworld.local am 31.12.2026 bestätigte die Aktivierung von „Kompakt (Funktionstest)“, den Abweichungshinweis und dessen Verschwinden nach der Profilaktualisierung.

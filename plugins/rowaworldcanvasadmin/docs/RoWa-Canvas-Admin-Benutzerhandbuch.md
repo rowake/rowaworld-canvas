@@ -175,17 +175,29 @@ Unter **Seitenlayout → Fußbereich** gibt es eine Karte pro Spalte. Weise Logo
 
 ## Designprofile
 
-Profile speichern ausgewählte Gestaltungseinstellungen aus Layout, Farben, Typografie, Navigation, Seitenleiste und Fußbereich. Ein Profil kann global aktiviert oder in ausgewählten Bereichen übernommen werden. Die Profilansicht zeigt die für das Profil verfügbaren Daten, Referenzen und Vergleichsmöglichkeiten.
+Ein Designprofil hält die Gestaltungswerte des Wikis fest. Öffne **Admin → Template-Konfiguration → Designprofile**. Oben siehst du, welches Profil aktiv ist. Unter **Umfang von Designprofilen** findest du die gespeicherten Gestaltungsbereiche und die referenzierten Schriften und Logos.
 
-| Aktion | Beispiel |
-| --- | --- |
-| Erstellen | Die aktuelle Gestaltung als „Standard“ sichern, bevor du mit anderen Farben experimentierst. |
-| Beschreiben und vergleichen | Aussagekräftigen Namen, Beschreibung und bei Bedarf ein Vorschaubild hinterlegen. Zwei Entwürfe vergleichen und auf Abweichungen bei Farben oder Typografie achten. |
-| Bereich oder ganzes Profil übernehmen | Nur die Farben eines Entwurfs übernehmen oder das gewünschte Profil global aktivieren. Vor dem Anwenden die Änderungen kontrollieren. |
-| Vorlagen nutzen | Einen wiederverwendbaren Gestaltungsstand als eigene Vorlage pflegen oder ein verfügbares Startdesign als Ausgangspunkt wählen. |
-| Import und Export | Profile austauschen. Bei einem ZIP-Paket Ressourcen und Referenzen in der Vorschau prüfen. Schriften, Logos und Medien können eigene Voraussetzungen oder Rechte mitbringen. |
+### Aktuelles Design speichern oder Profil aktualisieren
 
-Eine vollständige Konfigurationssicherung ist sinnvoll, wenn auch Widgets und weitere Einstellungen außerhalb der Profilbereiche erhalten werden sollen.
+Mit **Als neues Profil speichern** öffnest du das Formular für einen neuen Gestaltungsstand. Gib einen Namen und bei Bedarf eine Beschreibung oder die Wiki-Medien-ID eines Vorschaubilds an. Klicke auf **Aktuelles Design speichern**. Das neue Profil erscheint unter **Gespeicherte Designprofile**.
+
+Wenn du nach der Aktivierung eines Profils zum Beispiel Farben oder die Grundschrift änderst, erscheint ein Abweichungshinweis. Mit **Profil aktualisieren** übernimmst du nach Bestätigung das aktuelle Design in das aktive Profil. Name, Beschreibung und Vorschaubild bleiben erhalten. Wähle **Als neues Profil speichern**, wenn du beide Gestaltungsstände behalten möchtest.
+
+### Gespeicherte Profile verwenden
+
+Die Tabelle zeigt **Name**, **Beschreibung** und **Aktionen**. **Live-Vorschau** zeigt die aktuelle und die gespeicherte Gestaltung auf derselben Beispielseite. Geräteklasse und Farbmodus lassen sich umschalten. Über **Aktivieren** öffnest du die Bestätigung **Profil global aktivieren**. RoWa Canvas erstellt vor der Übernahme eine Vorsicherung im Reiter **Sicherung**.
+
+Unter **Weitere Aktionen** findest du **Mit aktuellem Design vergleichen**. Klappe dort einen Gestaltungsbereich auf, um die aktuellen und gespeicherten Werte, geschützte Einstellungen und fehlende Schriften zu prüfen. Für eine Teilübernahme markierst du die gewünschten Gestaltungsbereiche und klickst nach Bestätigung auf **Ausgewählte Bereiche übernehmen**. Unter **Weitere Aktionen** kannst du außerdem Profilangaben ändern, Profile duplizieren und den Löschschutz verwalten.
+
+### Profil aus einer mitgelieferten Vorlage erstellen
+
+Unter **Mitgelieferte Designvorlagen** stehen **Standard** und **Kompakt** mit ihrer Beschreibung in einer Tabelle. Klicke in der gewünschten Zeile auf **Neues Profil aus Vorlage**. Das Dialogfenster enthält den Namen und die Beschreibung der Vorlage. Beide Angaben lassen sich bearbeiten. Das Vorschaubild ist optional. **Speichern** legt das Profil an. Über die Tabelle der gespeicherten Profile kannst du es anschließend aktivieren.
+
+### Erweiterte Funktionen
+
+Hier findest du eigene Designvorlagen sowie Import und Export. Öffne **Ausgewählte Profile exportieren**, markiere die gewünschten Profile und klicke auf **Auswahl als JSON herunterladen**. JSON enthält Gestaltungswerte und Ressourcenreferenzen. Über **ZIP mit Ressourcen** kannst du verfügbare Schriften und Logos mitgeben.
+
+Im Zielwiki öffnest du unter **Erweiterte Funktionen** den Bereich **Designprofile importieren**. Wähle die JSON- oder ZIP-Datei, klicke auf **Datei prüfen** und kontrolliere Namen, Hinweise und bei ZIP-Paketen die Ressourcen. Mit **Profile speichern** fügst du die Profile zur Tabelle hinzu.
 
 ## Sicherung
 

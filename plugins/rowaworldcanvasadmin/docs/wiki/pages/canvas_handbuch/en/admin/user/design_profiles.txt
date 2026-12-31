@@ -2,43 +2,29 @@
 
 [[canvas_handbuch:en:admin:user:start|Admin User Guide]] · [[canvas_handbuch:de:admin:benutzung:designprofile|Deutsch]]
 
-As an administrator, open **Admin → Template configuration → Design profiles**. A design profile captures the wiki's design settings. You can compare it with the current design, open a live preview, and later apply the entire profile or selected sections.
+A design profile captures the wiki's design settings. Open **Admin → Template configuration → Design profiles**. The top section shows the active profile. **Design profile scope** lists the design sections and the referenced fonts and logos.
 
-===== Settings overview =====
+===== Save the current design or update the active profile =====
 
-^ Panel ^ What you can do ^
-| Saved design profiles | View profiles as a list or as cards, compare them, manage them, and export them. |
-| Create profile from current design | Save the current design settings under a new name. |
-| Bundled design templates | Start a new profile from a template such as **Default** or **Compact**. |
-| Custom design templates | Use a saved design as the starting point for more profiles. |
-| Import design profiles | Check a JSON file or ZIP package and save the profiles it contains. |
-| Design profile scope | See which settings a profile stores and which local resources it references. |
+Open **Save as a new profile** to capture the current design. Enter a name and optionally add a description or the wiki media ID of a preview image. Click **Save current design**. The new profile appears under **Saved design profiles**.
 
-===== 1. Save the current design as a profile =====
+If you change settings such as colors or the base font after activating a profile, a notice indicates that the current design differs. Choose **Update profile** and confirm to save the current design in the active profile. The profile keeps its name, description, and preview image. Choose **Save as a new profile** to keep both versions.
 
-Open **Create profile from current design**. Enter a **Profile name**, such as **Before changing the colors**. Optionally add a description or the wiki media ID of a preview image you have uploaded. Click **Save current design**. The new profile appears under **Saved design profiles**.
+===== Use a saved profile =====
 
-{{canvas_handbuch:en:admin:user:designprofile_erstellen.png?970|The form for saving the current design as a named profile}}
+The table shows **Name**, **Description**, and **Actions**. **Live preview** shows the current and saved designs on the same sample page. You can switch the device class and color mode. **Activate** opens the **Activate profile globally** confirmation. RoWa Canvas creates a backup on the **Backups** tab before applying the profile.
 
-Use **Edit or copy profile** to update the details, create a copy or design template, or protect an important profile from deletion. **Set as default** marks the profile in the list. To apply its design settings, open the comparison.
+Under **More actions**, choose **Compare with current design**. Expand a design section to check current and saved values, protected settings, and missing fonts. To apply only part of a profile, select the design sections, confirm, and click **Apply selected sections**. **More actions** also lets you edit profile details, duplicate a profile, and manage its deletion protection.
 
-===== 2. Compare differences and apply selected settings =====
+===== Create a profile from a bundled template =====
 
-  - Click **Compare with current design** for the profile you want to check. Expand a section that has differences. The table shows the **Current value** and the **Saved value**. Protected settings are listed separately.
-  - Open **Live preview** if needed. Choose a device class and color mode to view both designs on the same sample page. Comparing and previewing leave the active settings as they are.
-  - To apply only the colors, for example, select **Colors** under **Select design sections**. Confirm your selection and click **Apply selected sections**. Use **Activate profile globally** to apply all profile settings when the entire profile can be applied.
+**Bundled design templates** lists **Standard** and **Compact** with their descriptions. Click **Create profile from template** in the relevant row. The dialog prefills the name and description. You can edit both and optionally add a preview image. **Save** creates the profile. You can then activate it from the saved profiles table.
 
-Before applying the profile, RoWa Canvas creates a backup on the [[canvas_handbuch:en:admin:user:backups|Backups]] tab. You can also find backups of settings outside the scope of design profiles there. Open **Design profile scope** to see which settings a profile includes.
+===== Advanced functions =====
 
-{{canvas_handbuch:en:admin:user:designprofile_vergleich.png?864|The comparison showing differences in the overall width and light background, with Colors selected}}
+This section contains custom design templates, import, and export. Open **Export selected profiles**, select the profiles, and click **Download selection as JSON**. JSON includes design settings and resource references. **ZIP with resources** can include available fonts and logos.
 
-===== 3. Export and import profiles =====
-
-Under **Saved design profiles**, select the profiles you want to export. Expand **Export selected profiles** and click **Download selection as JSON**. The JSON file contains design settings and resource references. To include available font or logo files, open **ZIP with resources** and review the selected resources and their licensing information.
-
-On the destination wiki, open **Import design profiles**, select the file, and click **Check file**. Review the names and notices in the import preview. If a profile name is already in use, enter a different name. For ZIP packages, also review the included resources. **Save profiles** adds the imported profiles to the list. You can then compare them and apply their settings as needed.
-
-{{canvas_handbuch:en:admin:user:designprofile_import.png?970|Import design profiles panel with the file picker and Check file action}}
+On the destination wiki, open **Advanced functions → Import design profiles**. Select the JSON or ZIP file, click **Check file**, and review names, notices, and any ZIP resources. **Save profiles** adds the profiles to the table.
 
 ===== Code example - A small profile for version 1.0.3 =====
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.4 - 2026-12-31
+
+- Import Google Fonts families and their licenses into the local font library.
+- Show saved profiles and bundled templates in tables, and create profiles from templates in a dedicated dialog.
+- Update the active profile with the current design after confirmation.
+- Fix favicon rendering, the sidebar overview icon, and the header color save message.
+- Update the German and English design profile guides.
+
 ## 1.1.3 - 2026-12-23
 
 - Added English user and technical guides for RoWa Canvas and RoWa Canvas Admin alongside the German editions.
