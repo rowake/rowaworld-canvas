@@ -53,8 +53,7 @@ function canvasImportBackupPackage(string $path, string $expectedHash): string
             }
             $font['format'] = is_file($stage . '/font.otf') ? 'otf' : 'ttf';
             $review['fonts'][$id] = $font;
-            $metadata = json_encode(['name' => $font['name'], 'license' => $font['license'], 'format' => $font['format']],
-                JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+            $metadata = canvasPackageFontMetadata($font);
             if (@file_put_contents($stage . '/info.json', $metadata) !== strlen($metadata)) {
                 throw new RuntimeException('Could not stage font metadata');
             }

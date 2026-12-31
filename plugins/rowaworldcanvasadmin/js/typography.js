@@ -1,3 +1,23 @@
+const googleFontPicker = document.querySelector('[data-google-font-picker]');
+if (googleFontPicker) {
+    const select = googleFontPicker.querySelector('select');
+    const preview = googleFontPicker.querySelector('[data-google-font-preview]');
+
+    const updatePreview = () => {
+        preview.classList.toggle('disabled', !select.value);
+        if (select.value) {
+            preview.href = 'https://fonts.google.com/specimen/' + encodeURIComponent(select.value).replace(/%20/g, '+');
+            preview.removeAttribute('aria-disabled');
+        } else {
+            preview.removeAttribute('href');
+            preview.setAttribute('aria-disabled', 'true');
+        }
+    };
+
+    select.addEventListener('change', updatePreview);
+    updatePreview();
+}
+
 const fontForm = document.querySelector('[data-canvas-font-form]');
 if (fontForm) {
     const select = fontForm.querySelector('[data-font-family]');

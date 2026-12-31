@@ -254,8 +254,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             $this->handleConfigBackup();
             return;
         }
-        $importFont = $tab === 'typography' && $INPUT->post->bool('canvas_import_font');
-        $importCut = $tab === 'typography' && $INPUT->post->bool('canvas_import_cut');
+        $refreshGoogleFonts = $tab === 'typography' && $INPUT->post->bool('canvas_refresh_google_fonts');
+        $importGoogleFont = $tab === 'typography' && $INPUT->post->bool('canvas_import_google_font');
         $deleteFont = $tab === 'typography' && $INPUT->post->bool('canvas_delete_font');
         $saveMetrics = $tab === 'typography' && $INPUT->post->bool('canvas_save_font_metrics');
         $saveHeadings = $tab === 'typography' && $INPUT->post->bool('canvas_save_heading_metrics');
@@ -295,25 +295,25 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             || $INPUT->post->bool('canvas_save_breadcrumb') || $INPUT->post->bool('canvas_save_toc') || $INPUT->post->bool('canvas_save_tools'));
         if (!$this->showInMenu() || !in_array($tab, ['layout', 'navigation', 'general', 'colors', 'typography', 'elements', 'areas', 'page-layout'], true)
             || (!$INPUT->post->bool('canvas_save_' . $tab)
-                && !$elementSave && !$areaSave && !$pageLayoutSave && !$importFont && !$importCut && !$deleteFont && !$saveMetrics && !$saveHeadings && !$saveHeaderFonts && !$saveNavigationFonts
+                && !$elementSave && !$areaSave && !$pageLayoutSave && !$importGoogleFont && !$refreshGoogleFonts
+                && !$deleteFont && !$saveMetrics && !$saveHeadings && !$saveHeaderFonts && !$saveNavigationFonts
                 && !$saveSidebarFonts && !$saveContentFonts && !$saveFooterFonts && !$saveLinkFonts && !$saveButtonFonts && !$saveTableFonts
-                && !$saveListQuoteFonts && !$saveCodeFonts && !$saveNoticeFonts && !$saveFormFonts
-                && !($tab === 'typography' && $INPUT->post->bool('canvas_check_font')))) return;
+                && !$saveListQuoteFonts && !$saveCodeFonts && !$saveNoticeFonts && !$saveFormFonts)) return;
         if (!auth_isadmin() || getSecurityToken() === '' || !checkSecurityToken($INPUT->post->str('sectok'))) return;
 
-        if ($tab === 'typography' && ($importFont || $importCut || $INPUT->post->bool('canvas_check_font'))) {
-            $metadata = $importFont ? [
-                trim($INPUT->post->str('canvas_font_name')),
-                trim($INPUT->post->str('canvas_font_license')),
-            ] : null;
-            $cut = $importCut ? [$INPUT->post->str('canvas_font_id'), $INPUT->post->str('canvas_font_cut')] : null;
-            $message = $this->checkFontUpload($_FILES['canvas_font_file'] ?? [], $metadata, $cut);
-            $success = in_array($message, ['font_check_passed', 'font_check_decoded', 'font_import_saved', 'font_import_exists', 'font_cut_saved'], true);
-            msg($this->getLang($message), $success ? 1 : -1);
-            if (($importFont || $importCut) && $success) {
-                send_redirect(wl($ID, ['do' => 'admin', 'page' => $this->getPluginName(), 'canvas_tab' => $tab,
-                    'canvas_section' => 'library'], true, '&') . '#canvas-typography-library');
+        if ($refreshGoogleFonts || $importGoogleFont) {
+            require_once tpl_incdir('rowaworldcanvas') . 'php/google-font-catalog.php';
+            if ($refreshGoogleFonts) {
+                $saved = canvasRefreshGoogleFontCatalog();
+                $message = $saved ? 'google_fonts_refreshed' : 'google_fonts_refresh_failed';
+            } else {
+                require_once tpl_incdir('rowaworldcanvas') . 'php/google-font-import.php';
+                $message = canvasImportGoogleFont(trim($INPUT->post->str('canvas_google_font_family')));
+                $saved = in_array($message, ['font_import_saved', 'font_import_exists'], true);
             }
+            msg($this->getLang($message), $saved ? 1 : -1);
+            send_redirect(wl($ID, ['do' => 'admin', 'page' => $this->getPluginName(), 'canvas_tab' => $tab,
+                'canvas_section' => 'library'], true, '&') . '#canvas-google-font-catalog');
             return;
         }
 
@@ -514,7 +514,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
                     ? $this->savePalette($configuration, $palette, $INPUT->post->arr('canvas_palette'))
                     : $this->saveColorMode($configuration, $INPUT->post->arr('canvas_colors'));
                 $saved = in_array($message, ['colors_saved', 'palette_saved'], true);
-                msg($this->getLang($message), $saved ? 1 : -1);
+                $feedback = $message === 'palette_saved' && $palette === 'header' ? 'header_colors_saved' : $message;
+                msg($this->getLang($feedback), $saved ? 1 : -1);
                 if ($saved) {
                     $section = $palette === '' ? 'mode' : $palette;
                     send_redirect(wl($ID, ['do' => 'admin', 'page' => $this->getPluginName(), 'canvas_tab' => $tab,
@@ -852,40 +853,6 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         return 'font_metrics_saved';
     }
 
-    private function checkFontUpload(array $file, ?array $metadata, ?array $cut): string
-    {
-        require_once tpl_incdir('rowaworldcanvas') . 'php/font-upload.php';
-        $error = $file['error'] ?? UPLOAD_ERR_NO_FILE;
-        if ($error === UPLOAD_ERR_NO_FILE) return 'font_check_missing';
-        if (in_array($error, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) return 'font_check_too_large';
-        $path = $file['tmp_name'] ?? null;
-        $name = $file['name'] ?? null;
-        if ($error !== UPLOAD_ERR_OK || !is_string($path) || !is_string($name) || !is_uploaded_file($path)) {
-            return 'font_check_failed';
-        }
-
-        $data = file_get_contents($path, false, null, 0, CANVAS_FONT_UPLOAD_LIMIT + 1);
-        if ($data === false) return 'font_check_failed';
-        if (strlen($data) > CANVAS_FONT_UPLOAD_LIMIT) return 'font_check_too_large';
-        $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
-
-        if (!canvasFontContainerMatches($extension, $data)) return 'font_check_invalid';
-        require_once tpl_incdir('rowaworldcanvas') . 'php/font-decoder.php';
-        if ($cut !== null) {
-            require_once tpl_incdir('rowaworldcanvas') . 'php/font-library.php';
-            return canvasCheckDecodedFont($path, static fn(string $output, string $format): string =>
-                canvasStoreFontCut($output, $format, $cut[0], $cut[1]));
-        }
-        if ($metadata === null) return canvasCheckDecodedFont($path);
-        [$family, $license] = $metadata;
-        if (!preg_match('/^[^\p{C}]{1,120}$/uD', $family) || !preg_match('/^[^\p{C}]{1,240}$/uD', $license)) {
-            return 'font_import_metadata_invalid';
-        }
-        require_once tpl_incdir('rowaworldcanvas') . 'php/font-library.php';
-        return canvasCheckDecodedFont($path, static fn(string $output, string $format): string =>
-            canvasStoreDecodedFont($output, $format, $family, $license));
-    }
-
     private function showTypography(string $url): void
     {
         global $INPUT;
@@ -904,6 +871,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         }
         require_once tpl_incdir('rowaworldcanvas') . 'php/font-library.php';
         $fonts = canvasFontLibrary();
+        uasort($fonts, static fn (array $first, array $second): int => strnatcasecmp($first['name'], $second['name']));
         $usedFonts = canvasUsedFontFamilies();
         $section = $INPUT->get->str('canvas_section');
         $metricsOpen = $INPUT->post->bool('canvas_save_font_metrics') || $section === 'metrics';
@@ -952,7 +920,7 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             </p>
             <?php foreach ($fonts as $id => $font): ?>
                 <p class="mb-0" data-font-license="<?= hsc($id) ?>" <?= $active === $id ? '' : 'hidden' ?>>
-                    <?= hsc($font['name'] . ' · ' . $font['license']) ?>
+                    <?= hsc($font['name'] . ($font['license'] === '' ? '' : ' · ' . $font['license'])) ?>
                 </p>
             <?php endforeach ?>
             <?php if ($locked && $fallbackLocked): ?>
@@ -1019,34 +987,14 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         <details class="canvas-settings-section" id="canvas-typography-library"<?= $section === 'library' ? ' open' : '' ?>>
             <summary><?= hsc($this->getLang('typography_section_library')) ?></summary>
             <div class="canvas-settings-body">
-            <form method="post" enctype="multipart/form-data" action="<?= hsc($libraryUrl) ?>" class="d-grid gap-2">
-                <?php formSecurityToken() ?>
-                <p id="canvas-font-check-help" class="mb-0"><?= hsc($this->getLang('font_check_help')) ?></p>
-                <label class="form-label mb-0">
-                    <?= hsc($this->getLang('font_check_file')) ?>
-                    <input type="file" class="form-control" name="canvas_font_file" accept=".woff2,.woff,.ttf"
-                           aria-describedby="canvas-font-check-help" required>
-                </label>
-                <label class="form-label mb-0">
-                    <?= hsc($this->getLang('font_import_name')) ?>
-                    <input type="text" class="form-control" name="canvas_font_name" maxlength="120">
-                </label>
-                <label class="form-label mb-0">
-                    <?= hsc($this->getLang('font_import_license')) ?>
-                    <input type="text" class="form-control" name="canvas_font_license" maxlength="240">
-                </label>
-                <div class="d-flex gap-2">
-                    <button class="btn btn-outline-secondary" name="canvas_check_font" value="1"><?= hsc($this->getLang('font_check_submit')) ?></button>
-                    <button class="btn btn-primary" name="canvas_import_font" value="1"><?= hsc($this->getLang('font_import_submit')) ?></button>
-                </div>
-            </form>
+            <?php $this->showGoogleFontCatalog($libraryUrl) ?>
             <?php if ($fonts): ?>
                 <h4 class="h6 mt-3"><?= hsc($this->getLang('font_import_library')) ?></h4>
                 <ul>
                     <?php foreach ($fonts as $id => $font): ?>
                         <li class="mb-2">
-                            <?= hsc($font['name']) ?> · <?= hsc($font['license']) ?>
-                            <?php $this->showFontCuts($libraryUrl, $id, $font) ?>
+                            <?= hsc($font['name'] . ($font['license'] === '' ? '' : ' · ' . $font['license'])) ?>
+                            <?php $this->showFontCuts($font) ?>
                             <?php if (in_array($id, $usedFonts, true)): ?>
                                 <span class="d-block"><?= hsc($this->getLang('font_delete_active')) ?></span>
                             <?php else: ?>
@@ -1322,6 +1270,45 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         };
     }
 
+    private function showGoogleFontCatalog(string $libraryUrl): void
+    {
+        require_once tpl_incdir('rowaworldcanvas') . 'php/google-font-catalog.php';
+        $catalog = canvasGoogleFontCatalog();
+        ?>
+        <section class="mb-3" id="canvas-google-font-catalog" aria-labelledby="canvas-google-font-catalog-title">
+            <form method="post" action="<?= hsc($libraryUrl) ?>" class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <h4 class="h6 mb-0" id="canvas-google-font-catalog-title">Google Fonts</h4>
+                <?php formSecurityToken() ?>
+                <button class="btn btn-sm btn-outline-secondary" name="canvas_refresh_google_fonts" value="1">
+                    <?= hsc($this->getLang('google_fonts_refresh')) ?>
+                </button>
+                <span class="small text-body-secondary">
+                    <?= hsc($catalog['updated'] === null
+                        ? $this->getLang('google_fonts_starter')
+                        : sprintf($this->getLang('google_fonts_updated'), dformat($catalog['updated']))) ?>
+                </span>
+            </form>
+            <form method="post" action="<?= hsc($libraryUrl) ?>" class="d-grid gap-2" data-google-font-picker>
+                <?php formSecurityToken() ?>
+                <label for="canvas-google-font-family"><?= hsc($this->getLang('google_fonts_choose')) ?></label>
+                <select class="form-select" id="canvas-google-font-family" name="canvas_google_font_family" required>
+                    <option value=""><?= hsc($this->getLang('google_fonts_choose')) ?></option>
+                    <?php foreach ($catalog['families'] as $family): ?>
+                        <option value="<?= hsc($family) ?>"><?= hsc($family) ?></option>
+                    <?php endforeach ?>
+                </select>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-primary" name="canvas_import_google_font" value="1">
+                        <?= hsc($this->getLang('google_fonts_import')) ?>
+                    </button>
+                    <a class="btn btn-outline-secondary disabled" data-google-font-preview aria-disabled="true"
+                       target="_blank" rel="noopener noreferrer"><?= hsc($this->getLang('google_fonts_open')) ?></a>
+                </div>
+            </form>
+        </section>
+        <?php
+    }
+
     private function showTypographyFamilyField(
         string $name,
         string $value,
@@ -1431,48 +1418,23 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
         <?php
     }
 
-    private function showFontCuts(string $url, string $id, array $font): void
+    private function showFontCuts(array $font): void
     {
-        $cuts = canvasFontCuts($font);
-        $available = [];
-        foreach (range(100, 900, 100) as $weight) {
-            foreach (['normal', 'italic'] as $style) {
-                $cut = $weight . '-' . $style;
-                $label = $weight . ' · ' . $this->getLang('font_cut_' . $style);
-                if (isset($cuts[$cut])) $cuts[$cut] = $label;
-                else $available[$cut] = $label;
+        $labels = [];
+        foreach (array_keys(canvasFontCuts($font)) as $cut) {
+            [$weight, $style] = explode('-', $cut);
+            $face = $cut === '400-normal' ? ($font['face'] ?? null) : ($font['cut_faces'][$cut] ?? null);
+            if (canvasValidFontFace($face)) {
+                $weight = implode('–', array_unique($face['weight']));
+                $style = $face['style'];
             }
+            $labels[] = $weight . ' · ' . $this->getLang('font_cut_' . $style);
         }
-        ?>
-        <p class="mb-0"><?= hsc(implode(', ', $cuts)) ?></p>
-        <?php if ($available): ?>
-            <details>
-                <summary aria-label="<?= hsc($this->namedAction('font_cut_add', $font['name'])) ?>"><?= hsc($this->getLang('font_cut_add')) ?></summary>
-                <form method="post" enctype="multipart/form-data" action="<?= hsc($url) ?>" class="d-grid gap-2">
-                    <?php formSecurityToken() ?>
-                    <input type="hidden" name="canvas_tab" value="typography">
-                    <input type="hidden" name="canvas_font_id" value="<?= hsc($id) ?>">
-                    <label class="form-label mb-0">
-                        <?= hsc($this->getLang('font_check_file')) ?>
-                        <input type="file" class="form-control" name="canvas_font_file" accept=".woff2,.woff,.ttf" required>
-                    </label>
-                    <label class="form-label mb-0">
-                        <?= hsc($this->getLang('font_cut_variant')) ?>
-                        <select name="canvas_font_cut" class="form-select w-auto" required>
-                            <option value=""></option>
-                            <?php foreach ($available as $cut => $label): ?>
-                                <option value="<?= hsc($cut) ?>"><?= hsc($label) ?></option>
-                            <?php endforeach ?>
-                        </select>
-                    </label>
-                    <div><button class="btn btn-primary btn-sm" name="canvas_import_cut" value="1"
-                                 aria-label="<?= hsc($this->namedAction('font_cut_add', $font['name'])) ?>">
-                        <?= hsc($this->getLang('font_cut_add')) ?>
-                    </button></div>
-                </form>
-            </details>
-        <?php endif ?>
-        <?php
+        echo '<p class="mb-0">' . hsc(implode(', ', $labels)) . '</p>';
+        if (!empty($font['license_text'])) {
+            echo '<details><summary>' . hsc($this->getLang('google_fonts_license')) . '</summary><pre>'
+                . hsc($font['license_text']) . '</pre></details>';
+        }
     }
 
     private function loadPaletteFunctions(): void
@@ -7915,7 +7877,8 @@ class admin_plugin_rowaworldcanvasadmin extends AdminPlugin
             return;
         }
         $logosAvailable = array_filter($references['logos'], static fn (string $id): bool => canvasDesignLogoRecord($id) !== null);
-        $fontsAvailable = array_filter($references['fonts'], 'canvasPackageFontRecord');
+        $fontsAvailable = array_filter($references['fonts'],
+            static fn (string $id): bool => canvasPackageFontRecord($id, true) !== null);
         if (!$logosAvailable && !$fontsAvailable) {
             echo '<p class="small text-body-secondary mt-2 mb-0" data-backup-no-resources>' . hsc($this->getLang('backup_package_no_resources')) . '</p>';
             return;

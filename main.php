@@ -227,6 +227,7 @@ $showSearch = actionOK('search') && $searchVisibility !== '';
 require_once __DIR__ . '/php/sidebar-module-order.php';
 $userGroups = (array) ($INFO['userinfo']['grps'] ?? []);
 $sidebarEnabled = (bool) tpl_getConf('sidebar_enabled')
+    && count($sidebarHiddenDevices) < 3
     && ($ACT !== 'show' || !canvasSidebarHiddenInContext($ID, $userGroups));
 $visibleSearchDevices = array_filter($searchDevices);
 $sidebarSearchDevices = array_diff_key($visibleSearchDevices, $sidebarHiddenDevices);
@@ -516,7 +517,7 @@ $footerPreview = $ACT === 'admin' && $INPUT->str('page') === 'rowaworldcanvasadm
 $showSidebar = $sidebarEnabled && ($sidebarMenus || $sidebarWidgets || $sidebarPage || $showSidebarSitemap || $areaElements['sidebar'] || ($showSidebarTools && $toolGroups) || $searchInSidebar
     || ($tocInSidebar && $pageToc !== ''));
 
-$sidebarInteractive = $showSidebar && count($sidebarHiddenDevices) < 3;
+$sidebarInteractive = $showSidebar;
 $loadBootstrap = $profilePreviewTheme !== null || $ACT !== 'show' || $sidebarInteractive || $tocOverlay
     || ($headerSearchEnabled && $showSearch && $searchIcon && !$searchInSidebar);
 $bootstrapScript = tpl_basedir() . 'vendor/bootstrap/bootstrap.bundle.min.js';
@@ -534,6 +535,10 @@ $bootstrapScript = tpl_basedir() . 'vendor/bootstrap/bootstrap.bundle.min.js';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php $favicon = tpl_getMediaFile([':wiki:favicon.ico', ':favicon.ico', 'images/favicon.ico'], false, fallback: false); ?>
+    <?php if ($favicon !== false): ?>
+        <link rel="icon" href="<?= $favicon ?>">
+    <?php endif ?>
     <?php if ($colorMode === 'auto' || $allowColorModeChoice): ?>
         <script src="<?= hsc(tpl_basedir()) ?>js/color-mode.js?v=<?= filemtime(__DIR__ . '/js/color-mode.js') ?>"></script>
     <?php endif ?>

@@ -8,8 +8,9 @@
 const CANVAS_FONT_UPLOAD_LIMIT = 8 * 1024 * 1024;
 
 /** Check the upload container before any processing or storage. */
-function canvasFontContainerMatches(string $extension, string $data): bool
+function canvasFontContainerMatches(string $extension, string $data, ?int &$faces = null): bool
 {
+    $faces = 1;
     $size = strlen($data);
     if ($size > CANVAS_FONT_UPLOAD_LIMIT) return false;
 
@@ -26,7 +27,9 @@ function canvasFontContainerMatches(string $extension, string $data): bool
         default => 0,
     };
     if (!$headerSize || $size < $headerSize || $signature !== ($extension === 'woff' ? 'wOFF' : 'wOF2')) return false;
-    if (!in_array(substr($data, 4, 4), ["\x00\x01\x00\x00", 'OTTO'], true)) return false;
+    $flavor = substr($data, 4, 4);
+    $collection = $extension === 'woff2' && $flavor === 'ttcf';
+    if (!$collection && !in_array($flavor, ["\x00\x01\x00\x00", 'OTTO'], true)) return false;
 
     $header = unpack('Nlength/ncount/nreserved/Nexpanded', $data, 8);
     if ($header['length'] !== $size || !$header['count'] || $header['reserved'] !== 0
@@ -34,7 +37,7 @@ function canvasFontContainerMatches(string $extension, string $data): bool
 
     if ($extension === 'woff') return canvasCheckFontTableRanges($data, 44, 20, $header['count'], true);
 
-    return canvasCheckWoff2Directory($data, $header['count']);
+    return canvasCheckWoff2Directory($data, $header['count'], $collection, $faces);
 
 }
 
@@ -67,8 +70,9 @@ function canvasCheckFontTableRanges(string $data, int $start, int $stride, int $
         && canvasFontRangesDisjoint($ranges, $end, $size);
 }
 
-function canvasCheckWoff2Directory(string $data, int $count): bool
+function canvasCheckWoff2Directory(string $data, int $count, bool $collection = false, ?int &$faces = null): bool
 {
+    $faces = 1;
     // W3C WOFF2 known tags, in flag order. Trailing spaces are part of the tags.
     $known = [
         'cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'post',
@@ -98,7 +102,7 @@ function canvasCheckWoff2Directory(string $data, int $count): bool
         } else {
             $tag = $known[$tagIndex];
         }
-        if (isset($tags[$tag])) return false;
+        if (!$collection && isset($tags[$tag])) return false;
         $version = $flags >> 6;
         $tags[$tag] = $version;
         $isOutline = $tag === 'glyf' || $tag === 'loca';
@@ -112,11 +116,45 @@ function canvasCheckWoff2Directory(string $data, int $count): bool
         }
     }
 
-    if (($tags['glyf'] ?? null) !== ($tags['loca'] ?? null)) return false;
+    if ($collection) {
+        if ($offset + 4 > $limit || !in_array(unpack('N', $data, $offset)[1], [0x10000, 0x20000], true)) return false;
+        $offset += 4;
+        $faces = canvasReadWoff2UInt16($data, $offset, $limit);
+        if (!$faces) return false;
+        for ($face = 0; $face < $faces; $face++) {
+            $tables = canvasReadWoff2UInt16($data, $offset, $limit);
+            if (!$tables || $tables > $count || $offset + 4 > $limit
+                || !in_array(substr($data, $offset, 4), ["\x00\x01\x00\x00", 'OTTO'], true)) return false;
+            $offset += 4;
+            $indices = [];
+            for ($table = 0; $table < $tables; $table++) {
+                $index = canvasReadWoff2UInt16($data, $offset, $limit);
+                if ($index === null || $index >= $count || isset($indices[$index])) return false;
+                $indices[$index] = true;
+            }
+        }
+    } elseif (($tags['glyf'] ?? null) !== ($tags['loca'] ?? null)) {
+        return false;
+    }
     $ranges = [[$offset, $compressed]];
     return isset($tags['head'], $tags['cmap'], $tags['maxp'], $tags['name'])
         && canvasAddFontAuxiliaryRanges($data, 28, $ranges)
         && canvasFontRangesDisjoint($ranges, $offset, $size);
+}
+
+function canvasReadWoff2UInt16(string $data, int &$offset, int $limit): ?int
+{
+    if ($offset >= $limit) return null;
+    $marker = ord($data[$offset++]);
+    if ($marker < 253) return $marker;
+    if ($marker === 253) {
+        if ($offset + 2 > $limit) return null;
+        $value = unpack('n', $data, $offset)[1];
+        $offset += 2;
+        return $value;
+    }
+    if ($offset >= $limit) return null;
+    return ord($data[$offset++]) + ($marker === 254 ? 506 : 253);
 }
 
 function canvasReadFontBase128(string $data, int &$offset, int $limit): ?int

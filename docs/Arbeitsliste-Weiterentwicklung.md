@@ -137,3 +137,16 @@ Als Test-Wiki verwenden wir das lokale [RoWaWorld-Wiki](http://rowaworld.local/)
 - **Abnahmekriterium** In einem Namensraum mit Medien wechselt die Anzeige von der Listenansicht zur Miniaturansicht und wieder zurück. In beiden Ansichten werden dieselben Medien des gewählten Namensraums angezeigt.
 - **Status** Offen
 - **GitHub-Issue** [#8](https://github.com/rowake/rowaworld-canvas/issues/8)
+
+## GitHub-Issues 22 bis 27
+
+| Issue | Thema | Stand |
+| --- | --- | --- |
+| [#22](https://github.com/rowake/rowaworld-canvas/issues/22) | Übersichtssymbol bei deaktivierter Seitenleiste | Korrigiert und in rowaworld.local erfolgreich getestet. |
+| [#23](https://github.com/rowake/rowaworld-canvas/issues/23) | Rückmeldung nach dem Speichern der Kopfbereichsfarben | Korrigiert und in rowaworld.local erfolgreich getestet. |
+| [#24](https://github.com/rowake/rowaworld-canvas/issues/24) | Verlorene Eingaben beim Dateiimport | Erledigt durch den Wechsel zum Google-Fonts-Import in #27. |
+| [#25](https://github.com/rowake/rowaworld-canvas/issues/25) | Mitgelieferte Designvorlagen als Tabelle mit Aktionsschaltflächen | Offen. |
+| [#26](https://github.com/rowake/rowaworld-canvas/issues/26) | Einbindung von wiki:favicon.ico | Korrigiert. |
+| [#27](https://github.com/rowake/rowaworld-canvas/issues/27) | Schriften lokal aus Google Fonts importieren | Umgesetzt und in rowaworld.local erfolgreich getestet. |
+
+[#4](https://github.com/rowake/rowaworld-canvas/issues/4) bleibt zurückgestellt.

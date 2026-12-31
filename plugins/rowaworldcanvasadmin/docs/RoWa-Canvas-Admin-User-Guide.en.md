@@ -430,7 +430,7 @@ To change the appearance of an individual area or element, open **Typography in 
 
 ### Use a custom font file
 
-Open **Check and manage custom fonts**. Select a WOFF2, WOFF, or TTF file up to 8 MiB and click **Check file**. To use **Store checked font**, provide a font name and license information and make sure the file passes the decoding check. You can then select the font under **Base font** or another typography setting. Add other faces from the same font family to provide bold or italic styles.
+Open **Manage custom fonts**, choose a family under **Google Fonts**, and select **Import font**. RoWa Canvas stores the faces and license text locally. Select the installed family in a typography setting such as **Base font**. Use **Update catalog** to refresh the local family list.
 
 ## Design profiles
 

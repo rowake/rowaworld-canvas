@@ -351,10 +351,16 @@ function canvasTypographyCss(bool $preview = false): string
     $uploaded = array_filter(canvasUsedFontFamilies(), static fn(string $id) => str_starts_with($id, 'uploaded_'));
     if ($preview || $uploaded) {
         require_once __DIR__ . '/font-library.php';
+        require_once __DIR__ . '/font-face.php';
         $fonts = $preview ? canvasFontLibrary() : array_combine($uploaded, array_map('canvasFontRecord', $uploaded));
         foreach (array_filter($fonts) as $id => $font) {
             foreach (canvasFontCuts($font) as $cut => $path) {
                 [$weight, $style] = explode('-', $cut);
+                $face = $cut === '400-normal' ? ($font['face'] ?? null) : ($font['cut_faces'][$cut] ?? null);
+                if (canvasValidFontFace($face)) {
+                    $weight = implode(' ', array_unique($face['weight']));
+                    $style = $face['style'];
+                }
                 $endpoint = DOKU_BASE . 'lib/plugins/rowaworldcanvasadmin/font.php?id=' . $id;
                 if ($cut !== '400-normal') $endpoint .= '&cut=' . $cut;
                 $url = json_encode($endpoint, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);

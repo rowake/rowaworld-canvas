@@ -6,7 +6,7 @@
 
 
 /** Run the server-configured OpenType Sanitizer against a temporary upload. */
-function canvasCheckDecodedFont(string $source, ?callable $onDecoded = null): string
+function canvasCheckDecodedFont(string $source, ?callable $onDecoded = null, ?int $fontIndex = null): string
 {
     $configured = function_exists('apache_getenv') ? apache_getenv('ROWAWORLD_OTS_BINARY') : false;
     if ($configured === false || $configured === '') $configured = getenv('ROWAWORLD_OTS_BINARY', true);
@@ -23,7 +23,9 @@ function canvasCheckDecodedFont(string $source, ?callable $onDecoded = null): st
     $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
     $streams = [0 => ['file', $null, 'r'], 1 => ['file', $null, 'w'], 2 => ['file', $null, 'w']];
     try {
-        $process = @proc_open([$binary, $source, $output], $streams, $pipes);
+        $command = [$binary, $source, $output];
+        if ($fontIndex !== null) $command[] = (string) $fontIndex;
+        $process = @proc_open($command, $streams, $pipes);
         if (!is_resource($process)) return 'font_check_decoder_unavailable';
         try {
             $deadline = hrtime(true) + 5_000_000_000;

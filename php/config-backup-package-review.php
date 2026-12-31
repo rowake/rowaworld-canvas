@@ -38,7 +38,7 @@ function canvasReviewBackupPackage(string $path): array
         }
         $total = 0;
         canvasPackageVerifyStoredResources($zip, $entries, $logos, $fonts,
-            array_fill_keys($references['logos'], true), array_fill_keys($references['fonts'], true), $total);
+            array_fill_keys($references['logos'], true), array_fill_keys($references['fonts'], true), $total, true);
         canvasValidateBackupOmissions($manifest['omitted_logo_references'] ?? null, $references['logos'], $logos);
         canvasValidateBackupOmissions($manifest['omitted_font_references'] ?? null, $references['fonts'], $fonts);
         if ($entries) throw new InvalidArgumentException('Unlisted ZIP entries');

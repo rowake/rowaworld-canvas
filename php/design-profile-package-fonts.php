@@ -47,7 +47,9 @@ function canvasPackageExistingFontMatches(string $id, array $font, string $stagi
 {
     $record = canvasFontRecord($id);
     if ($record === null || is_link(dirname($record['path'])) || $record['name'] !== $font['name']
-        || $record['license'] !== $font['license']) return false;
+        || $record['license'] !== $font['license'] || ($record['face'] ?? null) != ($font['face'] ?? null)
+        || ($record['cut_faces'] ?? []) != ($font['cut_faces'] ?? [])
+        || ($record['license_text'] ?? '') !== ($font['license_text'] ?? '')) return false;
     $installed = canvasFontCuts($record);
     $decoded = canvasFontCuts(['path' => $staging . '/font.' . $font['format']]);
     foreach ($font['cuts'] as $cut => $resource) {
@@ -84,8 +86,7 @@ function canvasPackageInstallFont(string $path, string $id, array $font): string
             if ($result !== 'font_check_decoded') return $result;
         }
         $font['format'] = is_file($staging . '/font.otf') ? 'otf' : 'ttf';
-        $metadata = json_encode(['name' => $font['name'], 'license' => $font['license'], 'format' => $font['format']],
-            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+        $metadata = canvasPackageFontMetadata($font);
         if (file_put_contents($staging . '/info.json', $metadata) !== strlen($metadata)) return $failure;
         $destination = $directory . '/' . $match[1];
         return canvasWithFontSelectionLock(static function () use ($destination, $staging, $id, $font, $failure): string {
@@ -101,4 +102,10 @@ function canvasPackageInstallFont(string $path, string $id, array $font): string
             rmdir($staging);
         }
     }
+}
+
+function canvasPackageFontMetadata(array $font): string
+{
+    $metadata = array_intersect_key($font, array_flip(['name', 'license', 'format', 'face', 'cut_faces', 'license_text']));
+    return json_encode($metadata, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
 }

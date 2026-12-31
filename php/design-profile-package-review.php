@@ -136,7 +136,8 @@ function canvasPackageVerifyStoredResources(
     array $fonts,
     array $logoIds,
     array $references,
-    int &$total
+    int &$total,
+    bool $allowEmptyFontLicense = false
 ): void {
     foreach ($logos as $id => $resource) {
         if (!preg_match('/^logo_[a-f0-9]{64}$/D', (string) $id) || !isset($logoIds[$id])
@@ -152,9 +153,20 @@ function canvasPackageVerifyStoredResources(
 
     foreach ($fonts as $id => $font) {
         if (!isset($references[$id]) || !is_array($font)
-            || !canvasPackageValidLabel($font['name'] ?? null, 120) || !canvasPackageValidLabel($font['license'] ?? null, 240)
-            || !is_array($font['cuts'] ?? null) || !isset($font['cuts']['400-normal'])) {
+            || !canvasPackageValidLabel($font['name'] ?? null, 120)
+            || (!canvasPackageValidLabel($font['license'] ?? null, 240)
+                && !($allowEmptyFontLicense && ($font['license'] ?? null) === ''))
+            || !is_array($font['cuts'] ?? null) || !isset($font['cuts']['400-normal'])
+            || (array_key_exists('face', $font) && !canvasValidFontFace($font['face']))
+            || (array_key_exists('license_text', $font)
+                && (!is_string($font['license_text']) || strlen($font['license_text']) > 16384))
+            || (array_key_exists('cut_faces', $font) && !is_array($font['cut_faces']))) {
             throw new InvalidArgumentException('Invalid font information');
+        }
+        foreach ($font['cut_faces'] ?? [] as $cut => $face) {
+            if ($cut === '400-normal' || !isset($font['cuts'][$cut]) || !canvasValidFontFace($face)) {
+                throw new InvalidArgumentException('Invalid font face information');
+            }
         }
         foreach ($font['cuts'] as $cut => $resource) {
             if (!preg_match('/^[1-9]00-(?:normal|italic)$/D', (string) $cut) || !is_array($resource) || !is_string($resource['path'] ?? null)) {

@@ -1669,6 +1669,10 @@
     fill: currentColor;
 }
 
+.canvas-sidebar-sitemap-link {
+    display: var(--canvas-sidebar-details, flex);
+}
+
 .canvas-sidebar-sitemap-icon {
     flex: 0 0 16px;
     height: 16px;

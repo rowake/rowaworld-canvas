@@ -37,7 +37,7 @@ function canvasExportBackupPackage(string $id, bool $includeLogos, bool $include
     return canvasBuildResourceZip('backup.json', $json, $notices, static function (ZipArchive $zip) use ($logoIds, $fontIds): array {
         $total = 0;
         $logos = canvasPackageStoredLogos($zip, $logoIds, $total, true);
-        [$fonts, $skippedFonts] = canvasPackageFonts($zip, $fontIds, $total);
+        [$fonts, $skippedFonts] = canvasPackageFonts($zip, $fontIds, $total, true);
         if (!$logos && !$fonts) throw new InvalidArgumentException('No exportable backup resources found');
         return [
             'format_version' => 1,

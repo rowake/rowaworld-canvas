@@ -6,6 +6,7 @@
 
 
 require_once __DIR__ . '/design-profile-exchange.php';
+require_once __DIR__ . '/font-face.php';
 require_once __DIR__ . '/wiki-logo.php';
 
 const CANVAS_PACKAGE_FILE_LIMIT = 32 * 1024 * 1024;
@@ -82,19 +83,19 @@ function canvasPackageStoredLogos(ZipArchive $zip, array $ids, int &$total, bool
 }
 
 /** Apply the same local availability and license checks in the admin form and ZIP export. */
-function canvasPackageFontRecord(string $id): ?array
+function canvasPackageFontRecord(string $id, bool $allowEmptyLicense = false): ?array
 {
     $record = canvasFontRecord($id);
     if ($record === null || is_link(dirname($record['path'])) || is_link($record['path'])
-        || trim($record['license']) === '') return null;
+        || (!$allowEmptyLicense && trim($record['license']) === '')) return null;
     return $record;
 }
 
-function canvasPackageFonts(ZipArchive $zip, array $ids, int &$total): array
+function canvasPackageFonts(ZipArchive $zip, array $ids, int &$total, bool $allowEmptyLicense = false): array
 {
     $fonts = [];
     foreach ($ids as $id) {
-        $record = canvasPackageFontRecord($id);
+        $record = canvasPackageFontRecord($id, $allowEmptyLicense);
         if ($record === null) continue;
         $cuts = [];
         foreach (canvasFontCuts($record) as $cut => $path) {
@@ -103,6 +104,10 @@ function canvasPackageFonts(ZipArchive $zip, array $ids, int &$total): array
             $cuts[$cut] = canvasPackageAddResource($zip, $entry, $path, $total);
         }
         $fonts[$id] = ['name' => $record['name'], 'license' => $record['license'], 'cuts' => $cuts];
+        if (canvasValidFontFace($record['face'] ?? null)) $fonts[$id]['face'] = $record['face'];
+        foreach (['cut_faces', 'license_text'] as $key) {
+            if (isset($record[$key])) $fonts[$id][$key] = $record[$key];
+        }
     }
     return [$fonts, array_values(array_diff($ids, array_keys($fonts)))];
 }

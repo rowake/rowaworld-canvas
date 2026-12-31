@@ -89,7 +89,7 @@ foreach (canvasSidebarModuleOrder((string) tpl_getConf('sidebar_module_order'), 
         </div>
     <?php elseif ($module === 'sitemap'): ?>
         <?= $moduleHeading ?>
-        <a class="btn btn-sm d-flex align-items-center gap-2 canvas-sidebar-sitemap-link"
+        <a class="btn btn-sm align-items-center gap-2 canvas-sidebar-sitemap-link"
            href="<?= hsc(wl($ID, ['do' => 'index'], false, '&')) ?>"
            title="<?= hsc($lang['btn_index']) ?>" aria-label="<?= hsc($lang['btn_index']) ?>">
             <span class="canvas-sidebar-sitemap-icon" aria-hidden="true"

@@ -68,4 +68,4 @@ Wenn nur ein Bereich oder Element anders aussehen soll, öffne **Schrift in Layo
 
 ===== Eigene Schriftdatei verwenden =====
 
-Öffne **Eigene Schriften prüfen und verwalten**. Wähle eine WOFF2-, WOFF- oder TTF-Datei bis 8 MiB und klicke auf **Datei prüfen**. Für **Geprüfte Schrift ablegen** brauchst du einen Schriftnamen, eine Lizenzangabe und eine bestandene Dekodierprüfung. Danach kannst du die Schrift etwa unter **Grundschrift** auswählen. Für Fett und Kursiv kannst du vorhandene Schriftschnitte derselben Familie ergänzen.
+Öffne **Eigene Schriften verwalten**, wähle unter **Google Fonts** eine Schriftfamilie aus und klicke auf **Schrift importieren**. RoWa Canvas speichert die Schnitte der Familie lokal zusammen mit dem Lizenztext. Wähle die Familie anschließend zum Beispiel unter **Grundschrift** aus. Über **Katalog aktualisieren** kannst du die lokale Familienliste erneuern.
